@@ -9,6 +9,8 @@ export interface Options {
   stars: boolean;
   /** Faintest star magnitude drawn in a dark sky. */
   limitMag: number;
+  /** Faintest magnitude an instrument shows, in place of the usual allowance for zooming in. */
+  reach: number | null;
   galaxy: boolean;
   dust: boolean;
   constellations: boolean;
@@ -41,7 +43,7 @@ export interface Options {
   deepSky: boolean;
 }
 export const DEFAULT_OPTIONS: Options = {
-  stars: true, limitMag: 6.5, galaxy: true, dust: true,
+  stars: true, limitMag: 6.5, reach: null, galaxy: true, dust: true,
   constellations: false, constellationNames: false, starNames: false, bodyNames: true,
   orbits: true, only: null, enlarge: 1, moonScale: 1, tilt: 1, sway: 1, evened: false,
   eclipticPlane: false, eclipticLine: false, equatorLine: false, galacticLine: false,

@@ -334,7 +334,7 @@ export class Engine {
       if (air && o.atmosphere) limitMag += (skyLimitMag(sunAlt, covered, o.limitMag) - limitMag) * this.siteFade;
     }
     // Zooming in is like picking up a telescope: fainter stars appear.
-    limitMag += Math.min(3.5, Math.max(0, 5 * Math.log10(50 / pose.fov)) * 0.6);
+    limitMag = o.reach ?? limitMag + Math.min(3.5, Math.max(0, 5 * Math.log10(50 / pose.fov)) * 0.6);
     return {
       ms: this.clock.ms, dt, t: this.t, view, pose, eye: pose.eye,
       eyePc: scale(pose.eye, (view.mode === 'surface' ? o.sway : 1) / AU_PER_PC), eyeGc: worldToGalactocentric(pose.eye), sunDist: len(pose.eye),

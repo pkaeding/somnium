@@ -163,6 +163,9 @@ export class App {
     e.life.visible = false;
     e.satellites.visible = false;
     e.aurora.visible = false;
+    this.eyepiece(false);
+    this.canvasFilter('');
+    e.deepSky.glow = 1;
     e.skyline.visible = false;
     e.comets.comet = null;
     e.localGroup.visible = false;
@@ -303,6 +306,38 @@ export class App {
     this.refresh();
   }
   /** Centre the subject in the space between the panels. */
+  // ---- the round window of a telescope ----
+
+  private lastEyepiece = '';
+  eyepiece(on: boolean): void {
+    this.$('#eyepiece').hidden = !on;
+    this.lastEyepiece = '';
+    if (on) this.eyepieceMoved();
+  }
+  /** Diameter that fits in the space the panels leave free, px. */
+  eyepieceSize(): number {
+    const { width: w, height: h, centre } = this.engine;
+    const [x, y] = [(1 - Math.abs(centre.x)) * w, (1 - Math.abs(centre.y)) * h];
+    const [menu, card] = ['#menu', '#card'].map((s) => this.$(s).getBoundingClientRect());
+    const free = w > 900 && card!.width > 0 ? card!.left - menu!.right : w;
+    return Math.max(120, Math.min(x, y, free) * 0.94);
+  }
+  /** Keep the window over the middle of the picture. True if its size changed. */
+  eyepieceMoved(): boolean {
+    const { width: w, height: h, centre } = this.engine;
+    const d = this.eyepieceSize();
+    const key = `${d.toFixed(1)}/${centre.x.toFixed(4)}/${centre.y.toFixed(4)}/${w}/${h}`;
+    if (key === this.lastEyepiece) return false;
+    this.lastEyepiece = key;
+    const s = this.$('#eyepiece').style;
+    s.setProperty('--x', `${((1 + centre.x) / 2) * w}px`);
+    s.setProperty('--y', `${((1 - centre.y) / 2) * h}px`);
+    s.setProperty('--r', `${d / 2}px`);
+    return true;
+  }
+  /** Tint or dim the whole picture, but not the panels. */
+  canvasFilter(css: string): void { this.root.querySelector('canvas')!.style.filter = css; }
+
   private recentre(): void {
     const w = this.engine.width;
     const h = this.engine.height;

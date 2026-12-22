@@ -386,6 +386,8 @@ interface Item {
 
 /** Nebulae, clusters and other galaxies, at their true places and sizes. From home they are the faint smudges they really are. */
 export class DeepSkyLayer implements Layer {
+  /** Dims clouds and galaxies but not stars: 1 is as a camera shows them. */
+  glow = 1;
   readonly object = new THREE.Group();
   settled = false;
   private readonly items: Item[];
@@ -433,7 +435,7 @@ export class DeepSkyLayer implements Layer {
       const close = closeness(d / R);
       const shape = SHAPES[o.id] ?? (o.id === 'pleiades' ? this.pleiades(it) : null);
       // Inside a galaxy its glow is only a backdrop, as the Milky Way is for us.
-      const show = Math.max(0.55 * vis, close) * (shape?.disc ? 0.1 + 0.9 * THREE.MathUtils.smoothstep(d / R, 0.15, 1.1) : 1);
+      const show = this.glow * Math.max(0.55 * vis, close) * (shape?.disc ? 0.1 + 0.9 * THREE.MathUtils.smoothstep(d / R, 0.15, 1.1) : 1);
       // Off screen, or too dim to matter: keep nothing and bake nothing.
       const inView = d < R * 1.8 || dot(rel, f.pose.forward) / d > Math.cos(Math.min(3, ang + (f.camera.fov * DEG * Math.max(1, f.camera.aspect)) / 1.6));
 
@@ -460,7 +462,8 @@ export class DeepSkyLayer implements Layer {
       const near = inView && close > 0.01;
       if (o.king) {
         // These have true brightnesses, so distance alone decides when they appear.
-        const on = inView && d < 2500 * AU_PER_LY;
+        // From farther off only a telescope can pick them out.
+        const on = inView && (d < 2500 * AU_PER_LY || (f.options.reach !== null && px > 60));
         if (on && !it.cloud) this.object.add((it.cloud = globularCloud(o, Math.round(45000 * this.tier.stars))).points);
         if (it.cloud) { it.cloud.points.visible = on; if (on) it.cloud.place(scale(rel, 1 / AU_PER_PC), f); }
       } else if (INNER_STARS[o.id]) {
@@ -482,7 +485,7 @@ export class DeepSkyLayer implements Layer {
       let alpha = 0.6 * vis * (1 - solid);
       if (o.king) {
         size = Math.max(3.2, px * 1.5);
-        alpha = Math.max(0.6 * vis, 0.45 * THREE.MathUtils.smoothstep(px, 4, 40)) * (1 - THREE.MathUtils.smoothstep(px, 350, 900));
+        alpha = this.glow * Math.max(0.6 * vis, 0.45 * THREE.MathUtils.smoothstep(px, 4, 40)) * (1 - THREE.MathUtils.smoothstep(px, 350, 900));
       } else if (o.kind === 'open cluster' && o.id !== 'double') alpha = 0; // its real stars are in the catalogue
       if (o.id === 'double') alpha *= 1 - close;
       const c = o.king ? [1, 0.86, 0.68] : [0.86, 0.93, 1];
@@ -567,6 +570,8 @@ export class DeepSkyLayer implements Layer {
     const glow = near.map(({ p, m }) => `h += ${g(Math.min(1.5, 10 ** (-0.4 * (m + 1.5))))} * exp(-length(p - ${vec(p)}) * 6.5);`).join('\n');
     return (this.pleiadesShape = { box: [1.2, 1.2, 1.2], gain: 3.2, dust: 0, glsl: /* glsl */ `
       float h = 0.0; ${glow}
+      // Fade out in a ball, well before the walls of the box.
+      h *= smoothstep(1.12, 0.45, length(p));
       vec3 w = vec3(vnoise(p * 2.0), vnoise(p * 2.0 + 31.0), vnoise(p * 2.0 + 57.0)) - 0.5;
       // Magnetic fields comb the dust into parallel streaks.
       float n = fbm(vec3(p.x * 2.0 + p.y * 2.0, (p.x - p.y) * 9.0, p.z * 5.0) + w * 3.0, 5);

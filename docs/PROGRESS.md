@@ -7,7 +7,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 345 unit tests (3 s), 66 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 350 unit tests (3 s), 69 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Through a telescope (`core/telescope.ts`, `scenes/telescope.ts`). True fields of view and light grasp; the `reach` option sets the faintest star shown. Left out: blur from the air, stars fainter than the catalogue, flipped images. "Life size" assumes a typical screen at arm's length. How dim nebulae look to the eye is judged, not calculated.
 - Northern lights (`core/aurora.ts`, `render/aurora.ts`, `scenes/aurora.ts`). Ring position follows NOAA's rule and a correction table traced through IGRF-14; curtain shapes are invented.
 - The way out (`core/probes.ts`, `data/probepaths.ts`, `scenes/voyager.ts`): drawn with the shared line layer, no layer of its own.
 - Satellites (`core/satellites.ts`, `data/satellites.ts`, `render/satellites.ts`, `scenes/satellites.ts`). Orbits are a snapshot of 22 December 2026, so pass times go stale; the card says so. To refresh: download the three CelesTrak groups again and rebuild the data file.
@@ -36,4 +37,4 @@ Working notes so a fresh context can pick up. Newest state first.
 
 ## Next
 - The user ran it on their own machine: smooth. Exact frame rates still not measured.
-- Ideas: what a telescope shows.
+- Ideas: how we know what stars are made of (splitting starlight into colours); how the Moon was made.

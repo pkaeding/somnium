@@ -1,5 +1,6 @@
 import { comets } from './comets';
 import { localGroup } from './localgroup';
+import { telescope } from './telescope';
 import { aurora } from './aurora';
 import { voyager } from './voyager';
 import { satellites } from './satellites';
@@ -17,5 +18,5 @@ import type { SceneDef } from './types';
 export const SCENES: readonly SceneDef[] = [
   solarSystem, orbitalPlanes, solarEclipse, lunarEclipse, moonFace, seasonsSky, nightSky, perseids,
   skyMars, skyPluto, skyExoplanet, visibleStars, neighbourhood, milkyWayBand, grandTour,
-  moonPhases, moonrise, seasons, retrograde, poleStarScene, comets, aurora, satellites, tides, starDrift, parallax, lightTime, life, voyager, sizes, localGroup,
+  moonPhases, moonrise, seasons, retrograde, poleStarScene, telescope, comets, aurora, satellites, tides, starDrift, parallax, lightTime, life, voyager, sizes, localGroup,
 ];
