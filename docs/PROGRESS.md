@@ -7,7 +7,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 407 unit tests (3 s), 87 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 412 unit tests (5 s), 88 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- The next big collision (`core/collision.ts`, `core/tidal.ts`, `render/collision.ts`, `ui/futures.ts`, `scenes/collision.ts`). Orbits follow Sawala et al. (2025); the unit tests hold them to that paper's odds and times, with and without the two smaller galaxies. The stars are weightless specks, so a merged galaxy looks rougher than a full simulation would. `LineLayer` now draws lines at any distance; before, any past about 100 light-years were cut off.
 - Is anybody out there (`core/radio.ts`, `render/marks.ts`, `scenes/radio.ts`, `data/radio.ts`, `scripts/build-radio.mjs`). `MarkLayer` is a general list of dots and rings any scene can fill. Two planet distances in the NASA table were wrong and are replaced from the star catalogue. The planet list is a snapshot of 22 December 2026.
 - What you are made of (`core/made.ts`, `render/made.ts`, `scenes/made.ts`, `ui/shares.ts`): a person in 6,000 dots, reusing the star and gas shell drawings of the life scene. Shares read off a published figure with a script, except iodine and gold.
 - Exploded stars (`core/stardust.ts`, `render/bubble.ts`, `scenes/stardust.ts`, `data/bubble.ts`): the Local Bubble from published tables, with the iron-60 record. The bubble is a sphere; the measured, ragged surface (doi:10.7910/DVN/INB1RB) could replace it if its licence allows, but the Harvard Dataverse was down on 22 December 2026. The explosions are evenly spaced, not dated.

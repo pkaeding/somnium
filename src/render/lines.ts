@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { KM_PER_AU } from '../core/units';
-import { addScaled, cross, norm, perpendicular, scale, type Vec3 } from '../core/vec';
+import { addScaled, cross, dist, norm, perpendicular, scale, type Vec3 } from '../core/vec';
 import type { Frame, Layer } from './frame';
 import { ORDER } from './util';
 
@@ -40,6 +40,7 @@ export function arrow(a: Vec3, b: Vec3, normal: Vec3, head: number): Vec3[] {
   return [a, b, barb(1), b, barb(-1)];
 }
 
+const FAR_KM = 3e14;
 interface Slot { line: Line; mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; n: number }
 
 /** Lines with real width, which plain GL lines do not have. Scenes add what they need by name. */
@@ -111,7 +112,8 @@ export class LineLayer implements Layer {
       const pos = s.mesh.geometry.getAttribute('position') as THREE.BufferAttribute;
       const other = s.mesh.geometry.getAttribute('other') as THREE.BufferAttribute;
       const e = s.line.space === 'world' ? f.eye : ([0, 0, 0] as const);
-      const k = s.line.space === 'world' ? KM_PER_AU : 1;
+      // Lines past the camera's far limit are shrunk toward the eye, which looks exactly the same.
+      const k = s.line.space === 'world' ? Math.min(KM_PER_AU, FAR_KM / Math.max(1, ...pts.map((p) => dist(p, e)))) : 1;
       for (let i = 0; i + 1 < pts.length; i++) {
         const [a, b] = [pts[i]!, pts[i + 1]!];
         for (let c = 0; c < 4; c++) {

@@ -79,6 +79,7 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | How do planets, stars and black holes compare in size? | `sizes` | Slide from a neutron star to the largest black holes |
 | Why does the Moon look so big when it rises? | `big-moon` | A hole-punch ring that always fits; step back and zoom in behind a house |
 | What is just outside our galaxy? | `local-group` | How far out to look; 73 galaxies in families |
+| Will our galaxy crash into Andromeda? | `collision` | One possible future played over 10 billion years, stars and all; 200 futures at once, about half ending in a merger |
 
 ## Architecture
 TypeScript, Vite, three.js, `astronomy-engine`. No UI framework.
