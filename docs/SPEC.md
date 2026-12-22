@@ -64,6 +64,7 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Could an asteroid hit us again? | `asteroids` | 1,093 large near-Earth asteroids on their real orbits; Apophis passing in 2029; size against harm and odds |
 | Why do ice ages come and go? | `ice-ages` | Ice sheets and dry sea floor on the globe; orbit, sunlight, ice and temperature graphs for up to 2 million years |
 | Did a comet bring back the ice age? | `younger-dryas` | The Greenland temperature record, and the case for and against three causes. The impact idea is shown as disputed |
+| Could a solar storm switch off the lights? | `solar-storms` | A cloud crossing from Sun to Earth at the pace of three real or typical storms; the ring of lights; storm days since 1932 |
 | How do we know what stars are made of? | `starlight` | Measured light of ten stars split into colours, next to the lines of seven substances; hot to cool; sliding toward red when moving away |
 | What would I see through a telescope? | `telescope` | Ten targets through eyes, binoculars and two telescopes, at true field of view; the middle at life size; as eye or camera; where and when to look |
 | What are the northern lights? | `aurora` | Under the curtains in Tromsø; the ring from space; what your own city would need; as a camera or as eyes see it |
