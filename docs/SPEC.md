@@ -56,6 +56,11 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Will Polaris always be the pole star? | `pole-star` | Year, 10,000 BC to AD 15,000 |
 | Do the stars ever move? | `star-drift` | 100,000 years either way |
 | How far back in time are we looking? | `light-time` | Pick a year, see the stars whose light left then |
+| Which way does a comet's tail point? | `comets` | Five real visits; days before and after rounding the Sun; from space and from the ground |
+| Why does the sea rise and fall twice a day? | `tides` | Moon's and Sun's pull on or off, day of the month |
+| How do planets, stars and black holes compare in size? | `sizes` | Slide from a neutron star to the largest black holes |
+| Why does the Moon look so big when it rises? | `big-moon` | A hole-punch ring that always fits; step back and zoom in behind a house |
+| What is just outside our galaxy? | `local-group` | How far out to look; 73 galaxies in families |
 
 ## Architecture
 TypeScript, Vite, three.js, `astronomy-engine`. No UI framework.

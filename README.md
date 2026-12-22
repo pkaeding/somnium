@@ -22,7 +22,7 @@ npm run dev        # then open the address it prints
 ## Working on it
 ```bash
 npm test           # science and logic, about a second
-npm run e2e        # every scene in a real browser, a few minutes
+npm run e2e        # every scene in a real browser, several minutes
 npm run data       # rebuild public/data from the raw catalogues
 node scripts/shots.mjs perseids   # screenshots of a scene (needs `npm run preview`)
 git config core.hooksPath .githooks   # once per clone: requires a prompt log entry with code

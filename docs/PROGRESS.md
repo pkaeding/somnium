@@ -7,7 +7,10 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 236 unit tests, 44 e2e (about 11 min).
+- Q1-Q15 scenes, all with unit + e2e tests. 306 unit tests (2 s), 56 browser tests.
+- Comets (`core/comets.ts`, `render/comet.ts`, `scenes/comets.ts`): five visits, JPL orbits, dust followed grain by grain.
+- Big rising Moon (`core/moonlook.ts`, `render/skyline.ts`, `scenes/moonrise.ts`). Globes seen from the ground on Earth now redden near the horizon.
+- Local Group (`data/localrows.ts` generated from McConnachie 2012, `data/localgroup.ts`, `render/localgroup.ts`, `scenes/localgroup.ts`).
 - Tides scene (`core/tides.ts`, `scenes/tides.ts`): equilibrium tide only, and the text says so.
 - Size line-up scene (`core/lineup.ts`, `render/lineup.ts`, `scenes/sizes.ts`).
 - Search box (`core/find.ts`, `ui/search.ts`) and exact-view links (`core/link.ts`).
@@ -20,11 +23,10 @@ Working notes so a fresh context can pick up. Newest state first.
 - Eclipse shadows are off whenever bodies are enlarged (by design).
 - Phases of Phobos, Deimos, Titan and all exoplanets are arbitrary; periods and distances are real.
 - Nebulae and clusters have no motion data, so they are hidden whenever the star clock is off today.
-- 47 Tucanae is drawn about 60% of its true half-light size (King 1962 formula). The Magellanic Cloud magnitudes and the tilts of the Whirlpool and Large Cloud were entered from memory and have no source yet.
+- 47 Tucanae is drawn about 60% of its true half-light size (King 1962 formula).
 - quality=high was checked at 480x300 only: too slow for software rendering at full size.
-- Line-up star radii: Rigel and Pollux have no source yet; Betelgeuse, Arcturus and VY CMa were matched to secondary lists only.
+- Line-up star radii: Rigel's depends on an uncertain distance; Betelgeuse, Arcturus and VY CMa were matched to secondary lists only.
 
 ## Next
-- Measure frame rates on a real GPU (needs the user).
-- Source the remaining from-memory values listed above.
-- More of the Local Group; why the Moon looks big on the horizon.
+- The user ran it on their own machine: smooth. Exact frame rates still not measured.
+- Ideas: artificial satellites passing over, Voyager's path, how distances are measured, life of a star.

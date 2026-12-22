@@ -83,7 +83,7 @@ export const DEEP_SKY: readonly DeepSky[] = [
 
   { id: 'lmc', name: 'Large Magellanic Cloud', kind: 'galaxy', ra: hms(5, 23, 34), dec: -dms(69, 45, 24), distLy: 163000, sizeLy: 32200, mag: 0.4, con: 'Dor', pa: 329, incl: 26, ccw: false,
     blurb: 'A small galaxy near our own. It looks like a torn-off piece of the Milky Way, and from the southern hemisphere it is easy to see on a dark night.' },
-  { id: 'smc', name: 'Small Magellanic Cloud', kind: 'galaxy', ra: hms(0, 52, 44.8), dec: -dms(72, 49, 43), distLy: 203700, sizeLy: 18900, mag: 2.3, con: 'Tuc', pa: 45,
+  { id: 'smc', name: 'Small Magellanic Cloud', kind: 'galaxy', ra: hms(0, 52, 44.8), dec: -dms(72, 49, 43), distLy: 203700, sizeLy: 18900, mag: 2.2, con: 'Tuc', pa: 45,
     blurb: 'A dwarf galaxy pulled out of shape by the Milky Way and its larger neighbour. In 1908 Henrietta Leavitt used its stars to find the rule that let us measure distances to galaxies.' },
   { id: 'andromeda', name: 'Andromeda Galaxy', kind: 'galaxy', ra: hms(0, 42, 44.3), dec: dms(41, 16, 9), distLy: 2.5e6, sizeLy: 152000, mag: 3.4, con: 'And', pa: 38, incl: 77,
     spiral: { arms: 2, pitch: 9, bulge: 0.1, bulgeLum: 1.5, scale: 0.26, ring: 0.44, ragged: 0.45 },
@@ -94,7 +94,7 @@ export const DEEP_SKY: readonly DeepSky[] = [
   { id: 'm81', name: 'Bode’s Galaxy', kind: 'galaxy', ra: hms(9, 55, 33.2), dec: dms(69, 3, 55), distLy: 1.2e7, sizeLy: 96000, mag: 6.9, con: 'UMa', pa: 330, incl: 59,
     spiral: { arms: 2, pitch: 15, bulge: 0.13, bulgeLum: 1.4, scale: 0.27, ring: 0, ragged: 0.35 },
     blurb: 'A grand spiral 12 million light-years away, a favourite of small telescopes. Also called M81.' },
-  { id: 'whirlpool', name: 'Whirlpool Galaxy', kind: 'galaxy', ra: hms(13, 29, 52.7), dec: dms(47, 11, 43), distLy: 2.8e7, sizeLy: 91000, mag: 8.4, con: 'CVn', pa: 172, incl: 22,
+  { id: 'whirlpool', name: 'Whirlpool Galaxy', kind: 'galaxy', ra: hms(13, 29, 52.7), dec: dms(47, 11, 43), distLy: 2.8e7, sizeLy: 91000, mag: 8.4, con: 'CVn', pa: 173, incl: 22,
     spiral: { arms: 2, pitch: 20, bulge: 0.07, bulgeLum: 1, scale: 0.3, ring: 0, ragged: 0.15 },
     blurb: 'Seen almost face-on, with a smaller galaxy tugging at one arm. In 1845 it became the first galaxy whose spiral shape was noticed.' },
 

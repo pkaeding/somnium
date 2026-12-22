@@ -4,6 +4,8 @@ import type { Spin } from '../core/ephemeris';
 import { osculatingOrbit } from '../core/ephemeris';
 import type { Orbit } from '../core/kepler';
 import { orbitPointE, solveKepler } from '../core/kepler';
+import { airTint } from '../core/moonlook';
+import { altAz } from '../core/observer';
 import { reflectedMag } from '../core/photometry';
 import { sunMagFrom } from '../core/stars';
 import { KM_PER_AU } from '../core/units';
@@ -358,6 +360,13 @@ export class BodyLayer implements Layer {
         if (b.id === 'sun') u.uTime!.value = f.t;
         else {
           (u.uSun!.value as THREE.Vector3).copy(sun);
+          const light = u.uLight!.value as THREE.Vector3;
+          light.set(1, 1, 1);
+          if (standing === 'earth' && f.site && f.options.atmosphere) {
+            const c = airTint(altAz(f.site.state, sub(p, f.eye)).alt);
+            // Keep the colour but soften the dimming, as eyes and cameras do by adapting.
+            light.set(...c).multiplyScalar(c[0] ** -0.65);
+          }
           // Shadows only make sense at true scale.
           const occ = e === 1 ? OCCLUDERS[b.id] ?? [] : [];
           for (let k = 0; k < MAX_OCC; k++) {

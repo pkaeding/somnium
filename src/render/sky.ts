@@ -27,6 +27,8 @@ export const hasSky = (b: BodyId): boolean => (AIR[b]?.amount ?? 0) > 0.6;
 /** Atmosphere glow in front of everything in the sky, then the ground in front of that. */
 export class SurfaceLayer implements Layer {
   readonly object = new THREE.Group();
+  /** Height of the hills on the horizon; 1 is the usual. */
+  hills = 1;
   private readonly air;
   private readonly ground;
   constructor() {
@@ -108,7 +110,7 @@ export class SurfaceLayer implements Layer {
     (g.uN!.value as THREE.Vector3).set(...s.state.north);
     (g.uUp!.value as THREE.Vector3).set(...s.state.up);
     (g.uColor!.value as THREE.Vector3).set(...ground.color);
-    g.uRough!.value = ground.rough;
+    g.uRough!.value = ground.rough * this.hills;
     g.uPx!.value = f.radPerPx;
     g.uAlpha!.value = f.arrival;
     g.uLight!.value = 0.07 + 1.6 * THREE.MathUtils.smoothstep(alt, -0.16, 0.45) * dim;

@@ -37,14 +37,15 @@ test('clicking a name flies there and says what is real', async ({ sky, page }) 
   expect(await sky.litShare()).toBeGreaterThan(0.02);
 });
 
-test('every stop of the tour arrives and shows something', async ({ sky, page }) => {
+const PARTS = 3;
+for (let part = 0; part < PARTS; part++) test(`every stop of the tour arrives and shows something, part ${part + 1} of ${PARTS}`, async ({ sky, page }) => {
   test.setTimeout(600_000);
-  await page.setViewportSize({ width: 960, height: 540 });
+  await page.setViewportSize({ width: 910, height: 500 });
   await sky.open('scene=grand-tour');
   const stops = await page.locator('#ctl-stop option').allTextContents();
   expect(stops.length).toBeGreaterThanOrEqual(12);
   let far = 0;
-  for (let i = 0; i < stops.length; i++) {
+  for (let i = part; i < stops.length; i += PARTS) {
     await page.locator('#ctl-stop').selectOption(String(i));
     await page.evaluate(() => { const e = window.__cosmos.engine; e.go(e.view, { instant: true }); });
     await sky.settle();
@@ -54,7 +55,8 @@ test('every stop of the tour arrives and shows something', async ({ sky, page })
     await page.screenshot({ path: `screenshots/tour-${String(i + 1).padStart(2, '0')}.png` });
     far = await page.evaluate(() => window.__cosmos.engine.last!.sunDist);
   }
-  expect(far / 63241).toBeGreaterThan(2.5e6);
+  // The last stop looks back from beyond Andromeda.
+  if (stops.length % PARTS === (part + 1) % PARTS) expect(far / 63241).toBeGreaterThan(2.5e6);
 });
 
 test('Sagittarius A*: a black shadow of the right size, with bent light only near it', async ({ sky, page }) => {

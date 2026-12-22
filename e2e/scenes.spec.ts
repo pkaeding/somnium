@@ -1,11 +1,16 @@
 import { expect, test } from './helpers';
 
-test('every view of every scene draws something and logs nothing', async ({ sky, page }) => {
+// In parts, so they can run side by side. Together they cover every view.
+const PARTS = 5;
+for (let part = 0; part < PARTS; part++) test(`every view of every scene draws something and logs nothing, part ${part + 1} of ${PARTS}`, async ({ sky, page }) => {
   test.setTimeout(900_000);
+  // This looks for errors and empty pictures, not layout. Fewer pixels draw much faster in software.
+  await page.setViewportSize({ width: 910, height: 500 });
   await sky.open();
   const scenes = await page.evaluate(() => window.__cosmos.scenes);
   expect(scenes.length).toBeGreaterThanOrEqual(15);
-  for (const s of scenes) for (const v of s.views) {
+  const all = scenes.flatMap((s) => s.views.map((v) => ({ s, v })));
+  for (const { s, v } of all.filter((_, i) => i % PARTS === part)) {
     await sky.load(s.id, v);
     await expect(page.locator('#question')).not.toBeEmpty();
     expect(await sky.litShare(), `${s.id}:${v}`).toBeGreaterThan(0.0001);

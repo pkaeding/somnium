@@ -25,6 +25,9 @@ import { GalaxyLayer } from './galaxy';
 import { LabelLayer, type Label } from './labels';
 import { LineLayer } from './lines';
 import { LineupLayer } from './lineup';
+import { CometLayer } from './comet';
+import { LocalGroupLayer } from './localgroup';
+import { SkylineLayer } from './skyline';
 import { GuideLayer, hasSky, MeteorLayer, SurfaceLayer } from './sky';
 import { ConstellationLayer, StarLayer } from './stars';
 
@@ -50,8 +53,11 @@ export class Engine {
   readonly orbits = new OrbitLayer();
   readonly guides = new GuideLayer();
   readonly surface = new SurfaceLayer();
+  readonly localGroup = new LocalGroupLayer();
+  readonly skyline = new SkylineLayer();
   readonly lines = new LineLayer();
   readonly lineup: LineupLayer;
+  readonly comets: CometLayer;
   readonly shadows = new ShadowLayer();
   readonly stream: StreamLayer;
   readonly meteors = new MeteorLayer();
@@ -101,7 +107,8 @@ export class Engine {
     this.bodies = this.layer(new BodyLayer(quality));
     this.stream = this.layer(new StreamLayer(quality));
     this.neighbourhood = this.layer(new NeighbourhoodLayer(catalog, meta.nakedEye));
-    for (const l of [this.orbits, this.guides, this.lines, this.shadows, this.meteors, this.surface]) this.layer(l);
+    for (const l of [this.orbits, this.guides, this.lines, this.shadows, this.meteors, this.surface, this.skyline, this.localGroup]) this.layer(l);
+    this.comets = this.layer(new CometLayer(quality));
     this.lineup = this.layer(new LineupLayer(quality));
     this.deepSky = this.layer(new DeepSkyLayer(this.renderer, catalog, quality));
     this.blackHoles = this.layer(new BlackHoleLayer(this.galaxy, quality));
@@ -506,7 +513,7 @@ export class Engine {
       const d = off(sub(starPos(this.catalog, s.index), f.eyePc));
       if (d < score) { score = d; best = this.starTarget(s.index, s.name); }
     }
-    return best ?? this.deepSky.pick(f, off);
+    return best ?? this.localGroup.pick(off, f.eye) ?? this.deepSky.pick(f, off);
   }
   /** Screen position of a world direction, or null if behind. For tests. */
   project(dir: Vec3): { x: number; y: number } | null {

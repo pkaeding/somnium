@@ -159,6 +159,10 @@ export class App {
     e.stream.visible = false;
     e.neighbourhood.visible = false;
     e.lineup.visible = false;
+    e.skyline.visible = false;
+    e.comets.comet = null;
+    e.localGroup.visible = false;
+    e.surface.hills = 1;
     e.neighbourhood.shellPc = 0;
     e.meteors.rate = 0;
     e.orbits.highlight = null;
