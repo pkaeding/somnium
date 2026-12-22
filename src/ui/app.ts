@@ -162,6 +162,7 @@ export class App {
     e.lineup.visible = false;
     e.life.visible = false;
     e.satellites.visible = false;
+    e.aurora.visible = false;
     e.skyline.visible = false;
     e.comets.comet = null;
     e.localGroup.visible = false;

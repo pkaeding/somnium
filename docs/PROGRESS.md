@@ -7,7 +7,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 337 unit tests (3 s), 64 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 345 unit tests (3 s), 66 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Northern lights (`core/aurora.ts`, `render/aurora.ts`, `scenes/aurora.ts`). Ring position follows NOAA's rule and a correction table traced through IGRF-14; curtain shapes are invented.
 - The way out (`core/probes.ts`, `data/probepaths.ts`, `scenes/voyager.ts`): drawn with the shared line layer, no layer of its own.
 - Satellites (`core/satellites.ts`, `data/satellites.ts`, `render/satellites.ts`, `scenes/satellites.ts`). Orbits are a snapshot of 22 December 2026, so pass times go stale; the card says so. To refresh: download the three CelesTrak groups again and rebuild the data file.
 - The life of a star (`core/life.ts`, `data/startracks.ts`, `render/life.ts`, `scenes/life.ts`): real model tracks up to the end of the star; explosion, neutron star, black hole and gas clouds are simple formulas and drawings.
@@ -31,6 +32,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - quality=high was checked at 480x300, plus one full-size view (life of a star): too slow for software rendering. The newest scenes were checked at medium and on a phone-sized screen.
 - Line-up star radii: Rigel's depends on an uncertain distance; Betelgeuse, Arcturus and VY CMa were matched to secondary lists only.
 
+- When running the browser suite through a pipe, use `set -o pipefail`: without it a failing run once looked like a pass and was committed (80d1916; the failure was a test that did not wait for the camera).
+
 ## Next
 - The user ran it on their own machine: smooth. Exact frame rates still not measured.
-- Ideas: the aurora; what a telescope shows.
+- Ideas: what a telescope shows.

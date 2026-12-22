@@ -22,6 +22,9 @@ test('The way out: Jupiter speeds Voyager 2 up, Neptune slows it down', async ({
   await page.getByRole('button', { name: 'Play', exact: true }).click();
   await expect(sky.label('Voyager 2')).toBeVisible({ timeout: 15000 });
   await page.selectOption('#ctl-flyby', 'v2-neptune');
+  // Hold the clock and let the camera arrive before looking for names.
+  await page.evaluate(() => { window.__cosmos.engine.clock.playing = false; });
+  await sky.settle();
   await expect(sky.read('gain')).toContainText('came out slower');
   await expect(sky.label('Neptune')).toBeVisible();
   await sky.load('voyager', 'back');
