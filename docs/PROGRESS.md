@@ -7,7 +7,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 399 unit tests (3 s), 85 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 404 unit tests (3 s), 86 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- What you are made of (`core/made.ts`, `render/made.ts`, `scenes/made.ts`, `ui/shares.ts`): a person in 6,000 dots, reusing the star and gas shell drawings of the life scene. Shares read off a published figure with a script, except iodine and gold.
 - Exploded stars (`core/stardust.ts`, `render/bubble.ts`, `scenes/stardust.ts`, `data/bubble.ts`): the Local Bubble from published tables, with the iron-60 record. The bubble is a sphere; the measured, ragged surface (doi:10.7910/DVN/INB1RB) could replace it if its licence allows, but the Harvard Dataverse was down on 22 December 2026. The explosions are evenly spaced, not dated.
 - Storms from the Sun (`core/storms.ts`, `render/storm.ts`, `scenes/storms.ts`, `data/storms.ts`, `scripts/build-storms.mjs`). The cloud moves at one average speed; real ones slow down on the way.
 - Asteroids near us (`core/asteroids.ts`, `render/asteroids.ts`, `scenes/asteroids.ts`, `scripts/build-asteroids.mjs`). Plain ellipses, so positions drift over decades. Apophis follows JPL's own path for 12 to 15 April 2029.

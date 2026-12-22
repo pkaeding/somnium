@@ -7,6 +7,7 @@ import { localGroup } from './localgroup';
 import { skylight } from './skylight';
 import { origin } from './origin';
 import { stardust } from './stardust';
+import { madeOf } from './made';
 import { expansion } from './expansion';
 import { starlight } from './starlight';
 import { telescope } from './telescope';
@@ -28,5 +29,5 @@ export const SCENES: readonly SceneDef[] = [
   solarSystem, orbitalPlanes, solarEclipse, lunarEclipse, moonFace, seasonsSky, nightSky, perseids,
   skyMars, skyPluto, skyExoplanet, visibleStars, neighbourhood, milkyWayBand, grandTour,
   moonPhases, moonrise, origin, seasons, retrograde, poleStarScene, starlight, skylight, telescope, comets, aurora, satellites, tides, starDrift, parallax, lightTime, life, voyager, sizes, localGroup, expansion,
-  chicxulub, asteroids, iceAges, coldSnap, solarStorms, stardust,
+  chicxulub, asteroids, iceAges, coldSnap, solarStorms, stardust, madeOf,
 ];

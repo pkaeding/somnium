@@ -32,6 +32,7 @@ import { CometLayer } from './comet';
 import { SITE } from '../core/chicxulub';
 import { StormLayer } from './storm';
 import { BubbleLayer } from './bubble';
+import { MadeLayer } from './made';
 import { AsteroidLayer } from './asteroids';
 import { OldEarthLayer } from './oldearth';
 import { SkylightLayer } from './skylight';
@@ -72,6 +73,7 @@ export class Engine {
   readonly asteroids = new AsteroidLayer();
   readonly storm = new StormLayer();
   readonly bubble = new BubbleLayer();
+  readonly made = new MadeLayer();
   /** How far out the camera may go, AU. */
   maxDist = MAX_DIST;
   readonly skyline = new SkylineLayer();
@@ -131,7 +133,7 @@ export class Engine {
     this.oldEarth = new OldEarthLayer(quality, SITE.then);
     this.stream = this.layer(new StreamLayer(quality));
     this.neighbourhood = this.layer(new NeighbourhoodLayer(catalog, meta.nakedEye));
-    for (const l of [this.orbits, this.guides, this.lines, this.shadows, this.meteors, this.surface, this.skyline, this.localGroup, this.expansion, this.impact, this.skylight, this.oldEarth, this.asteroids, this.storm, this.bubble]) this.layer(l);
+    for (const l of [this.orbits, this.guides, this.lines, this.shadows, this.meteors, this.surface, this.skyline, this.localGroup, this.expansion, this.impact, this.skylight, this.oldEarth, this.asteroids, this.storm, this.bubble, this.made]) this.layer(l);
     this.comets = this.layer(new CometLayer(quality));
     this.lineup = this.layer(new LineupLayer(quality));
     this.life = this.layer(new LifeLayer(quality));
