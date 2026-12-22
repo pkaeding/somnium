@@ -8,6 +8,8 @@ the cloudy stripe in the sky?*
 Named after *Somnium* ("The Dream"), Johannes Kepler's story of a journey to the
 Moon, published in 1634, which describes how the sky looks from there.
 
+**See it: <https://pkaeding.github.io/somnium/>**
+
 ```bash
 npm install
 npm run dev        # then open the address it prints
