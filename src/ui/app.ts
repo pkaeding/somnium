@@ -1,3 +1,4 @@
+import { hush } from './play';
 import { rateLabel } from '../core/clock';
 import { altAz } from '../core/observer';
 import { exoStarOffset, exoOrigin } from '../core/exo';
@@ -206,6 +207,8 @@ export class App {
     e.marks.marks = [];
     e.collision.visible = false;
     e.hunt.world = null;
+    e.ripples.pair = null;
+    hush();
     e.blackHoles.falling = false;
     e.blackHoles.turn = 0;
     e.maxDist = MAX_DIST;

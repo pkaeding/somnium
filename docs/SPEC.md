@@ -74,6 +74,7 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | How do we know what stars are made of? | `starlight` | Measured light of ten stars split into colours, next to the lines of seven substances; hot to cool; sliding toward red when moving away |
 | What would I see through a telescope? | `telescope` | Ten targets through eyes, binoculars and two telescopes, at true field of view; the middle at life size; as eye or camera; where and when to look |
 | What are the northern lights? | `aurora` | Under the curtains in Tromsø; the ring from space; what your own city would need; as a camera or as eyes see it |
+| What happens when two black holes collide? | `ripples` | Two holes spiral together on a sheet of ripples; choose their masses, hear them, and see the real signal of 2015 stretch space at Earth |
 | How do you fly faster without any fuel? | `slingshot` | Choose how close and on which side to pass Jupiter, arriving as Voyager 2 did; gain, lose or climb, and try to hit Saturn |
 | How far have we sent anything? | `voyager` | Voyagers, Pioneers and New Horizons on their real paths; the journey; eleven planet passes and what each did to the speed; Voyager 1's look back at Earth |
 | How do stars live and die? | `life` | Five weights of star from birth to white dwarf, neutron star or black hole; the Sun's future with the planets' orbits; five stars at the same age |

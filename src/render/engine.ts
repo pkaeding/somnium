@@ -29,6 +29,7 @@ import { AuroraLayer } from './aurora';
 import { SatelliteLayer } from './satellites';
 import { HuntLayer } from './hunt';
 import { LineupLayer } from './lineup';
+import { RipplesLayer } from './ripples';
 import { CometLayer } from './comet';
 import { SITE } from '../core/chicxulub';
 import { StormLayer } from './storm';
@@ -85,6 +86,7 @@ export class Engine {
   readonly lines = new LineLayer();
   readonly lineup: LineupLayer;
   readonly hunt: HuntLayer;
+  readonly ripples: RipplesLayer;
   readonly life: LifeLayer;
   readonly satellites: SatelliteLayer;
   readonly aurora: AuroraLayer;
@@ -143,6 +145,7 @@ export class Engine {
     this.comets = this.layer(new CometLayer(quality));
     this.lineup = this.layer(new LineupLayer(quality));
     this.hunt = this.layer(new HuntLayer(quality));
+    this.ripples = this.layer(new RipplesLayer());
     this.life = this.layer(new LifeLayer(quality));
     this.satellites = this.layer(new SatelliteLayer());
     this.aurora = this.layer(new AuroraLayer(quality));

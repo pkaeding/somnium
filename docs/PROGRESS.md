@@ -7,7 +7,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 453 unit tests (6 s), 96 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 458 unit tests (6 s), 97 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Ripples in space (`core/ripples.ts`, `render/ripples.ts`, `ui/play.ts`, `scenes/ripples.ts`). The approach is the standard first-order inspiral, then the merged hole’s own note. The Earth view shows and plays the real 2015 recording. Sound only ever starts from a click.
 - Stealing speed (`core/sling.ts`, `scenes/sling.ts`). Aim past Jupiter from Voyager 2’s real approach. Jupiter alone pulls during the pass and the Sun alone afterwards; Voyager’s own aim then reaches Saturn within 0.05 AU, which the tests check.
 - Finding hidden worlds (`core/hunt.ts`, `render/hunt.ts`, `ui/readings.ts`, `scenes/hunt.ts`). Dips and wobbles from real sizes, masses and orbits; “found” follows Kepler’s rule of three crossings and 7.1 times the noise. The noise is simulated and the page says so.
 - Kepler’s dream (`core/dream.ts`, `scenes/dream.ts`). Living on the Moon: Earth’s height, phases and the month-long day come from the same ephemeris and Moon rotation as everything else. `Row.range` in `ui/record.ts` fixes a curve’s scale, so a small wander looks small.
