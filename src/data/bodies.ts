@@ -47,4 +47,4 @@ export const BODIES: readonly BodyInfo[] = [
 
 export const BODY: Readonly<Record<BodyId, BodyInfo>> = Object.fromEntries(BODIES.map((x) => [x.id, x])) as Record<BodyId, BodyInfo>;
 export const PLANETS: readonly BodyId[] = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
-export const isBodyId = (s: string): s is BodyId => s in BODY;
+export const isBodyId = (s: string): s is BodyId => Object.hasOwn(BODY, s);

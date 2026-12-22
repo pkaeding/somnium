@@ -16,6 +16,10 @@
 
     <nav id="menu" class="panel" aria-label="Questions">
       <header><h1>Cosmos</h1><button id="menu-toggle" type="button" aria-label="Show or hide the questions">Questions</button></header>
+      <div id="find">
+        <input id="search" type="search" placeholder="Fly to…" aria-label="Search for a planet, star or constellation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+        <ul id="hits" role="listbox" hidden></ul>
+      </div>
       <ol id="questions"></ol>
     </nav>
 
@@ -42,6 +46,7 @@
       <label><span>Date (UTC)</span><input id="date" type="datetime-local" min="1600-01-01T00:00" max="2499-12-31T23:59"></label>
       <button id="now" type="button">Now</button>
       <label><span>Sky from</span><select id="place"></select></label>
+      <button id="share" type="button">Copy link</button>
     </div>
     <div id="toast" class="panel" role="status" hidden></div>
     <div id="fatal" class="panel" hidden><h2>No sky tonight</h2><p></p></div>

@@ -8,7 +8,10 @@ import { DEFAULT_OPTIONS, type Frame, type Options } from '../render/frame';
 import type { Engine, Inset } from '../render/engine';
 import { SCENES } from '../scenes';
 import type { SceneDef } from '../scenes/types';
+import { decodeView, encodeView } from '../core/link';
+import { worldToRaDec } from '../core/frames';
 import { bindControl, el } from './controls';
+import { bindSearch } from './search';
 import { CITIES, type Place } from '../data/places';
 
 const RATES: { v: number; label: string }[] = [
@@ -16,6 +19,10 @@ const RATES: { v: number; label: string }[] = [
   { v: 0, label: 'paused' }, { v: 1, label: 'real time' }, { v: 60, label: '1 min/s' }, { v: 900, label: '15 min/s' }, { v: 3600, label: '1 hour/s' },
   { v: 6 * 3600, label: '6 hours/s' }, { v: 86400, label: '1 day/s' }, { v: 86400 * 5, label: '5 days/s' }, { v: 86400 * 30, label: '1 month/s' }, { v: 86400 * 365.25, label: '1 year/s' },
 ];
+
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** Month when a right ascension (degrees) is due south at 10 pm: the Sun is then 150 degrees west of it. */
+export const bestMonth = (ra: number): string => MONTH_NAMES[Math.floor((((ra - 150 + 720) % 360) / 30 + 2.68) % 12)]!;
 
 /** Ties scenes, engine and panels together. Scenes talk to this, never to the DOM. */
 export class App {
@@ -36,6 +43,8 @@ export class App {
     engine.blocked = () => [...root.querySelectorAll('.panel')].filter((p) => (p as HTMLElement).offsetParent !== null).map((p) => p.getBoundingClientRect());
     this.buildList();
     this.buildTimebar();
+    bindSearch(this, this.$('#search') as HTMLInputElement, this.$('#hits'));
+    this.$('#share').addEventListener('click', () => void this.share());
     window.addEventListener('hashchange', () => this.fromHash(false));
     window.addEventListener('keydown', (e) => this.key(e));
     this.$('#card-close').addEventListener('click', () => root.classList.toggle('card-hidden'));
@@ -61,6 +70,48 @@ export class App {
     if (this.engine.view.mode === 'orbit') this.engine.focus(t);
     else if (t.kind === 'body') this.engine.view.track = t.id;
     this.updateInfo();
+  }
+  /** Travel to something from wherever you are, including from the ground. */
+  visit(t: TargetRef): void {
+    if (this.engine.view.mode === 'surface') {
+      // Things too close together to orbit at life size are easier to find with their names on.
+      this.options({ bodyNames: true, starNames: true, orbits: true, enlarge: 1 });
+      this.inset(null);
+    }
+    this.viewId = '';
+    this.picked = t;
+    this.engine.focus(t);
+    this.updateInfo();
+  }
+  /** Turn to face a constellation. On the ground it may be below the horizon, so do it from space. */
+  showConstellation(k: number): void {
+    this.options({ constellations: true, constellationNames: true, starNames: true, orbits: false, enlarge: 1, limitMag: 6 });
+    this.inset(null);
+    this.engine.constellations.highlight = k;
+    const d = this.engine.constellationCentre(k, [0, 0, 0]);
+    this.viewId = '';
+    // Stand near the Sun, just off to one side, looking outward.
+    const pos = [d[0] * 1000, d[1] * 1000 + 30, d[2] * 1000] as const;
+    const { ra, dec } = worldToRaDec(d);
+    const name = this.engine.meta.constellations[k]!;
+    this.engine.go({ mode: 'orbit', target: { kind: 'point', name: name.name, pos, min: 1 }, yaw: Math.atan2(d[2], -d[0]), pitch: Math.asin(-d[1]), dist: 1000, fov: 48 });
+    this.toast(`${name.name}, ${name.english}. Best seen at 10 pm around ${bestMonth(ra)}${dec > 50 ? ', and up all year in the north' : dec < -50 ? ', and only from the south' : ''}.`);
+  }
+  /** Copy a link to exactly what is on screen. */
+  async share(): Promise<void> {
+    const q = encodeView({ scene: this.scene!.id, ms: this.engine.clock.ms, view: this.engine.view }, this.location.name === 'My location');
+    if (!q) {
+      this.toast('This view shows the sky from your location, so no link was made. Choose a city first.');
+      return;
+    }
+    const url = `${location.origin}${location.pathname}${location.search}#${q}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      this.toast('Link to this view copied.');
+    } catch {
+      history.replaceState(null, '', `#${q}`);
+      this.toast('The browser blocked copying, so the link is in the address bar instead.');
+    }
   }
   refreshView(): void { this.showView(this.viewId); }
   showView(id: string, instant = false): void {
@@ -109,6 +160,7 @@ export class App {
     e.neighbourhood.shellPc = 0;
     e.meteors.rate = 0;
     e.orbits.highlight = null;
+    e.constellations.highlight = -1;
     e.shadows.caster = 'both';
     this.time(this.today);
     this.rate(1);
@@ -123,8 +175,17 @@ export class App {
   }
   fromHash(instant: boolean): void {
     const id = new URLSearchParams(location.hash.slice(1)).get('scene');
-    if (id && id === this.scene?.id) return;
+    const shared = decodeView(location.hash);
+    if (!shared && id && id === this.scene?.id) return;
     this.load(id ?? SCENES[0]!.id, { instant });
+    if (shared) {
+      this.time(shared.ms);
+      this.rate(0);
+      this.viewId = '';
+      if (shared.view.mode === 'surface') this.options({ enlarge: 1, orbits: false });
+      this.go(shared.view, instant);
+      this.refresh();
+    }
   }
 
   private buildList(): void {

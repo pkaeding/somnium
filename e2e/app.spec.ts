@@ -107,3 +107,35 @@ test('fits a phone', async ({ sky, page }) => {
   await page.locator('#menu-toggle').click();
   await expect(page.locator('#questions')).toBeVisible();
 });
+
+test('search flies to a star, a planet from the ground, and a constellation', async ({ sky, page }) => {
+  await sky.open();
+  await sky.load('night-sky', 'pole');
+  await page.locator('#search').fill('satur');
+  await expect(page.locator('#hits li').first()).toContainText('Saturn');
+  await page.locator('#search').press('Enter');
+  await sky.settle();
+  await expect(sky.label('Saturn')).toBeVisible();
+  await page.locator('#search').fill('orion');
+  await page.locator('#hits li').first().click();
+  await sky.settle();
+  await expect(sky.label('Orion')).toBeVisible();
+  await expect(page.locator('#toast')).toContainText('January');
+  await page.locator('#search').fill('qqqq');
+  await expect(page.locator('#hits')).toContainText('Nothing by that name');
+});
+
+test('a copied link brings back the same view', async ({ sky, page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await sky.open();
+  await sky.load('solar-system', 'inner');
+  await page.evaluate(() => { const v = window.__cosmos.engine.view; if (v.mode === 'orbit') { v.yaw = 1.234; v.dist = 2.5; } });
+  await page.locator('#share').click();
+  const url = await page.evaluate(() => navigator.clipboard.readText());
+  await page.goto('about:blank');
+  await page.goto(url);
+  await page.waitForFunction(() => !!window.__cosmos);
+  const v = await page.evaluate(() => window.__cosmos.engine.view as { yaw: number; dist: number });
+  expect(v.yaw).toBeCloseTo(1.234, 4);
+  expect(v.dist).toBeCloseTo(2.5, 4);
+});
