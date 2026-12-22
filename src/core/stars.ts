@@ -107,3 +107,12 @@ export function kelvinToRgb(kelvin: number): Vec3 {
 
 /** Magnitude of the Sun from a distance. */
 export const sunMagFrom = (au: number): number => apparentMag(SUN_ABS_MAG, au / AU_PER_PC);
+
+/** Rough stellar radius in km from brightness and colour (Stefan-Boltzmann with a standard bolometric correction). */
+export function starRadiusKm(absMag: number, bv: number): number {
+  const T = bvToKelvin(bv);
+  const x = Math.log10(T) - 4;
+  const bc = -8.499 * x ** 4 + 13.421 * x ** 3 - 8.131 * x ** 2 - 3.901 * x - 0.438;
+  const L = 10 ** (-0.4 * (absMag + bc - 4.74));
+  return 695700 * Math.sqrt(L) * (5772 / T) ** 2;
+}

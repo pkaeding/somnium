@@ -1,0 +1,268 @@
+import { altAz } from '../core/observer';
+import { exoStarOffset, exoOrigin } from '../core/exo';
+import { formatDistance, formatLightTime } from '../core/units';
+import { add, dist, sub } from '../core/vec';
+import { exoSystem, siteState, type TargetRef, type View } from '../core/view';
+import { BODY } from '../data/bodies';
+import { DEFAULT_OPTIONS, type Frame, type Options } from '../render/frame';
+import type { Engine, Inset } from '../render/engine';
+import { SCENES } from '../scenes';
+import type { SceneDef } from '../scenes/types';
+import { bindControl, el } from './controls';
+import { CITIES, type Place } from '../data/places';
+
+const RATES: { v: number; label: string }[] = [
+  { v: -86400 * 30, label: '−1 month/s' }, { v: -86400, label: '−1 day/s' }, { v: -3600, label: '−1 hour/s' },
+  { v: 0, label: 'paused' }, { v: 1, label: 'real time' }, { v: 60, label: '1 min/s' }, { v: 900, label: '15 min/s' }, { v: 3600, label: '1 hour/s' },
+  { v: 6 * 3600, label: '6 hours/s' }, { v: 86400, label: '1 day/s' }, { v: 86400 * 5, label: '5 days/s' }, { v: 86400 * 30, label: '1 month/s' }, { v: 86400 * 365.25, label: '1 year/s' },
+];
+
+/** Ties scenes, engine and panels together. Scenes talk to this, never to the DOM. */
+export class App {
+  scene: SceneDef | null = null;
+  viewId = '';
+  location: Place = CITIES[0]!;
+  /** "Now", fixed when the page opened, so scenes are reproducible. */
+  readonly today: number;
+  private refreshers: (() => void)[] = [];
+  private lastUi = 0;
+  private picked: TargetRef | null = null;
+
+  constructor(readonly engine: Engine, readonly root: HTMLElement, today: number) {
+    this.today = today;
+    engine.clock.ms = today;
+    engine.onFrame = (f) => this.frame(f);
+    engine.onPick = (t) => this.select(t);
+    engine.blocked = () => [...root.querySelectorAll('.panel')].filter((p) => (p as HTMLElement).offsetParent !== null).map((p) => p.getBoundingClientRect());
+    this.buildList();
+    this.buildTimebar();
+    window.addEventListener('hashchange', () => this.fromHash(false));
+    window.addEventListener('keydown', (e) => this.key(e));
+    this.$('#card-close').addEventListener('click', () => root.classList.toggle('card-hidden'));
+    this.$('#menu-toggle').addEventListener('click', () => root.classList.toggle('menu-hidden'));
+    this.$('#info-close').addEventListener('click', () => { this.picked = null; this.updateInfo(); });
+  }
+  $(sel: string): HTMLElement { return this.root.querySelector(sel) as HTMLElement; }
+
+  // ---- used by scenes ----
+
+  options(o: Partial<Options>): void { this.engine.options = { ...this.engine.options, ...o }; }
+  time(ms: number): void { this.engine.clock.ms = ms; }
+  /** Simulated seconds per second. Zero pauses. */
+  rate(r: number): void {
+    this.engine.clock.playing = r !== 0;
+    if (r !== 0) this.engine.clock.rate = r;
+  }
+  go(v: View, instant: boolean): void { this.engine.go(v, { instant }); }
+  inset(i: Inset | null): void { this.engine.inset = i; }
+  resetEphemeris(): void { this.engine.invalidate(); }
+  select(t: TargetRef): void {
+    this.picked = t;
+    if (this.engine.view.mode === 'orbit') this.engine.focus(t);
+    this.updateInfo();
+  }
+  refreshView(): void { this.showView(this.viewId); }
+  showView(id: string, instant = false): void {
+    const v = this.scene?.views.find((x) => x.id === id) ?? this.scene?.views[0];
+    if (!v) return;
+    this.viewId = v.id;
+    v.go(this, instant);
+    this.refresh();
+  }
+  formatDate(ms = this.engine.clock.ms): string {
+    return new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  }
+  /** Turn a surface view toward our Sun, wherever we are standing. */
+  lookAtSun(): void { this.lookToward([0, 0, 0]); }
+  /** Turn toward the star whose planet we are standing on. */
+  lookAtHost(): void {
+    const v = this.engine.view;
+    if (v.mode !== 'surface' || v.site.kind !== 'exo') return;
+    const s = exoSystem(v.site.system);
+    this.lookToward(add(exoOrigin(s), exoStarOffset(s, 0, this.engine.clock.ms)));
+  }
+  private lookToward(p: readonly [number, number, number]): void {
+    const v = this.engine.view;
+    if (v.mode !== 'surface') return;
+    const s = siteState(v.site, this.engine.clock.ms);
+    const a = altAz(s, sub(p, s.eye));
+    v.az = a.az;
+    // Keep some ground in shot, even if the target is below it.
+    v.alt = Math.max(24, Math.min(80, a.alt));
+  }
+
+  // ---- scenes ----
+
+  load(id: string, opts: { instant?: boolean; view?: string } = {}): void {
+    const s = SCENES.find((x) => x.id === id) ?? SCENES[0]!;
+    const e = this.engine;
+    this.scene = s;
+    this.picked = null;
+    // Every scene starts from the same clean state, so order of visiting never matters.
+    e.options = { ...DEFAULT_OPTIONS };
+    e.inset = null;
+    e.spinOverride.clear();
+    e.invalidate();
+    e.stream.visible = false;
+    e.neighbourhood.visible = false;
+    e.neighbourhood.shellPc = 0;
+    e.meteors.rate = 0;
+    e.orbits.highlight = null;
+    e.shadows.caster = 'both';
+    this.time(this.today);
+    this.rate(1);
+    s.setup(this);
+    e.extraLabels = s.labels ? (f) => s.labels!(this, f) : null;
+    if (location.hash !== `#scene=${s.id}`) history.replaceState(null, '', `#scene=${s.id}`);
+    this.buildCard(s);
+    this.showView(opts.view ?? s.views[0]!.id, opts.instant);
+    this.updateInfo();
+    this.root.classList.remove('card-hidden');
+    for (const b of this.root.querySelectorAll<HTMLElement>('#questions button')) b.setAttribute('aria-current', String(b.dataset.scene === s.id));
+  }
+  fromHash(instant: boolean): void {
+    const id = new URLSearchParams(location.hash.slice(1)).get('scene');
+    if (id && id === this.scene?.id) return;
+    this.load(id ?? SCENES[0]!.id, { instant });
+  }
+
+  private buildList(): void {
+    const list = this.$('#questions');
+    for (const s of SCENES) {
+      const b = el('button', { type: 'button' }, s.title);
+      b.dataset.scene = s.id;
+      b.title = s.question;
+      b.addEventListener('click', () => this.load(s.id));
+      list.append(el('li', {}, b));
+    }
+  }
+  private buildCard(s: SceneDef): void {
+    this.$('#question').textContent = s.question;
+    this.$('#answer').replaceChildren(...s.answer.map((p) => el('p', {}, p)));
+    const views = this.$('#views');
+    views.hidden = s.views.length < 2;
+    views.replaceChildren(...s.views.map((v) => {
+      const b = el('button', { type: 'button' }, v.label);
+      b.dataset.view = v.id;
+      b.addEventListener('click', () => this.showView(v.id));
+      return b;
+    }));
+    const bound = s.controls(this).map(bindControl);
+    this.$('#controls').replaceChildren(...bound.map((b) => b.node));
+    this.refreshers = bound.map((b) => b.refresh);
+    const i = SCENES.indexOf(s);
+    const next = SCENES[(i + 1) % SCENES.length]!;
+    const nb = this.$('#next') as HTMLButtonElement;
+    nb.textContent = `Next: ${next.title}`;
+    nb.onclick = () => this.load(next.id);
+  }
+
+  // ---- time bar ----
+
+  private buildTimebar(): void {
+    const rate = this.$('#rate') as HTMLInputElement;
+    rate.max = String(RATES.length - 1);
+    rate.addEventListener('input', () => { this.rate(RATES[Number(rate.value)]!.v); this.refresh(); });
+    this.$('#play').addEventListener('click', () => this.togglePlay());
+    this.$('#now').addEventListener('click', () => { this.time(Date.now()); this.rate(1); this.refresh(); });
+    const date = this.$('#date') as HTMLInputElement;
+    date.addEventListener('change', () => {
+      const t = Date.parse(`${date.value}Z`);
+      if (Number.isFinite(t)) this.time(t);
+    });
+    const sel = this.$('#place') as HTMLSelectElement;
+    CITIES.forEach((c, i) => sel.append(el('option', { value: String(i) }, c.name)));
+    sel.append(el('option', { value: 'me' }, 'Use my location'));
+    sel.addEventListener('change', () => this.choosePlace(sel));
+  }
+  private choosePlace(sel: HTMLSelectElement): void {
+    const set = (p: Place) => {
+      this.location = p;
+      const v = this.engine.view;
+      if (v.mode === 'surface' && v.site.kind === 'body' && v.site.body === 'earth') this.refreshView();
+    };
+    if (sel.value !== 'me') { set(CITIES[Number(sel.value)]!); return; }
+    // Stays in this page: never stored, logged or put in the URL.
+    navigator.geolocation?.getCurrentPosition(
+      (p) => set({ name: 'My location', lat: p.coords.latitude, lon: p.coords.longitude }),
+      () => { sel.value = String(Math.max(0, CITIES.indexOf(this.location))); this.toast('Your browser did not share a location. Pick a city instead.'); },
+    );
+  }
+  togglePlay(): void {
+    this.engine.clock.playing = !this.engine.clock.playing;
+    this.refresh();
+  }
+  toast(msg: string): void {
+    const t = this.$('#toast');
+    t.textContent = msg;
+    t.hidden = false;
+    setTimeout(() => { t.hidden = true; }, 5000);
+  }
+  private key(e: KeyboardEvent): void {
+    if ((e.target as HTMLElement).matches('input, select, textarea')) return;
+    const k = 40;
+    const act: Record<string, () => void> = {
+      ' ': () => this.togglePlay(), ArrowLeft: () => this.engine.rotate(k, 0), ArrowRight: () => this.engine.rotate(-k, 0),
+      ArrowUp: () => this.engine.rotate(0, k), ArrowDown: () => this.engine.rotate(0, -k),
+      '+': () => this.engine.zoom(-0.25), '=': () => this.engine.zoom(-0.25), '-': () => this.engine.zoom(0.25),
+      h: () => this.root.classList.toggle('ui-hidden'),
+    };
+    if (e.key === ' ' && (e.target as HTMLElement).matches('button')) return;
+    const f = act[e.key];
+    if (f) { e.preventDefault(); f(); }
+  }
+
+  // ---- each frame ----
+
+  private frame(f: Frame): void {
+    this.scene?.tick?.(this, f);
+    if (f.t - this.lastUi < 0.12) return;
+    this.lastUi = f.t;
+    this.refresh();
+  }
+  refresh(): void {
+    const c = this.engine.clock;
+    for (const r of this.refreshers) r();
+    const date = this.$('#date') as HTMLInputElement;
+    if (document.activeElement !== date) date.value = new Date(c.ms).toISOString().slice(0, 16);
+    const eff = c.playing ? c.rate : 0;
+    let i = 0;
+    RATES.forEach((r, k) => { if (Math.abs(r.v - eff) < Math.abs(RATES[i]!.v - eff)) i = k; });
+    const rate = this.$('#rate') as HTMLInputElement;
+    if (document.activeElement !== rate || !c.playing) rate.value = String(i);
+    this.$('#rate-label').textContent = RATES[i]!.label;
+    this.$('#play').textContent = c.playing ? 'Pause' : 'Play';
+    for (const b of this.root.querySelectorAll<HTMLElement>('#views button')) b.setAttribute('aria-pressed', String(b.dataset.view === this.viewId));
+    // Say so whenever something is not drawn to scale.
+    const o = this.engine.options;
+    const notes: string[] = [];
+    if (this.engine.view.mode === 'orbit') {
+      if (o.enlarge > 1.01) notes.push(`Planets drawn ×${Math.round(o.enlarge)} too big`);
+      if (o.tilt > 1.01) notes.push(`Orbit tilts ×${o.tilt.toFixed(1)}`);
+    }
+    const badge = this.$('#scale-badge');
+    badge.hidden = notes.length === 0;
+    badge.textContent = notes.join(' · ');
+    const ins = this.$('#inset');
+    const on = this.engine.inset !== null && !this.engine.travelling;
+    ins.hidden = !on;
+    if (on) {
+      const r = this.engine.insetRect();
+      Object.assign(ins.style, { left: `${r.x}px`, bottom: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px` });
+      this.$('#inset-title').textContent = this.engine.inset!.title;
+    }
+    this.updateInfo();
+  }
+  private updateInfo(): void {
+    const box = this.$('#info');
+    box.hidden = !this.picked;
+    if (!this.picked) return;
+    const t = this.picked;
+    const p = this.engine.positionOf(t);
+    this.$('#info-name').textContent = t.kind === 'body' ? BODY[t.id].name : t.name;
+    this.$('#info-text').textContent = t.kind === 'body' ? BODY[t.id].blurb : 'A star. Its colour shows its temperature: red is cool, blue is hot.';
+    const earth = this.engine.positionOf({ kind: 'body', id: 'earth' });
+    const d = dist(p, earth);
+    this.$('#info-dist').textContent = t.kind === 'body' && t.id === 'earth' ? '' : `${formatDistance(d)} from Earth. Its light takes ${formatLightTime(d)} to get here.`;
+  }
+}

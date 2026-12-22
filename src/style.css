@@ -1,0 +1,100 @@
+:root {
+  --ink: #ece6d8; --dim: #a39f97; --night: #070810; --panel: rgba(10, 11, 20, 0.86); --rule: rgba(236, 230, 216, 0.16);
+  --amber: #f0c15a; --blue: #8fb2ff;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'URW Palladio L', Georgia, serif;
+  --sans: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+#app { position: fixed; inset: 0; font: 15px/1.5 var(--sans); color: var(--ink); }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+canvas:active { cursor: grabbing; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 1px solid var(--rule); border-radius: 4px; padding: 5px 11px; }
+button:hover { border-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+input[type='range'] { accent-color: var(--amber); width: 100%; margin: 0; }
+input[type='checkbox'] { accent-color: var(--amber); width: 16px; height: 16px; margin: 0; }
+select, input[type='datetime-local'] { background: #151726; border: 1px solid var(--rule); border-radius: 4px; padding: 4px 8px; }
+.panel { position: absolute; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
+
+#menu { left: 16px; top: 16px; width: 212px; max-height: calc(100% - 120px); overflow-y: auto; }
+#menu header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 8px; }
+h1 { font: 400 23px/1 var(--serif); margin: 0; }
+#menu-toggle { display: none; }
+#questions { list-style: none; margin: 0; padding: 0 6px 8px; }
+#questions button { width: 100%; text-align: left; border: 0; border-left: 2px solid transparent; border-radius: 0; padding: 5px 9px; color: var(--dim); font-size: 14px; }
+#questions button:hover { color: var(--ink); }
+#questions button[aria-current='true'] { color: var(--ink); border-left-color: var(--amber); }
+
+#card { right: 16px; top: 16px; width: 344px; max-height: calc(100% - 120px); overflow-y: auto; }
+#card-body { padding: 18px 20px 20px; }
+#card h2, #fatal h2 { font: 400 25px/1.2 var(--serif); margin: 0 26px 14px 0; text-wrap: balance; }
+#card-close { position: absolute; right: 10px; top: 12px; border: 0; padding: 2px 8px; color: var(--dim); }
+#card-close::before { content: '–'; font-size: 20px; line-height: 1; }
+#answer p { margin: 0 0 11px; color: #d6d0c4; }
+#answer { border-top: 1px solid var(--rule); padding-top: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; }
+#views { margin-bottom: 14px; }
+#views button, .ctl button { font-size: 13.5px; }
+#views button[aria-pressed='true'] { background: var(--ink); color: var(--night); border-color: var(--ink); }
+.ctl { margin: 0 0 13px; font-size: 14px; }
+.ctl label, .lab, dt { color: var(--dim); }
+.lab { display: block; margin-bottom: 5px; }
+.ctl-slider { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; }
+.ctl-slider input { grid-column: 1 / -1; }
+.ctl-slider output { font-variant-numeric: tabular-nums; }
+.ctl-toggle { display: flex; align-items: center; gap: 9px; }
+.ctl-toggle label { color: var(--ink); }
+.ctl-choice { display: grid; gap: 4px; }
+.ctl-read dd { margin: 0; font-variant-numeric: tabular-nums; }
+#next { width: 100%; margin-top: 6px; padding: 9px; border-color: var(--amber); }
+.card-hidden #card { width: auto; }
+.card-hidden #card-body { display: none; }
+.card-hidden #card-close { position: static; color: var(--ink); padding: 8px 14px; }
+.card-hidden #card-close::before { content: 'Explain'; font-size: 14px; }
+
+#timebar { left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: end; gap: 14px; padding: 10px 14px; font-size: 13.5px; max-width: calc(100% - 32px); }
+#timebar label { display: grid; gap: 3px; }
+#timebar label span { color: var(--dim); font-size: 12.5px; line-height: 1.2; }
+#timebar .rate { width: 170px; }
+#play { min-width: 68px; }
+
+#info { left: 244px; top: 16px; width: 270px; padding: 12px 16px; font-size: 14px; }
+#info h3 { font: 400 19px/1.2 var(--serif); margin: 0 24px 6px 0; }
+#info p { margin: 0 0 6px; }
+#info-dist { color: var(--dim); }
+#info-close { position: absolute; right: 6px; top: 6px; border: 0; padding: 2px 8px; font-size: 18px; line-height: 1; }
+
+#scale-badge { left: 50%; top: 16px; transform: translateX(-50%); padding: 4px 12px; font-size: 13px; color: var(--amber); }
+#inset { margin: 0; background: none; border-color: rgba(236, 230, 216, 0.5); border-radius: 0; pointer-events: none; }
+#inset-title { position: absolute; left: 0; bottom: 100%; padding: 3px 0; font-size: 13px; white-space: nowrap; }
+#toast { left: 50%; bottom: 100px; transform: translateX(-50%); padding: 10px 16px; }
+#fatal { left: 50%; top: 40%; transform: translate(-50%, -50%); padding: 24px 28px; width: min(440px, 90%); }
+
+#labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.label { position: absolute; left: 0; top: 0; border: 0; padding: 0 4px; white-space: nowrap; font-size: 13px; line-height: 17px; text-shadow: 0 0 4px #000, 0 0 2px #000; pointer-events: auto; will-change: transform; }
+.label[disabled] { pointer-events: none; cursor: default; }
+.label-body { color: var(--ink); }
+.label-star { color: #c9c6be; font-size: 12px; }
+.label-constellation { color: #7f9fe8; font: italic 14px/17px var(--serif); }
+.label-compass { color: var(--amber); font-weight: 600; }
+.label-place { color: var(--amber); }
+.label-line { color: #b9a7e0; font-size: 12.5px; }
+.ui-hidden .panel:not(#inset) { display: none; }
+
+@media (max-width: 900px) {
+  #menu { width: auto; right: auto; }
+  #menu header { padding: 8px 12px; gap: 14px; }
+  #menu-toggle { display: block; }
+  #menu:has(#questions) #questions { display: none; }
+  .menu-hidden #menu #questions { display: block; }
+  #card { top: auto; bottom: 92px; right: 8px; left: 8px; width: auto; max-height: 44%; }
+  .card-hidden #card { left: auto; }
+  #info { left: 8px; top: 72px; }
+  #timebar { left: 8px; right: 8px; bottom: 8px; transform: none; max-width: none; overflow-x: auto; }
+  #inset { transform: translateY(-60%); }
+}
+@media (prefers-reduced-motion: no-preference) { .panel { transition: border-color 0.2s; } }
