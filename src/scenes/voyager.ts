@@ -108,7 +108,7 @@ export const voyager: SceneDef = {
       a.time(PORTRAIT);
       a.rate(0);
       const eye = probeState(craft, PORTRAIT)!.r;
-      a.inset({ title: 'Earth, through its telescope', view: from(eye, position('earth', PORTRAIT), { kind: 'body', id: 'earth' }, 0.4), options: { bodyNames: true, limitMag: 9.5 } });
+      a.inset({ title: 'Earth, through its telescope (dot drawn bolder)', view: from(eye, position('earth', PORTRAIT), { kind: 'body', id: 'earth' }, 0.4), options: { bodyNames: true, limitMag: 9.5 } });
       a.go(from(eye, [0, 0, 0], { kind: 'body', id: 'sun' }, 70), i);
     } },
   ],

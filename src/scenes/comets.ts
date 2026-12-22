@@ -58,7 +58,7 @@ export const comets: SceneDef = {
     e.comets.comet = comet;
     e.comets.gas = e.comets.dust = true;
     app.time(perihelion(comet) + 28 * DAY);
-    app.rate(DAY);
+    app.rate((DAY / 1000) * 2);
     e.lines.set('path', { space: 'world', color: '#8fd6c0', alpha: 0.6, width: 1.8, pts: () => cometPath(comet, 500, app.viewId === 'orbit' ? Infinity : 12) });
     e.lines.set('going', { space: 'world', color: '#ff7d5c', alpha: 0.95, width: 2.5, pts: (f) => {
       if (!chasing(app)) return [];

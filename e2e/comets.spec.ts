@@ -42,3 +42,18 @@ test('Comets: Hale-Bopp hangs in the evening sky of 1997, and leaves with its sc
   await sky.load('night-sky');
   await expect(sky.label('Comet Hale-Bopp')).toBeHidden();
 });
+
+test('no scene runs its clock absurdly fast', async ({ sky, page }) => {
+  await sky.open();
+  // Milliseconds passed off as seconds once sent Halley's Comet flying at 1,000 days a second.
+  const fast = await page.evaluate(() => {
+    const { app, engine, scenes } = window.__cosmos;
+    return scenes.flatMap((s) => s.views.map((v) => {
+      engine.clock.rate = 1;
+      app.load(s.id, { instant: true, view: v });
+      engine.clock.playing = false;
+      return { at: `${s.id}:${v}`, days: Math.abs(engine.clock.rate) / 86400 };
+    })).filter((x) => x.days > 60);
+  });
+  expect(fast).toEqual([]);
+});

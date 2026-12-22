@@ -7,7 +7,7 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 337 unit tests (3 s), 63 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 337 unit tests (3 s), 64 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
 - The way out (`core/probes.ts`, `data/probepaths.ts`, `scenes/voyager.ts`): drawn with the shared line layer, no layer of its own.
 - Satellites (`core/satellites.ts`, `data/satellites.ts`, `render/satellites.ts`, `scenes/satellites.ts`). Orbits are a snapshot of 22 December 2026, so pass times go stale; the card says so. To refresh: download the three CelesTrak groups again and rebuild the data file.
 - The life of a star (`core/life.ts`, `data/startracks.ts`, `render/life.ts`, `scenes/life.ts`): real model tracks up to the end of the star; explosion, neutron star, black hole and gas clouds are simple formulas and drawings.
@@ -28,9 +28,9 @@ Working notes so a fresh context can pick up. Newest state first.
 - Phases of Phobos, Deimos, Titan and all exoplanets are arbitrary; periods and distances are real.
 - Nebulae and clusters have no motion data, so they are hidden whenever the star clock is off today.
 - 47 Tucanae is drawn about 60% of its true half-light size (King 1962 formula).
-- quality=high was checked at 480x300 only: too slow for software rendering at full size.
+- quality=high was checked at 480x300, plus one full-size view (life of a star): too slow for software rendering. The newest scenes were checked at medium and on a phone-sized screen.
 - Line-up star radii: Rigel's depends on an uncertain distance; Betelgeuse, Arcturus and VY CMa were matched to secondary lists only.
 
 ## Next
 - The user ran it on their own machine: smooth. Exact frame rates still not measured.
-- Ideas: a phone-sized check of the newest scenes; a look at high quality at full size; the aurora; what a telescope shows.
+- Ideas: the aurora; what a telescope shows.

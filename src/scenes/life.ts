@@ -30,7 +30,8 @@ let placed = '';
 const now = (): LifeState => lifeAt(star, at);
 const sunToday = () => placeAtAge(lifeStar('1'), SUN_NOW);
 const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-const room = ({ engine: { width, height } }: App) => Math.max(0.4, (width > 900 ? width - 600 : width) / height);
+/** Clear width over height. On tall screens the engine already fits the view to the width. */
+const room = ({ engine: { width, height } }: App) => (width < height ? 1 : Math.max(0.4, (width > 900 ? width - 600 : width) / height));
 const siblingAt = (i: number): Vec3 => add(AT, [kmToAu((i - (LIFE_STARS.length - 1) / 2) * GAP * UNIT), 0, 0]);
 const num = (x: number, d = 2) => Number(x.toPrecision(d)).toLocaleString('en-US', { maximumSignificantDigits: d });
 const span = (y: number): string => (y >= 1e9 ? `${num(y / 1e9, 3)} billion years` : y >= 1e6 ? `${num(y / 1e6, 3)} million years` : y >= 1 ? `${num(y)} years` : `${num(y * 365.25)} days`);
