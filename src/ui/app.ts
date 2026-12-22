@@ -197,6 +197,7 @@ export class App {
     e.storm.visible = false;
     e.bubble.visible = false;
     e.made.visible = false;
+    e.marks.marks = [];
     e.maxDist = MAX_DIST;
     e.surface.hills = 1;
     e.neighbourhood.shellPc = 0;
