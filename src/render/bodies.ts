@@ -46,6 +46,9 @@ const SURFACE_FRAG = /* glsl */ `
 varying vec2 vUv; varying vec3 vPos; varying vec3 vN; varying vec3 vObj;
 uniform vec3 uSun, uColor, uAir, uLight; uniform float uSunR, uAmbient, uSeed;
 uniform sampler2D uMap, uNight, uClouds;
+#ifdef RINGS
+uniform vec4 uRing; uniform vec3 uRingAt; uniform sampler2D uRingMap;
+#endif
 uniform vec4 uOcc[${MAX_OCC}]; uniform vec3 uOccGlow[${MAX_OCC}];
 ${NOISE}
 // Fraction of the Sun hidden behind a sphere, by comparing two discs in angle space.
@@ -74,6 +77,14 @@ void main() {
   float light = smoothstep(-0.02, 0.18, d) * max(d, 0.0) + smoothstep(-0.1, 0.1, d) * 0.03;
   vec3 glow = vec3(0.0); float vis = 1.0;
   for (int i = 0; i < ${MAX_OCC}; i++) { float c = covered(vPos, uOcc[i]); vis *= 1.0 - c; glow += c * uOccGlow[i]; }
+  #ifdef RINGS
+    // Follow the sunbeam back to the ring plane: whatever ring it crosses dims it.
+    float h = dot(uRingAt - vPos, uRing.xyz) / dot(l, uRing.xyz);
+    if (h > 0.0) {
+      float rr = (length(vPos + l * h - uRingAt) / uRing.w - RING_IN) / (RING_OUT - RING_IN);
+      if (rr > 0.0 && rr < 1.0) vis *= 1.0 - 0.85 * texture2D(uRingMap, vec2(rr, 0.5)).a;
+    }
+  #endif
   vec3 col = base * uLight * (light * vis * 1.35 + uAmbient) + base * glow * max(d, 0.0);
   #ifdef NIGHTMAP
     vec3 city = texture2D(uNight, vUv).rgb; col += city * city * 1.6 * smoothstep(0.05, -0.2, d);
@@ -93,12 +104,14 @@ export function sphereGeometry(q: Quality): THREE.SphereGeometry {
   return (sphere ??= new THREE.SphereGeometry(1, ...SPHERE[q]));
 }
 
-export interface GlobeLook { color: string; texture?: string; air?: Vec3; earth?: boolean; seed?: number }
+const [RING_IN, RING_OUT] = [74500 / 58232, 140220 / 58232];
+export interface GlobeLook { rings?: boolean; color: string; texture?: string; air?: Vec3; earth?: boolean; seed?: number }
 /** A lit sphere with analytic eclipse shadows. Used for planets here and around other stars. */
 export function makeGlobe(look: GlobeLook, q: Quality): THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> {
   const defines: Record<string, string> = {};
   if (look.texture) defines.TEXTURED = '';
   if (look.earth) { defines.NIGHTMAP = ''; defines.CLOUDS = ''; }
+  if (look.rings) { defines.RINGS = ''; defines.RING_IN = RING_IN.toFixed(5); defines.RING_OUT = RING_OUT.toFixed(5); }
   const mat = new THREE.ShaderMaterial({
     // Not see-through. three draws every opaque object before any transparent one, whatever the
     // renderOrder, which would paint the stars over the planets. This keeps them in one queue.
@@ -111,6 +124,7 @@ export function makeGlobe(look: GlobeLook, q: Quality): THREE.Mesh<THREE.BufferG
       uMap: { value: look.texture ? texture(look.texture) : null },
       uNight: { value: look.earth ? texture('2k_earth_nightmap.jpg') : null },
       uClouds: { value: look.earth ? texture('2k_earth_clouds.jpg') : null },
+      ...(look.rings ? { uRing: { value: new THREE.Vector4() }, uRingAt: { value: new THREE.Vector3() }, uRingMap: { value: texture('2k_saturn_ring_alpha.png') } } : {}),
       uOcc: { value: Array.from({ length: MAX_OCC }, () => new THREE.Vector4()) },
       uOccGlow: { value: Array.from({ length: MAX_OCC }, () => new THREE.Vector3()) },
     },
@@ -280,7 +294,7 @@ export class BodyLayer implements Layer {
   constructor(quality: Quality) {
     BODIES.forEach((b, i) => {
       const m = b.id === 'sun' ? makeStarBall(SUN_COLOR, quality, b.texture)
-        : makeGlobe({ color: b.color, texture: b.texture, air: AIR[b.id], earth: b.id === 'earth', seed: i * 7.3 }, quality);
+        : makeGlobe({ color: b.color, texture: b.texture, air: AIR[b.id], earth: b.id === 'earth', rings: b.id === 'saturn', seed: i * 7.3 }, quality);
       this.globes.set(b.id, m);
       this.object.add(m);
     });
@@ -289,7 +303,7 @@ export class BodyLayer implements Layer {
   }
 
   private makeRing(): THREE.Mesh<THREE.RingGeometry, THREE.ShaderMaterial> {
-    const [inner, outer] = [74500 / 58232, 140220 / 58232];
+    const [inner, outer] = [RING_IN, RING_OUT];
     const m = new THREE.Mesh(new THREE.RingGeometry(inner, outer, 160, 1), new THREE.ShaderMaterial({
       transparent: true, side: THREE.DoubleSide, depthWrite: false,
       uniforms: { uMap: { value: texture('2k_saturn_ring_alpha.png') }, uSun: { value: new THREE.Vector3() }, uC: { value: new THREE.Vector4() }, uN: { value: new THREE.Vector3() } },
@@ -381,7 +395,9 @@ export class BodyLayer implements Layer {
       (u.uSun!.value as THREE.Vector3).copy(sun);
       (u.uC!.value as THREE.Vector4).set(rp.x, rp.y, rp.z, satR);
       (u.uN!.value as THREE.Vector3).copy(v3(s.pole));
-      sat.renderOrder = ORDER.bodies;
+      const su = sat.material.uniforms;
+      (su.uRing!.value as THREE.Vector4).set(...s.pole, satR);
+      (su.uRingAt!.value as THREE.Vector3).copy(rp);
     }
 
     // Glare: a fixed multiple of the disc close up, with a floor in pixels far away.

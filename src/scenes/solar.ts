@@ -132,7 +132,7 @@ const groundSpot = (app: App) => {
 export const solarEclipse: SceneDef = {
   id: 'solar-eclipse', q: 3, title: 'Solar eclipse', question: 'How does a solar eclipse work?',
   answer: [
-    'The Moon passes between us and the Sun, and its shadow lands on Earth. The dark orange cone is the full shadow. It has tapered almost to a point by the time it gets here, so only a spot about 100 to 200 km wide sees a total eclipse. The wide blue cone is where part of the Sun is hidden.',
+    'The Moon passes between us and the Sun, and its shadow lands on Earth. The dark orange cone is the full shadow. It has tapered almost to a point by the time it gets here, so only a spot, usually 100 to 250 km wide, sees a total eclipse. The wide blue cone is where part of the Sun is hidden.',
     'It works because of a coincidence: the Sun is 400 times wider than the Moon, and about 400 times farther away.',
     'Why not every month? The Moon\'s orbit is tilted 5 degrees, so at most new moons the shadow sails over or under Earth. Try “A new moon that misses”.',
   ],
@@ -155,7 +155,7 @@ const lunar = eclipseScene('lunar');
 export const lunarEclipse: SceneDef = {
   id: 'lunar-eclipse', q: 4, title: 'Lunar eclipse', question: 'How does a lunar eclipse work?',
   answer: [
-    'The same three bodies in the other order. The Moon passes through Earth\'s shadow. That shadow is nearly three times as wide as the Moon, so the eclipse lasts for hours and everyone on the night side of Earth sees it at once.',
+    'The same three bodies in the other order. The Moon passes through Earth\'s shadow. That shadow is more than two and a half times as wide as the Moon, so the eclipse lasts for hours and everyone on the night side of Earth sees it at once.',
     'The Moon turns red rather than black because Earth\'s air bends some sunlight into the shadow. Stand on the Moon during one and you would see a ring of every sunrise and sunset on Earth.',
     'It can only happen at full moon, and the same 5 degree tilt means most full moons miss the shadow.',
   ],
