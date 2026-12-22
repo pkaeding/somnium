@@ -33,6 +33,9 @@ async function boot(): Promise<void> {
   const now = Date.parse(params.get('now') ?? '');
   const app = new App(engine, root, Number.isFinite(now) ? now : Date.now());
   if (params.has('now')) engine.adaptive = false;
+  // For tests on machines without a graphics card: draw the sky with fewer pixels, leaving the page itself alone.
+  const res = Number(params.get('res'));
+  if (res >= 0.25 && res <= 2) engine.setResolution(res);
   app.fromHash(true);
   engine.start();
   root.classList.add('ready');

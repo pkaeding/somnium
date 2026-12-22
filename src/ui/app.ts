@@ -331,6 +331,7 @@ export class App {
       if (o.moonScale > 1.01) notes.push(`the Moon ×${Math.round(o.enlarge * o.moonScale)}`);
       if (o.tilt > 1.01) notes.push(`Orbit tilts ×${o.tilt.toFixed(1)}`);
     }
+    if (this.engine.view.mode === 'surface' && o.sway > 1.01) notes.push(`Swaying of the stars ×${Math.round(o.sway).toLocaleString('en-US')}`);
     const badge = this.$('#scale-badge');
     badge.hidden = notes.length === 0;
     badge.textContent = notes.join(' · ');

@@ -7,7 +7,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 306 unit tests (2 s), 56 browser tests.
+- Q1-Q15 scenes, all with unit + e2e tests. 312 unit tests (2 s), 57 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Measuring the stars (`core/parallax.ts`, `scenes/parallax.ts`), using the `sway` option.
 - Comets (`core/comets.ts`, `render/comet.ts`, `scenes/comets.ts`): five visits, JPL orbits, dust followed grain by grain.
 - Big rising Moon (`core/moonlook.ts`, `render/skyline.ts`, `scenes/moonrise.ts`). Globes seen from the ground on Earth now redden near the horizon.
 - Local Group (`data/localrows.ts` generated from McConnachie 2012, `data/localgroup.ts`, `render/localgroup.ts`, `scenes/localgroup.ts`).
@@ -29,4 +30,4 @@ Working notes so a fresh context can pick up. Newest state first.
 
 ## Next
 - The user ran it on their own machine: smooth. Exact frame rates still not measured.
-- Ideas: artificial satellites passing over, Voyager's path, how distances are measured, life of a star.
+- Ideas: artificial satellites passing over, Voyager's path; life of a star.

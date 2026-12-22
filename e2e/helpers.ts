@@ -16,8 +16,9 @@ export { expect };
 
 export class Sky {
   constructor(readonly page: Page) {}
-  async open(hash = '', opts = ''): Promise<void> {
-    await this.page.goto(`/?now=2026-12-21T22:00:00Z&q=low${opts}${hash ? `#${hash}` : ''}`);
+  /** The sky is drawn at half resolution for speed. Ask for `sharp` when the test measures pixels. */
+  async open(hash = '', sharp = false): Promise<void> {
+    await this.page.goto(`/?now=2026-12-21T22:00:00Z&q=low&res=${sharp ? 1 : 0.5}${hash ? `#${hash}` : ''}`);
     await this.page.waitForFunction(() => !!window.__cosmos);
   }
   async load(id: string, view?: string): Promise<void> {

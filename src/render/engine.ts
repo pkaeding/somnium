@@ -124,6 +124,9 @@ export class Engine {
     return l;
   }
 
+  /** Canvas pixels per page pixel. */
+  setResolution(r: number): void { this.dpr = r; this.resize(); }
+
   private resize(): void {
     const p = this.canvas.parentElement!;
     this.renderer.setPixelRatio(this.dpr);
@@ -325,7 +328,7 @@ export class Engine {
     limitMag += Math.min(3.5, Math.max(0, 5 * Math.log10(50 / pose.fov)) * 0.6);
     return {
       ms: this.clock.ms, dt, t: this.t, view, pose, eye: pose.eye,
-      eyePc: scale(pose.eye, 1 / AU_PER_PC), eyeGc: worldToGalactocentric(pose.eye), sunDist: len(pose.eye),
+      eyePc: scale(pose.eye, (view.mode === 'surface' ? o.sway : 1) / AU_PER_PC), eyeGc: worldToGalactocentric(pose.eye), sunDist: len(pose.eye),
       camera: this.camera, width, height, pixelRatio: this.dpr, options, pos, spin: this.spins, site, limitMag, arrival: this.siteFade,
       radPerPx: (2 * Math.tan((this.camera.fov * Math.PI) / 360)) / height,
     };

@@ -151,7 +151,7 @@ test('a copied link brings back the same view', async ({ sky, page, context }) =
 });
 
 test('nothing in the sky shows through a planet', async ({ sky, page }) => {
-  await sky.open();
+  await sky.open('', true);
   await sky.load('solar-system', 'inner');
   await page.evaluate(() => { window.__cosmos.app.options({ enlarge: 1 }); window.__cosmos.app.visit({ kind: 'body', id: 'jupiter' }); });
   await sky.settle();

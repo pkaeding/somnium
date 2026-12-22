@@ -4,7 +4,7 @@ const dist = (page: import('@playwright/test').Page) => page.evaluate(() => { co
 
 test('Q12: Andromeda and the Magellanic Clouds are there to see, and gone from a city', async ({ sky, page }) => {
   test.setTimeout(240_000);
-  await sky.open();
+  await sky.open('', true);
   await sky.load('visible-stars', 'andromeda');
   await expect(sky.label('Andromeda Galaxy')).toBeVisible();
   await sky.slide('limit', 3);
@@ -61,7 +61,7 @@ for (let part = 0; part < PARTS; part++) test(`every stop of the tour arrives an
 
 test('Sagittarius A*: a black shadow of the right size, with bent light only near it', async ({ sky, page }) => {
   test.setTimeout(240_000);
-  await sky.open('scene=grand-tour');
+  await sky.open('scene=grand-tour', true);
   const active = () => page.evaluate(() => window.__cosmos.engine.blackHoles.active);
   expect(await active()).toBe(false);
   const stop = await page.locator('#ctl-stop option').allTextContents();
