@@ -195,6 +195,7 @@ export class App {
     e.oldEarth.era = null;
     e.asteroids.show = 'none';
     e.storm.visible = false;
+    e.bubble.visible = false;
     e.maxDist = MAX_DIST;
     e.surface.hills = 1;
     e.neighbourhood.shellPc = 0;
