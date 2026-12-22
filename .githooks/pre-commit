@@ -1,0 +1,9 @@
+#!/bin/sh
+# promptlog (https://jackdanger.com/promptlog/): code changes ship with their prompts.
+[ "$SKIP_PROMPT_LOG" = 1 ] && exit 0
+files=$(git diff --cached --name-only)
+echo "$files" | grep -qE '^(src|tests|e2e)/' || exit 0
+echo "$files" | grep -q '^prompts/' && exit 0
+echo "pre-commit: this commit touches code but has no prompts/ entry." >&2
+echo "Add prompts/<UTC YYYYMMDD-HHmmss>-<slug>.md, or set SKIP_PROMPT_LOG=1." >&2
+exit 1

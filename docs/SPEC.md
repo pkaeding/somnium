@@ -1,0 +1,106 @@
+# Cosmos: a night sky you can fly through
+
+## Goal
+Build intuition for *why the night sky looks the way it does*. One continuous,
+to-scale universe in the browser, from standing in a field on Earth out to a
+view of the whole galaxy. Each question below has a guided interactive scene,
+and you can break out into free flight from any of them.
+
+The test of success is not "does it look good" but "can someone play with the
+scene for two minutes and then explain the answer to somebody else".
+
+## Principles
+1. **One universe.** Every scene is a camera position, a time and some overlays
+   in the same model. The stripe in the sky and the galaxy seen from outside
+   come from the same density function, so zooming out *is* the explanation.
+2. **Real data first.** Real ephemerides, real star catalogue, real textures.
+   Anything modelled (galaxy structure, dust, meteoroids) is labelled as such.
+3. **Never lie about scale silently.** True scale is the default. When bodies
+   are enlarged, a badge says so and by how much.
+4. **Scales to the hardware.** Usable on a small integrated GPU, richer on a
+   discrete one. Quality steps down automatically.
+5. **Private and offline.** No runtime network calls. Geolocation is opt-in,
+   used only in the page, and never put in the URL.
+
+## Acceptance criteria: the questions
+Each gets a scene with an id (deep link `#scene=<id>`), a short plain answer,
+at least one control that changes the thing being explained, a unit test of the
+science behind it, and an e2e test that the scene loads and its control works.
+
+| # | Question | Scene id | The thing you can play with |
+|---|---|---|---|
+| Q1 | Where are the objects in the solar system? | `solar-system` | Time, planet enlargement, jump to any body |
+| Q2 | Are the planets' orbits on one plane? | `orbital-planes` | Edge-on view, inclination exaggeration, ecliptic plane |
+| Q3 | How does a solar eclipse work? | `solar-eclipse` | Step between real eclipses, shadow cones, lunar tilt |
+| Q4 | How does a lunar eclipse work? | `lunar-eclipse` | Same, plus the Moon seen from Earth |
+| Q5 | Why do we only see one side of the Moon? | `moon-face` | Turn the Moon's spin off/on, view from Earth, libration |
+| Q6 | Why different constellations at different times of year? | `seasons-sky` | Month slider at fixed local hour; view from space |
+| Q7 | Why different ones at different times of night? | `night-sky` | Hour slider at fixed date; sky turning about the pole |
+| Q8 | Are the Perseids in one place that we pass through yearly? | `perseids` | Date slider through the debris stream; radiant |
+| Q9 | How would the sky look from Mars? | `sky-mars` | Time, look for Earth, same constellations |
+| Q10 | ...from Pluto? | `sky-pluto` | Sun's brightness, fixed Charon |
+| Q11 | ...from a planet orbiting another star? | `sky-exoplanet` | Choose the star; find the Sun; warped constellations |
+| Q12 | How many of the stars we see are in the Milky Way? | `visible-stars` | Naked-eye limit slider with live counts |
+| Q13 | Are they all in our neighbourhood? | `neighbourhood` | Distance shell with share of visible stars inside it |
+| Q14 | What part of the galaxy is the cloudy stripe? | `milky-way-band` | Dust on/off, fly from the ground to outside the disc |
+| Q15 | What else is cool to see? | `grand-tour` | Stops at real places across the galaxy |
+
+## Architecture
+TypeScript, Vite, three.js, `astronomy-engine`. No UI framework.
+
+- `src/core/`: pure science. **Never imports three.js or touches the DOM.**
+- `src/data/`: static tables (bodies, exoplanets, destinations).
+- `src/render/`: three.js layers. Each layer exposes `update(frame)`.
+- `src/scenes/`: declarative scene definitions, one file each.
+- `src/ui/`: DOM panels.
+- `scripts/`: builds `public/data` from raw catalogues (raw files not committed).
+
+### Frames and units
+- **World frame**: J2000 ecliptic, Sun at the origin, three.js Y-up.
+  `world = (ecl.x, ecl.z, -ecl.y)`, right-handed. The ecliptic is the XZ plane.
+- **Unit**: AU, held in JS doubles. Star attributes are parsecs in float32.
+- **Camera-relative rendering**: the three.js camera never leaves the origin.
+  Every object is placed at `worldPos - cameraPos`, subtracted in doubles.
+- Logarithmic depth buffer for bodies; stars and galaxy ignore depth and draw first.
+- Nearby stars you visit are drawn as spheres placed in doubles, since
+  float32 parsecs is only good to about 0.02 AU at Alpha Centauri.
+
+### Time
+One `SimClock` (UTC ms + rate). All layers read it. Valid range 1600 to 2500;
+outside that the ephemeris loses accuracy, so it is clamped.
+
+### Star rendering
+Brightness is computed on the GPU from *absolute* magnitude and distance to the
+camera, so the sky is right from anywhere. Stars with HYG's placeholder distance
+(100000 pc) have no usable parallax: they stay fixed on the sky while near the
+Sun, fade out as you leave, and are excluded from distance statistics.
+
+### Galaxy model
+Axisymmetric disc + bar/bulge + log-spiral arms + dust lane, in
+galactocentric kpc. Sun at 8.2 kpc from the centre, 20 pc above the plane. The
+same function exists in TypeScript (tests, point sampling) and GLSL (ray march);
+a test holds the constants to a single source.
+
+### Test hook
+`window.__cosmos` exposes ready state, clock control, scene loading, camera
+state, statistics and projected screen positions. Used only by e2e tests.
+
+## Testing
+- Unit tests check against *independent* facts: published eclipse times, JPL
+  Horizons positions, the Perseid radiant, the Sun lying in Cassiopeia as seen
+  from Alpha Centauri. Not against the library's own output.
+- E2e runs every scene, fails on any console or shader error, and saves
+  screenshots, which get looked at by eye.
+
+## Performance
+Target 60 fps on a discrete GPU and 30+ on an Intel UHD-class iGPU at 1080p.
+Adaptive pixel ratio, three quality tiers. The galaxy is baked to a cubemap
+while the camera is nearly still, and marched at low resolution when it moves.
+
+## Out of scope
+Spacecraft, ground-telescope planning accuracy, mobile-first layout.
+
+## Backlog (once Q1-Q15 are solid)
+Black hole lensing, nebulae, star clusters, exoplanet hosts, light-travel-time
+bubble, proper motion over 100,000 years, precession of the pole, Moon phases,
+seasons and axial tilt, retrograde motion, Local Group, size comparison.
