@@ -1,3 +1,4 @@
+import { rateLabel } from '../core/clock';
 import { altAz } from '../core/observer';
 import { exoStarOffset, exoOrigin } from '../core/exo';
 import { formatDistance, formatLightTime } from '../core/units';
@@ -160,6 +161,7 @@ export class App {
     e.neighbourhood.visible = false;
     e.lineup.visible = false;
     e.life.visible = false;
+    e.satellites.visible = false;
     e.skyline.visible = false;
     e.comets.comet = null;
     e.localGroup.visible = false;
@@ -321,7 +323,7 @@ export class App {
     RATES.forEach((r, k) => { if (Math.abs(r.v - eff) < Math.abs(RATES[i]!.v - eff)) i = k; });
     const rate = this.$('#rate') as HTMLInputElement;
     if (document.activeElement !== rate || !c.playing) rate.value = String(i);
-    this.$('#rate-label').textContent = RATES[i]!.label;
+    this.$('#rate-label').textContent = RATES[i]!.v === eff ? RATES[i]!.label : rateLabel(eff);
     this.$('#play').textContent = c.playing ? 'Pause' : 'Play';
     for (const b of this.root.querySelectorAll<HTMLElement>('#views button')) b.setAttribute('aria-pressed', String(b.dataset.view === this.viewId));
     // Say so whenever something is not drawn to scale.

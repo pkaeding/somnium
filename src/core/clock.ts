@@ -4,6 +4,15 @@ export const MAX_MS = Date.UTC(2500, 0, 1);
 export const DAY_MS = 86400000;
 export const YEAR_MS = 365.25 * DAY_MS;
 
+/** How fast the clock runs, in words: what passes in one real second. */
+export function rateLabel(r: number): string {
+  if (r === 0) return 'paused';
+  const s = Math.abs(r);
+  const n = (x: number) => Number(x.toPrecision(2)).toLocaleString('en-US');
+  const text = s === 1 ? 'real time' : s < 60 ? `${n(s)}× real time` : s < 3600 ? `${n(s / 60)} min/s` : s < 86400 ? `${n(s / 3600)} ${s === 3600 ? 'hour' : 'hours'}/s` : `${n(s / 86400)} ${s === 86400 ? 'day' : 'days'}/s`;
+  return r < 0 ? `back ${text}` : text;
+}
+
 export class SimClock {
   private _ms: number;
   /** Simulated seconds per real second. */

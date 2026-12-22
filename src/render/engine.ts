@@ -25,6 +25,7 @@ import { GalaxyLayer } from './galaxy';
 import { LabelLayer, type Label } from './labels';
 import { LineLayer } from './lines';
 import { LifeLayer } from './life';
+import { SatelliteLayer } from './satellites';
 import { LineupLayer } from './lineup';
 import { CometLayer } from './comet';
 import { LocalGroupLayer } from './localgroup';
@@ -59,6 +60,7 @@ export class Engine {
   readonly lines = new LineLayer();
   readonly lineup: LineupLayer;
   readonly life: LifeLayer;
+  readonly satellites: SatelliteLayer;
   readonly comets: CometLayer;
   readonly shadows = new ShadowLayer();
   readonly stream: StreamLayer;
@@ -113,6 +115,7 @@ export class Engine {
     this.comets = this.layer(new CometLayer(quality));
     this.lineup = this.layer(new LineupLayer(quality));
     this.life = this.layer(new LifeLayer(quality));
+    this.satellites = this.layer(new SatelliteLayer());
     this.deepSky = this.layer(new DeepSkyLayer(this.renderer, catalog, quality));
     this.blackHoles = this.layer(new BlackHoleLayer(this.galaxy, quality));
     this.labels = new LabelLayer(labelRoot);
