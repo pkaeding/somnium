@@ -7,7 +7,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 231 unit tests, 43 e2e (about 11 min).
+- Q1-Q15 scenes, all with unit + e2e tests. 236 unit tests, 44 e2e (about 11 min).
+- Tides scene (`core/tides.ts`, `scenes/tides.ts`): equilibrium tide only, and the text says so.
 - Size line-up scene (`core/lineup.ts`, `render/lineup.ts`, `scenes/sizes.ts`).
 - Search box (`core/find.ts`, `ui/search.ts`) and exact-view links (`core/link.ts`).
 - 26 deep-sky objects, two black holes with real light bending, 15-stop tour (`data/deepsky.ts`, `render/deepsky.ts`, `render/blackhole.ts`).
@@ -26,4 +27,4 @@ Working notes so a fresh context can pick up. Newest state first.
 ## Next
 - Measure frame rates on a real GPU (needs the user).
 - Source the remaining from-memory values listed above.
-- More of the Local Group; tides; why the Moon looks big on the horizon.
+- More of the Local Group; why the Moon looks big on the horizon.

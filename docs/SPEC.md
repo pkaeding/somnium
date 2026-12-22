@@ -135,4 +135,4 @@ while the camera is nearly still, and marched at low resolution when it moves.
 Spacecraft, ground-telescope planning accuracy, mobile-first layout.
 
 ## Backlog (once Q1-Q15 are solid)
-More of the Local Group; tides; the Moon illusion.
+More of the Local Group; the Moon illusion.

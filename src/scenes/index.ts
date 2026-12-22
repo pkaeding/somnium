@@ -3,10 +3,11 @@ import { lightTime, moonPhases, poleStarScene, retrograde, seasons, starDrift } 
 import { nightSky, perseids, seasonsSky, skyExoplanet, skyMars, skyPluto } from './sky';
 import { lunarEclipse, moonFace, orbitalPlanes, solarEclipse, solarSystem } from './solar';
 import { sizes } from './sizes';
+import { tides } from './tides';
 import type { SceneDef } from './types';
 
 export const SCENES: readonly SceneDef[] = [
   solarSystem, orbitalPlanes, solarEclipse, lunarEclipse, moonFace, seasonsSky, nightSky, perseids,
   skyMars, skyPluto, skyExoplanet, visibleStars, neighbourhood, milkyWayBand, grandTour,
-  moonPhases, seasons, retrograde, poleStarScene, starDrift, lightTime, sizes,
+  moonPhases, seasons, retrograde, poleStarScene, tides, starDrift, lightTime, sizes,
 ];
