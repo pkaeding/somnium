@@ -7,7 +7,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 373 unit tests (3 s), 77 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 382 unit tests (3 s), 81 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Space and life on Earth, a new group in the list: `chicxulub`, `ice-ages`, `younger-dryas` (`core/chicxulub.ts`, `core/iceage.ts`, `render/oldearth.ts`, `ui/record.ts`, `scenes/earthview.ts`, `scripts/old-earth/build.mjs`). Limits: the dinosaur-age land is today's coastlines moved, not the shores of the time; ice between now and its peak is sketched from the total; the course of the impact winter is a smooth curve through published estimates.
 - The sky in other light (`data/skylight.ts`, `render/skylight.ts`, `core/skylight.ts`, `ui/strips.ts`, `scenes/skylight.ts`, `scripts/sky/build.py`). Pictures are 2048 wide (0.18 degrees a pixel), so they blur when zoomed in. 2.9 MB in all, each loaded when chosen.
 - How the Moon was made (`scripts/giant-impact/`, `core/origin.ts`, `render/impact.ts`, `scenes/origin.ts`). Our own SPH run: 14,000 particles, 24 h, Theia 0.13 Earths at 46 degrees, touching at 9.4 km/s. Ends with 1.81 Moon masses in orbit, no iron, 80% Theia. Spin exact, energy drifts 1.5%. Too coarse to trust in detail, such as the clump that forms. Took about 11 minutes on 3 cores. The 4 MB file (3 MB sent) loads only when visited.
 - The expanding universe (`core/expansion.ts`, `render/expansion.ts`, `scenes/expansion.ts`, `ui/hubble.ts`, `scripts/build-galaxies.mjs`). The survey (340 KB) loads only when visited. Map distances come from speed at 70 km/s per megaparsec, so clusters are streaked. The stretch is uniform: clusters stretch too, though real ones would not. Charts beside the sky share `app.chart()`.
@@ -41,5 +42,5 @@ Working notes so a fresh context can pick up. Newest state first.
 
 ## Next
 - The user ran it on their own machine: smooth. Exact frame rates still not measured.
-- Asked for by the user: how the cosmos touches life on Earth. Chicxulub, ice ages, the Younger Dryas (its impact idea is disputed: say so).
+- Ideas for the same group: near-Earth asteroids we watch today, solar storms and power grids, nearby supernova iron in the sea floor.
 - Asked about by the user: hosting on GitHub Pages. The build is static with relative paths. Credits must be reachable from the page before it is made public.

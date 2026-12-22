@@ -13,6 +13,8 @@ export interface SceneDef {
   id: string;
   /** Position in the spec's question list, or null for extras. */
   q: number | null;
+  /** Heading in the list for an extra, if not the usual one. */
+  group?: string;
   /** Short name for the list. */
   title: string;
   question: string;

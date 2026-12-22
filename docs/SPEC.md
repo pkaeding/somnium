@@ -60,6 +60,9 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Where did the Moon come from? | `moon-origin` | Our own giant-impact simulation, by heat or by origin; the close young Moon in the sky, with day and month lengths |
 | Is the universe really getting bigger? | `expansion` | Map of 43,000 real galaxies that stretches about any chosen cluster; from inside; the evidence from 554 supernovae |
 | What would the sky look like with different eyes? | `other-light` | Eight measured all-sky maps, radio to gamma rays, beside the sky by eye; the Milky Way unrolled in all eight |
+| What did the asteroid do to Earth? | `chicxulub` | Earth 66 million years ago, the strike, the fallout, the dark; the crater drawn over your own city |
+| Why do ice ages come and go? | `ice-ages` | Ice sheets and dry sea floor on the globe; orbit, sunlight, ice and temperature graphs for up to 2 million years |
+| Did a comet bring back the ice age? | `younger-dryas` | The Greenland temperature record, and the case for and against three causes. The impact idea is shown as disputed |
 | How do we know what stars are made of? | `starlight` | Measured light of ten stars split into colours, next to the lines of seven substances; hot to cool; sliding toward red when moving away |
 | What would I see through a telescope? | `telescope` | Ten targets through eyes, binoculars and two telescopes, at true field of view; the middle at life size; as eye or camera; where and when to look |
 | What are the northern lights? | `aurora` | Under the curtains in Tromsø; the ring from space; what your own city would need; as a camera or as eyes see it |

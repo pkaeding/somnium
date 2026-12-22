@@ -4,7 +4,7 @@ const num = async (sky: Sky, id: string) => parseFloat((await sky.read(id).textC
 
 test('the extra scenes have their own heading in the list', async ({ sky, page }) => {
   await sky.open();
-  await expect(page.locator('#questions h2')).toHaveText('More to explore');
+  await expect(page.locator('#questions h2')).toHaveText(['More to explore', 'Space and life on Earth']);
   await page.locator('#questions button', { hasText: 'Moon phases' }).click();
   await expect(page.locator('#question')).toHaveText('Why does the Moon change shape?');
   // The list makes room for the inset, and keeps the current entry in sight.

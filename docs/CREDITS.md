@@ -16,6 +16,15 @@ Deep-sky objects (`src/data/deepsky.ts`) are typed in from published values, che
 - More tilts: [Colombo et al. (2014)](https://arxiv.org/abs/1401.3759) for the Whirlpool (173 and 22 degrees); the Large Magellanic Cloud (329 and 26) is within the 3 degree uncertainty of a [2025 Gaia and SDSS study](https://arxiv.org/abs/2501.04616) (327 and 24).
 - Star sizes: Pollux is 8.97 Suns wide (Baines et al. 2025, quoted in [this 2026 TESS study](https://arxiv.org/abs/2602.22472)). Rigel's angular width is 2.76 milliarcseconds ([Chesneau et al. 2014](https://arxiv.org/abs/1405.0907)); at 264 parsecs that is 78 Suns, but its distance is uncertain.
 - Moon colour near the horizon: airmass from Kasten and Young (1989), with typical clear-air losses.
+- Earth's past, prepared by `scripts/old-earth/build.mjs`:
+  - Ice and land 21,000 years ago: Shao et al. (2024), [doi:10.5281/zenodo.14506525](https://doi.org/10.5281/zenodo.14506525), CC BY 4.0. Reduced and smoothed here.
+  - Land 66 million years ago, and today's coastlines: Merdith et al. (2021) plate model, [doi:10.5281/zenodo.4485738](https://doi.org/10.5281/zenodo.4485738), CC BY 4.0, through the [GPlates Web Service](https://gws.gplates.org/).
+  - Earth's orbit: La2004, Laskar et al. (2004), A&A 428, 261, from IMCCE, Paris Observatory. June sunlight is worked out from it here.
+  - Ice volume: LR04 stack, Lisiecki and Raymo (2005), Paleoceanography 20, PA1003, from NOAA.
+  - Antarctic temperature: EPICA Dome C, Jouzel et al. (2007), Science 317, 793, from NOAA.
+  - Greenland temperature: GISP2, Alley (2000), Quaternary Science Reviews 19, 213, after Cuffey and Clow (1997), from NOAA.
+  - Impact: Collins et al. (2020), Nature Communications 11, 1480 (angle and direction); Senel et al. (2023), Nature Geoscience 16, 1033 (dark and cold); Morgan et al. (2022), Nature Reviews Earth & Environment 3, 338.
+  - Younger Dryas: Holliday et al. (2023), Earth-Science Reviews 247, against an impact; the reply by Sweatman et al. (2024) for it; Petaev et al. (2013), PNAS 110, 12917 (platinum); Reinig et al. (2021), Nature 595, 66 (Laacher See); Renssen et al. (2015), Nature Geoscience 8, 946 (several causes together).
 - The sky in other light: maps cut by the [hips2fits service](https://alasky.cds.unistra.fr/hips-image-services/hips2fits) of CDS, Strasbourg, then coloured by `scripts/sky/build.py`.
   - Radio 408 MHz: Haslam et al. (1982), reprocessed by Remazeilles et al. (2015), from NASA LAMBDA.
   - Hydrogen: HI4PI Collaboration (2016), A&A 594, A116.

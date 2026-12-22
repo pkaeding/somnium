@@ -35,6 +35,8 @@ test('Life of a star: heavy stars end differently, and die first', async ({ sky,
   await sky.slide('clock', 7);
   await expect(page.locator('#scale-badge')).toContainText('Sizes evened out');
   await expect(sky.read('five')).toContainText('15 Suns: burning hydrogen. 40 Suns: black hole');
+  // The camera flies to the row first, which takes longer on a busy machine.
+  await sky.settle();
   await expect(sky.label('40 Suns')).toBeVisible();
   await page.locator('#ctl-play').click();
   await expect(sky.read('five')).toBeVisible();

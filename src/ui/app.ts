@@ -184,6 +184,7 @@ export class App {
     e.expansion.visible = false;
     e.impact.visible = false;
     e.skylight.visible = false;
+    e.oldEarth.era = null;
     e.maxDist = MAX_DIST;
     e.surface.hills = 1;
     e.neighbourhood.shellPc = 0;
@@ -225,8 +226,10 @@ export class App {
 
   private buildList(): void {
     const list = this.$('#questions');
+    let last = '';
     for (const s of SCENES) {
-      if (s.q === null && !list.querySelector('h2')) list.append(el('li', {}, el('h2', {}, 'More to explore')));
+      const group = s.q === null ? s.group ?? 'More to explore' : '';
+      if (group !== last) list.append(el('li', {}, el('h2', {}, (last = group))));
       const b = el('button', { type: 'button' }, s.title);
       b.dataset.scene = s.id;
       b.title = s.question;
