@@ -34,6 +34,7 @@ h1 { font: 400 23px/1 var(--serif); margin: 0; }
 #card h2, #fatal h2 { font: 400 25px/1.2 var(--serif); margin: 0 26px 14px 0; text-wrap: balance; }
 #card-close { position: absolute; right: 10px; top: 12px; border: 0; padding: 2px 8px; color: var(--dim); }
 #card-close::before { content: '–'; font-size: 20px; line-height: 1; }
+#lead { margin: 0 0 14px; }
 #answer p { margin: 0 0 11px; color: #d6d0c4; }
 #answer { border-top: 1px solid var(--rule); padding-top: 14px; }
 .row { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -89,12 +90,14 @@ h1 { font: 400 23px/1 var(--serif); margin: 0; }
   #menu { width: auto; right: auto; }
   #menu header { padding: 8px 12px; gap: 14px; }
   #menu-toggle { display: block; }
-  #menu:has(#questions) #questions { display: none; }
-  .menu-hidden #menu #questions { display: block; }
+  #questions { display: none; }
+  .menu-open #questions { display: block; }
   #card { top: auto; bottom: 92px; right: 8px; left: 8px; width: auto; max-height: 44%; }
   .card-hidden #card { left: auto; }
   #info { left: 8px; top: 72px; }
   #timebar { left: 8px; right: 8px; bottom: 8px; transform: none; max-width: none; overflow-x: auto; }
-  #inset { transform: translateY(-60%); }
+  #scale-badge { left: 16px; top: 76px; transform: none; }
+  #timebar .rate { min-width: 110px; }
+  #timebar > * { flex: none; }
 }
 @media (prefers-reduced-motion: no-preference) { .panel { transition: border-color 0.2s; } }

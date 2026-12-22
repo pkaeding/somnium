@@ -15,6 +15,8 @@ import { add, addScaled, cross, dist, dot, len, lerp, norm, perpendicular, scale
 
 export type TargetRef =
   | { kind: 'body'; id: BodyId }
+  /** A point part-way from one body to another. */
+  | { kind: 'between'; a: BodyId; b: BodyId; t: number }
   | { kind: 'point'; name: string; pos: Vec3; /** Closest sensible approach, AU. */ min: number };
 export type Site =
   | { kind: 'body'; body: BodyId; lat: number; lon: number }

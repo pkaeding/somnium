@@ -39,7 +39,7 @@ export class App {
     window.addEventListener('hashchange', () => this.fromHash(false));
     window.addEventListener('keydown', (e) => this.key(e));
     this.$('#card-close').addEventListener('click', () => root.classList.toggle('card-hidden'));
-    this.$('#menu-toggle').addEventListener('click', () => root.classList.toggle('menu-hidden'));
+    this.$('#menu-toggle').addEventListener('click', () => root.classList.toggle('menu-open'));
     this.$('#info-close').addEventListener('click', () => { this.picked = null; this.updateInfo(); });
   }
   $(sel: string): HTMLElement { return this.root.querySelector(sel) as HTMLElement; }
@@ -59,6 +59,7 @@ export class App {
   select(t: TargetRef): void {
     this.picked = t;
     if (this.engine.view.mode === 'orbit') this.engine.focus(t);
+    else if (t.kind === 'body') this.engine.view.track = t.id;
     this.updateInfo();
   }
   refreshView(): void { this.showView(this.viewId); }
@@ -117,7 +118,7 @@ export class App {
     this.buildCard(s);
     this.showView(opts.view ?? s.views[0]!.id, opts.instant);
     this.updateInfo();
-    this.root.classList.remove('card-hidden');
+    this.root.classList.remove('card-hidden', 'menu-open');
     for (const b of this.root.querySelectorAll<HTMLElement>('#questions button')) b.setAttribute('aria-current', String(b.dataset.scene === s.id));
   }
   fromHash(instant: boolean): void {
@@ -138,7 +139,10 @@ export class App {
   }
   private buildCard(s: SceneDef): void {
     this.$('#question').textContent = s.question;
-    this.$('#answer').replaceChildren(...s.answer.map((p) => el('p', {}, p)));
+    this.$('#lead').textContent = s.answer[0]!;
+    const rest = this.$('#answer');
+    rest.hidden = s.answer.length < 2;
+    rest.replaceChildren(...s.answer.slice(1).map((p) => el('p', {}, p)));
     const views = this.$('#views');
     views.hidden = s.views.length < 2;
     views.replaceChildren(...s.views.map((v) => {
@@ -220,7 +224,19 @@ export class App {
     this.lastUi = f.t;
     this.refresh();
   }
+  /** Centre the subject in the space between the panels. */
+  private recentre(): void {
+    const w = this.engine.width;
+    const h = this.engine.height;
+    const shown = (s: string) => { const r = this.$(s).getBoundingClientRect(); return r.width ? r : null; };
+    const card = shown('#card-body');
+    const menu = shown('#questions');
+    if (this.root.classList.contains('ui-hidden')) this.engine.centre = { x: 0, y: 0 };
+    else if (w > 900) this.engine.centre = { x: ((menu?.right ?? 0) + (card?.left ?? w)) / w - 1, y: 0.06 };
+    else this.engine.centre = { x: 0, y: card ? 1 - card.top / h : 0.06 };
+  }
   refresh(): void {
+    this.recentre();
     const c = this.engine.clock;
     for (const r of this.refreshers) r();
     const date = this.$('#date') as HTMLInputElement;
@@ -237,7 +253,7 @@ export class App {
     const o = this.engine.options;
     const notes: string[] = [];
     if (this.engine.view.mode === 'orbit') {
-      if (o.enlarge > 1.01) notes.push(`Planets drawn ×${Math.round(o.enlarge)} too big`);
+      if (o.enlarge > 1.01) notes.push(`Planets drawn ×${Number(o.enlarge.toPrecision(2))} too big`);
       if (o.tilt > 1.01) notes.push(`Orbit tilts ×${o.tilt.toFixed(1)}`);
     }
     const badge = this.$('#scale-badge');
@@ -259,7 +275,7 @@ export class App {
     if (!this.picked) return;
     const t = this.picked;
     const p = this.engine.positionOf(t);
-    this.$('#info-name').textContent = t.kind === 'body' ? BODY[t.id].name : t.name;
+    this.$('#info-name').textContent = t.kind === 'body' ? BODY[t.id].name : t.kind === 'point' ? t.name : '';
     this.$('#info-text').textContent = t.kind === 'body' ? BODY[t.id].blurb : 'A star. Its colour shows its temperature: red is cool, blue is hot.';
     const earth = this.engine.positionOf({ kind: 'body', id: 'earth' });
     const d = dist(p, earth);

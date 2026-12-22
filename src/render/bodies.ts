@@ -80,6 +80,9 @@ void main() {
   #endif
   float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0);
   col += uAir * rim * smoothstep(-0.25, 0.5, d) * vis;
+  // Backlit air: every sunrise and sunset at once, seen when the globe hides the Sun.
+  float behind = smoothstep(0.985, 0.9995, dot(-v, l));
+  col += uAir.b * vec3(4.2, 1.15, 0.35) * behind * pow(1.0 - max(dot(n, v), 0.0), 7.0);
   gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
 }`;
@@ -137,7 +140,7 @@ export function makeStarBall(color: THREE.Color, q: Quality, map?: string): THRE
         #ifdef TEXTURED
           c = mix(c, texture2D(uMap, vUv).rgb * vec3(1.25, 1.2, 1.1), 0.55);
         #endif
-        gl_FragColor = vec4(c * (0.45 + 0.75 * pow(mu, 0.5)) * 1.35, 1.0);
+        gl_FragColor = vec4(c * (0.35 + 0.65 * pow(mu, 0.6)), 1.0);
         #include <colorspace_fragment>
       }`,
   }));
@@ -167,7 +170,7 @@ export function makeGlare(color: THREE.Color): THREE.Mesh<THREE.PlaneGeometry, T
         #include <logdepthbuf_fragment>
         float r = length(vP); if (r > 1.0) discard;
         float x = max(r / uDisc, 0.02), fade = smoothstep(1.0, 0.45, r);
-        float g = 0.55 * exp(-(x - 1.0) * 1.1) + 0.12 / (x * x);
+        float g = (0.55 * exp(-(x - 1.0) * 1.1) + 0.12 / (x * x)) * mix(1.0, 0.45, smoothstep(0.05, 0.25, uDisc) * smoothstep(1.02, 0.9, x));
         // In totality the pearly corona shows: streamers, drawn wider near the equator.
         float a = atan(vP.y, vP.x);
         float rays = 0.55 + 0.9 * vnoise(vec3(cos(a) * 3.0, sin(a) * 3.0, 2.0)) * (0.6 + 0.4 * vnoise(vec3(cos(a) * 11.0, sin(a) * 11.0, 5.0)));
@@ -326,7 +329,7 @@ export class BodyLayer implements Layer {
       const d = rp.length();
       const px = Math.asin(Math.min(1, r / d)) / f.radPerPx;
       this.pxRadius.set(b.id, px);
-      const hidden = b.id === standing || (b.kind === 'moon' && moonsHidden(e));
+      const hidden = b.id === standing || (f.options.only !== null && !f.options.only.includes(b.id)) || (b.kind === 'moon' && moonsHidden(e));
       const g = this.globes.get(b.id)!;
       g.visible = !hidden && px > 0.35;
       if (g.visible) {
@@ -364,7 +367,7 @@ export class BodyLayer implements Layer {
 
     const sat = this.globes.get('saturn')!;
     const satR = shownRadius(BODY.saturn, e);
-    this.ring.visible = this.pxRadius.get('saturn')! > 0.4 && standing !== 'saturn';
+    this.ring.visible = this.globes.get('saturn')!.visible;
     if (this.ring.visible) {
       const s = f.spin.get('saturn')!;
       const rp = toRender(f.pos.get('saturn')!, f.eye);
@@ -383,7 +386,7 @@ export class BodyLayer implements Layer {
     const corona = THREE.MathUtils.smoothstep(cov, 0.985, 1);
     const wantPx = Math.max(sunPx * 5, Math.min(130, 24 + 60 / Math.max(0.3, Math.sqrt(f.sunDist))));
     const size = wantPx * f.radPerPx * sun.length();
-    this.glare.visible = f.sunDist < 3000 && standing !== 'sun';
+    this.glare.visible = f.sunDist < 3000 && !(standing === 'moon' && cov > 0.97);
     this.glare.position.copy(sun);
     this.glare.quaternion.copy(f.camera.quaternion);
     this.glare.scale.setScalar(size);
@@ -455,7 +458,7 @@ export class OrbitLayer implements Layer {
       const o = this.orbit(id, f.ms);
       const eyeD = dist(f.eye, parentPos);
       const size = b.parent ? o.a * moonStretch(o.a, b, f.options.enlarge) : o.a;
-      let alpha = 0.75;
+      let alpha = f.options.only && !f.options.only.includes(id) ? 0 : 0.75;
       if (b.parent) {
         if (moonsHidden(f.options.enlarge)) alpha = 0;
         alpha *= 1 - THREE.MathUtils.smoothstep(eyeD, size * 30, size * 90);

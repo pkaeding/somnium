@@ -1,9 +1,9 @@
-import { galactocentricToWorld, SUN_GC } from '../core/frames';
+import { GAL_AXES_WORLD, galactocentricToWorld, SUN_GC } from '../core/frames';
 import { atLocalSolarHour, firstTime } from '../core/search';
 import { altAz, bodyFrame } from '../core/observer';
 import { distanceCensus } from '../core/stars';
 import { AU_PER_LY, AU_PER_PC, LY_PER_PC } from '../core/units';
-import { sub, type Vec3 } from '../core/vec';
+import { addScaled, norm, scale, sub, type Vec3 } from '../core/vec';
 import { deg, type OrbitView, type TargetRef } from '../core/view';
 import type { App } from '../ui/app';
 import { home } from './sky';
@@ -11,6 +11,8 @@ import type { SceneDef } from './types';
 
 const GC: Vec3 = galactocentricToWorld([0, 0, 0]);
 export const CENTRE: TargetRef = { kind: 'point', name: 'Galactic centre', pos: GC, min: 0.5 };
+/** Puts the eye just above the Sun, looking at the galactic centre with the Sun out of shot. */
+const BAND: TargetRef = { kind: 'point', name: 'Toward the centre', pos: addScaled(scale(norm(GC), 1000), GAL_AXES_WORLD[2], 60), min: 1 };
 const SUN: TargetRef = { kind: 'body', id: 'sun' };
 export const gal = (target: TargetRef, distLy: number, yaw: number, pitch: number, fov = 50): OrbitView =>
   ({ mode: 'orbit', target, dist: distLy * AU_PER_LY, yaw: deg(yaw), pitch: deg(pitch), fov, pole: 'galactic' });
@@ -117,7 +119,7 @@ export const milkyWayBand: SceneDef = {
     } },
     { id: 'above', label: 'Leave the disc', go: (a, i) => a.go(gal(CENTRE, 92000, 188, 52), i) },
     { id: 'edge', label: 'Edge-on', go: (a, i) => a.go(gal(CENTRE, 78000, 180, 2.5), i) },
-    { id: 'inside', label: 'Whole band, no horizon', go: (a, i) => a.go({ mode: 'orbit', target: SUN, dist: 40, yaw: deg(180), pitch: 0, fov: 95, pole: 'galactic' }, i) },
+    { id: 'inside', label: 'Whole band, no horizon', go: (a, i) => a.go({ mode: 'orbit', target: BAND, dist: 1000, yaw: deg(180), pitch: 0, fov: 95, pole: 'galactic' }, i) },
   ],
   controls: (app) => [
     { type: 'toggle', id: 'dust', label: 'Dust', get: () => app.engine.options.dust, set: (v) => app.options({ dust: v }) },

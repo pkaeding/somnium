@@ -39,15 +39,19 @@ vec4 galaxy(vec3 p, float detail) {
   vec3 b = vec3((-p.x * c + p.y * s) / G_BAR_X, (p.x * s + p.y * c) / G_BAR_Y, p.z / G_BAR_Z);
   float bar = exp(-1.5 * length(b));
   float inner = smoothstep(1.5, 4.0, R);
-  float n = fbm(p * vec3(2.2, 2.2, 5.0), detail > 0.5 ? 5 : 3);
-  float lanes = smoothstep(0.36, 0.66, n);
+  // Billowing clouds: warp the noise so lanes fray and fork instead of lying in a straight band.
+  vec3 wp = p * vec3(1.7, 1.7, 3.6) + 1.3 * vec3(w1, w2, w1 - w2);
+  float n = fbm(wp, detail > 0.5 ? 6 : 3);
+  float lanes = smoothstep(0.42, 0.68, n);
+  // Clouds wander above and below the plane rather than sitting exactly on it.
+  float zd = abs(p.z - 0.07 * (vnoise(p * 1.3 + 60.0) - 0.5) * 2.0);
   float clump = smoothstep(0.45, 0.75, vnoise(p * 3.1 + 40.0));
   // Dust sits on the inner edge of each arm.
   float inArm = armStrength(p.xy * 1.05);
   return vec4(
     disc * exp(-z / G_DISC_Z) * (1.0 + 0.6 * arm) + G_BAR_LUM * bar,
     disc * exp(-z / G_YOUNG_Z) * inner * (0.15 + G_ARM_BOOST * arm * (0.45 + 1.1 * clump)),
-    exp(-R / G_DUST_R) * edge * exp(-z / G_DUST_Z) * (0.35 + 0.65 * inner) * (0.45 + inArm) * (0.12 + 2.6 * lanes),
+    exp(-R / G_DUST_R) * edge * exp(-zd / G_DUST_Z) * (0.35 + 0.65 * inner) * (0.45 + inArm) * (0.05 + 3.4 * lanes),
     disc * exp(-z / 0.06) * inner * arm * smoothstep(0.66, 0.8, vnoise(p * 4.3 + 80.0)));
 }
 vec3 marchGalaxy(vec3 dirWorld, float jitter, int steps, float detail) {
@@ -72,9 +76,9 @@ vec3 marchGalaxy(vec3 dirWorld, float jitter, int steps, float detail) {
     float next = t0 + (t1 - t0) * pow(e, inside), t = t0 + (t1 - t0) * pow(s, inside);
     vec4 g = galaxy(o + d * t, detail);
     float dt = next - prev; prev = next;
-    vec3 emit = g.x * vec3(1.0, 0.74, 0.46) + g.y * vec3(0.42, 0.62, 1.0) + g.w * vec3(1.6, 0.35, 0.5);
+    vec3 emit = g.x * vec3(1.0, 0.82, 0.62) + g.y * vec3(0.44, 0.68, 1.15) * 1.25 + g.w * vec3(1.6, 0.35, 0.5);
     // Blue light is absorbed more than red, which is why dimmed starlight looks brown.
-    vec3 ext = g.z * uDust * vec3(1.5, 2.1, 3.0) * 2.2;
+    vec3 ext = g.z * uDust * vec3(1.7, 2.05, 2.5) * 1.9;
     vec3 Ts = exp(-ext * dt);
     col += T * emit * dt * Ts; T *= Ts;
     if (T.r < 0.01) break;
@@ -82,7 +86,7 @@ vec3 marchGalaxy(vec3 dirWorld, float jitter, int steps, float detail) {
   return col;
 }
 // Dither away banding in very dark gradients.
-float dither(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+float dither(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 `;
 
 const TONE = /* glsl */ `
@@ -139,14 +143,20 @@ export class GalaxyLayer implements Layer {
 
     const draw = (sample: string, uniforms: Record<string, THREE.IUniform>) => {
       const m = fullscreen(/* glsl */ `
-        varying vec3 vDir; varying vec2 vUv; uniform float uGain, uSpan;
+        varying vec3 vDir; varying vec2 vUv; uniform float uGain, uSpan, uFloor;
         ${sample} ${TONE}
         float dth(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
         void main() {
-          gl_FragColor = vec4(tone(sampleSky(), uGain) * uSpan, 1.0);
+          gl_FragColor = vec4(sampleSky(), 1.0);
+          // Contrast against the dark sky: a soft toe, so the band fades out instead of ending at an edge.
+          float lum = dot(gl_FragColor.rgb, vec3(0.3, 0.55, 0.15)) + 1e-5;
+          gl_FragColor.rgb = tone(gl_FragColor.rgb * (lum / (lum + uFloor)), uGain);
+          // Faint light is seen without much colour: rods, not cones.
+          float grey = dot(gl_FragColor.rgb, vec3(0.3, 0.55, 0.15));
+          gl_FragColor.rgb = mix(vec3(grey) * vec3(0.93, 0.98, 1.1), gl_FragColor.rgb, 1.0 - 0.5 * min(1.0, uFloor / 0.5)) * uSpan;
           #include <colorspace_fragment>
           gl_FragColor.rgb += (dth(gl_FragCoord.xy) - 0.5) / 255.0;
-        }`, { uGain: { value: 1 }, uSpan: { value: 1 }, ...uniforms });
+        }`, { uGain: { value: 1 }, uSpan: { value: 1 }, uFloor: { value: 0 }, ...uniforms });
       m.renderOrder = ORDER.galaxy;
       this.object.add(m);
       return m;
@@ -218,15 +228,17 @@ export class GalaxyLayer implements Layer {
     this.settled = useCube;
     this.skyQuad.visible = useCube;
     this.liveQuad.visible = !useCube;
+    const away = Math.hypot(fr.eyeGc[0] - SUN_GC[0], fr.eyeGc[1], fr.eyeGc[2] - SUN_GC[2]);
+    const outside = Math.max(THREE.MathUtils.smoothstep(far, 0.3, 4), THREE.MathUtils.smoothstep(away, 3, 14));
     const quad = useCube ? this.skyQuad : this.liveQuad;
     aimFullscreen(quad.material, fr.camera);
     // From the ground the glow is faint and vanishes in twilight; from outside we expose for the disc.
     const night = THREE.MathUtils.clamp((fr.limitMag - 3) / 3.5, 0, 1) ** 1.5;
-    const outside = THREE.MathUtils.smoothstep(far, 0.3, 4);
-    quad.material.uniforms.uGain!.value = 0.5 + 1.5 * outside;
-    quad.material.uniforms.uSpan!.value = night * (0.62 + 0.38 * outside);
-    const away = Math.hypot(fr.eyeGc[0] - SUN_GC[0], fr.eyeGc[1], fr.eyeGc[2] - SUN_GC[2]);
-    const alpha = 0.6 * THREE.MathUtils.smoothstep(away, 0.4, 3);
+    quad.material.uniforms.uGain!.value = 0.42 + 0.5 * outside;
+    quad.material.uniforms.uFloor!.value = 0.55 * (1 - outside);
+    // Dimmer still behind the planets, where it is only a backdrop.
+    quad.material.uniforms.uSpan!.value = night * (fr.options.orbits && outside === 0 ? 0.3 : 0.72 + 0.28 * outside);
+    const alpha = 0.42 * THREE.MathUtils.smoothstep(away, 0.4, 3);
     this.points.visible = alpha > 0.01;
     this.points.material.uniforms.uAlpha!.value = alpha;
     this.points.material.uniforms.uScale!.value = fr.pixelRatio;

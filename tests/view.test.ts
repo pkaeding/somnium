@@ -9,7 +9,7 @@ import { BODY } from '../src/data/bodies';
 import { EXO_SYSTEMS } from '../src/data/exoplanets';
 
 const T = Date.UTC(2025, 0, 10);
-const posOf = (t: TargetRef): Vec3 => (t.kind === 'body' ? position(t.id, T) : t.pos);
+const posOf = (t: TargetRef): Vec3 => (t.kind === 'body' ? position(t.id, T) : t.kind === 'point' ? t.pos : [0, 0, 0]);
 const orbit: View = { mode: 'orbit', target: { kind: 'body', id: 'earth' }, yaw: 0.4, pitch: 0.3, dist: 0.001, fov: 50 };
 
 describe('camera poses', () => {

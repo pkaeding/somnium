@@ -31,8 +31,8 @@ export class LabelLayer {
       this.v.set(l.dir[0] / m, l.dir[1] / m, l.dir[2] / m).transformDirection(inv);
       if (this.v.z > -0.02) continue;
       const k = 1 / (Math.tan((camera.fov * Math.PI) / 360) * -this.v.z);
-      const x = width / 2 + (this.v.x * k * height) / 2;
-      const y = height / 2 - (this.v.y * k * height) / 2 + (l.offset ?? 0);
+      const x = width / 2 + (this.v.x * k * height) / 2 - (camera.projectionMatrix.elements[8]! * width) / 2;
+      const y = height / 2 + (camera.projectionMatrix.elements[9]! * height) / 2 - (this.v.y * k * height) / 2 + (l.offset ?? 0);
       if (x < -40 || x > width + 40 || y < 0 || y > height) continue;
       const w = l.text.length * (l.kind === 'constellation' ? 8 : 6.6) + 8;
       const box: [number, number, number, number] = [x - w / 2, y, x + w / 2, y + 17];

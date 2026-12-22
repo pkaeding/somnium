@@ -16,6 +16,8 @@ export interface Options {
   starNames: boolean;
   bodyNames: boolean;
   orbits: boolean;
+  /** Draw only these bodies, to keep a demonstration uncluttered. */
+  only: BodyId[] | null;
   /** How many times larger than life the planets are drawn. */
   enlarge: number;
   /** Vertical exaggeration of orbital tilt. 1 is real. */
@@ -33,7 +35,7 @@ export interface Options {
 export const DEFAULT_OPTIONS: Options = {
   stars: true, limitMag: 6.5, galaxy: true, dust: true,
   constellations: false, constellationNames: false, starNames: false, bodyNames: true,
-  orbits: true, enlarge: 1, tilt: 1,
+  orbits: true, only: null, enlarge: 1, tilt: 1,
   eclipticPlane: false, eclipticLine: false, equatorLine: false, galacticLine: false,
   atmosphere: true, ground: true, shadows: false, meteors: false, armNames: false,
 };

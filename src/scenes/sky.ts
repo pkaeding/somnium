@@ -33,7 +33,7 @@ export const seasonsSky: SceneDef = {
   id: 'seasons-sky', q: 6, title: 'Through the year', question: 'Why do we see different constellations at different times of year?',
   answer: [
     'At night you face away from the Sun. As Earth goes round the Sun, “away from the Sun” points at a different part of the sky, so Orion owns the evenings in January and Scorpius does in July.',
-    'The stars have not moved. In “From space”, the constellations behind the Sun are the ones up in daytime, lost in the glare. Drag the month and watch which ones the night side can see.',
+    'The stars have not moved. “From space” looks past the Sun to Earth and on to the constellations beyond it: those are the ones the night side faces. The ones behind you are up in the daytime, lost in the glare. Drag the date and watch the backdrop change.',
   ],
   setup(app) {
     app.options({ ...skyOptions, eclipticLine: true });
@@ -41,10 +41,10 @@ export const seasonsSky: SceneDef = {
     setDay(app, 14, 22);
   },
   views: [
-    { id: 'ground', label: 'From the ground, 10 pm', go: (a, i) => { a.options({ orbits: false, enlarge: 1 }); a.inset(null); a.go(home(a, facing(a), 38), i); } },
+    { id: 'ground', label: 'From the ground, 10 pm', go: (a, i) => { a.options({ orbits: false, enlarge: 1, only: null }); a.inset(null); a.go(home(a, facing(a), 38), i); } },
     { id: 'space', label: 'From space', go: (a, i) => {
-      a.options({ orbits: true, enlarge: 900 });
-      a.inset({ title: 'The 10 pm sky', view: home(a, facing(a), 42, 95), options: { constellationNames: false, enlarge: 1 } });
+      a.options({ orbits: true, enlarge: 900, only: ['sun', 'earth'] });
+      a.inset({ title: 'The 10 pm sky', view: home(a, facing(a), 42, 95), options: { constellationNames: false, enlarge: 1, only: null } });
       a.go({ ...orbitView('earth', 2.6, 0, 16, { lockSun: true }), fov: 62 }, i);
     } },
   ],
@@ -134,7 +134,7 @@ export function earthFromMarsEvening(from: number): number {
   // Hop sol by sol to a stretch when Earth is well placed, then take the end of that dusk.
   const t = firstTime(from, 1800e3, 900 * DAY, (ms) => {
     const s = sunAltitude('mars', GALE.lat, GALE.lon, ms);
-    return s < -9 && s > -16 && bodyAltAz('mars', 'earth', GALE.lat, GALE.lon, ms).alt > 12;
+    return s < -14 && s > -20 && bodyAltAz('mars', 'earth', GALE.lat, GALE.lon, ms).alt > 9;
   });
   return t ?? from;
 }
@@ -151,7 +151,7 @@ export const skyMars: SceneDef = {
   },
   views: [
     { id: 'dusk', label: 'Evening in Gale crater', go: (a, i) => { const e = bodyAltAz('mars', 'earth', GALE.lat, GALE.lon, a.engine.clock.ms); a.go({ mode: 'surface', site: { kind: 'body', body: 'mars', ...GALE }, az: e.az, alt: 22, fov: 75 }, i); } },
-    { id: 'earth', label: 'Earth through a telescope', go: (a, i) => a.go({ mode: 'surface', site: { kind: 'body', body: 'mars', ...GALE }, az: 0, alt: 0, fov: 0.35, track: 'earth' }, i) },
+    { id: 'earth', label: 'Earth through a telescope', go: (a, i) => a.go({ mode: 'surface', site: { kind: 'body', body: 'mars', ...GALE }, az: 0, alt: 0, fov: 0.1, track: 'earth' }, i) },
     { id: 'sunset', label: 'Blue sunset', go: (a, i) => {
       const t = firstTime(a.engine.clock.ms + 0.6 * DAY, 900e3, 3 * DAY, (ms) => { const s = sunAltitude('mars', GALE.lat, GALE.lon, ms); return s < 4 && s > 0 && sunAltitude('mars', GALE.lat, GALE.lon, ms + 600e3) < s; });
       if (t) a.time(t);
@@ -210,13 +210,30 @@ export const skyPluto: SceneDef = {
   ],
 };
 
-let exo = 'trappist1';
-const EXO_SPOT: Record<string, { lat: number; lon: number }> = { proxima: { lat: 15, lon: 108 }, trappist1: { lat: 15, lon: 104 }, kepler16: { lat: 20, lon: 0 }, peg51: { lat: 10, lon: 118 }, kepler186: { lat: 25, lon: 0 } };
+let exo = 'proxima';
+const spots = new Map<string, { lat: number; lon: number }>();
+/** Somewhere on the planet with its own sun just set and ours well up. */
+export function duskSpot(id: string, ms: number): { lat: number; lon: number } {
+  const known = spots.get(id);
+  if (known) return known;
+  let best = { lat: 15, lon: 100 };
+  let score = Infinity;
+  for (let lat = -60; lat <= 60; lat += 10) for (let lon = -180; lon < 180; lon += 6) {
+    const site = siteState({ kind: 'exo', system: id, lat, lon }, ms);
+    const host = exoSunAlt(id, { lat, lon }, ms);
+    const home = altAz(site, scale(site.eye, -1)).alt;
+    // Want night by a little, and our Sun near 35 degrees up.
+    const cost = Math.abs(home - 35) + (host > -19 ? 200 : 0) + Math.abs(host + 24) * 0.5;
+    if (cost < score) { score = cost; best = { lat, lon }; }
+  }
+  spots.set(id, best);
+  return best;
+}
 export const skyExoplanet: SceneDef = {
   id: 'sky-exoplanet', q: 11, title: 'The sky from another star', question: 'How would the sky look from a planet orbiting a different star?',
   answer: [
     'Now the constellations finally change. They were never real groupings, just stars at very different distances that happen to line up from here. Go a few light-years and the near stars slide out of place; go a few hundred and nothing is recognisable.',
-    'The blue figures join the same stars as they do at home. Find the label “Sun”: from the nearest stars it is an ordinary bright star. By about 60 light-years it is too faint to see at all.',
+    'The blue figures join the same stars as they do at home. Find the label “Sun”: from the nearest stars it is an ordinary bright star. By about 70 light-years it is too faint to see at all.',
   ],
   setup(app) {
     exo = 'proxima';
@@ -225,17 +242,13 @@ export const skyExoplanet: SceneDef = {
   },
   views: [
     { id: 'ground', label: 'From the surface', go: (a, i) => {
-      const s = exoSystem(exo);
-      let ms = a.engine.clock.ms;
-      // Where the star does rise and set, choose dusk.
-      if (!s.locked) ms = firstTime(ms, 1200e3, 6 * DAY, (t) => { const h = exoSunAlt(exo, EXO_SPOT[exo]!, t); return h < -8 && h > -14; }) ?? ms;
-      a.time(ms);
-      a.go({ mode: 'surface', site: { kind: 'exo', system: exo, ...EXO_SPOT[exo]! }, az: 90, alt: 32, fov: 85 }, i);
+      a.time(a.today);
+      a.go({ mode: 'surface', site: { kind: 'exo', system: exo, ...duskSpot(exo, a.today) }, az: 90, alt: 32, fov: 85 }, i);
       a.lookAtSun();
     } },
     { id: 'star', label: 'Face its sun', go: (a, i) => {
       const s = exoSystem(exo);
-      const spot = s.locked ? { lat: 12, lon: 68 } : EXO_SPOT[exo]!;
+      const spot = s.locked ? { lat: 12, lon: 68 } : duskSpot(exo, a.today);
       if (!s.locked) { const t = firstTime(a.engine.clock.ms, 1200e3, 6 * DAY, (x) => { const h = exoSunAlt(exo, spot, x); return h > 8 && h < 16; }); if (t) a.time(t); }
       a.go({ mode: 'surface', site: { kind: 'exo', system: exo, ...spot }, az: 0, alt: 15, fov: 60 }, i);
       a.lookAtHost();

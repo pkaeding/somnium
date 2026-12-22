@@ -13,7 +13,7 @@ import { skyLimitMag } from '../core/photometry';
 import type { CatalogMeta, StarCatalog } from '../core/stars';
 import { bvToKelvin, hasDistance, magFrom, starPos, starRadiusKm } from '../core/stars';
 import { AU_PER_PC, kmToAu } from '../core/units';
-import { add, dist, len, norm, scale, sub, type Vec3 } from '../core/vec';
+import { add, dist, len, lerp, norm, scale, sub, type Vec3 } from '../core/vec';
 import { blendPose, exoSystem, siteState, tripSeconds, viewPose, type OrbitView, type Pose, type TargetRef, type View } from '../core/view';
 import { BodyLayer, moonsHidden, OrbitLayer, pendingTextures, shownPosition, shownRadius } from './bodies';
 import { NeighbourhoodLayer } from './neighbourhood';
@@ -73,6 +73,9 @@ export class Engine {
   private spins = new Map<BodyId, Spin>();
   private ephemMs = NaN;
   private lastSlowCheck = 0;
+  /** Where the subject sits, as an offset from the middle in half-widths and half-heights. */
+  centre = { x: 0, y: 0 };
+  private shift = { x: 0, y: 0 };
   /** Screen areas (panels) labels should avoid. */
   blocked: () => DOMRect[] = () => [];
 
@@ -146,11 +149,13 @@ export class Engine {
   /** Where a target is drawn, in AU. */
   positionOf = (t: TargetRef): Vec3 => {
     if (t.kind === 'point') return t.pos;
+    if (t.kind === 'between') return lerp(this.positionOf({ kind: 'body', id: t.a }), this.positionOf({ kind: 'body', id: t.b }), t.t);
     this.ephemeris();
     const e = this.view.mode === 'surface' ? 1 : this.options.enlarge;
     return shownPosition(t.id, this.truePos, e, this.view.mode === 'surface' ? 1 : this.options.tilt);
   };
   minDistance(t: TargetRef): number {
+    if (t.kind === 'between') return kmToAu(BODY[t.a].radiusKm) * 2;
     return t.kind === 'point' ? t.min : kmToAu(shownRadius(BODY[t.id], this.options.enlarge)) * 1.25;
   }
   starTarget(index: number, name?: string): TargetRef {
@@ -187,7 +192,7 @@ export class Engine {
   get travelling(): boolean { return this.trip !== null; }
   /** Look at something from a sensible distance. */
   focus(t: TargetRef, distance?: number): void {
-    const d = distance ?? (t.kind === 'body' ? kmToAu(shownRadius(BODY[t.id], this.options.enlarge)) * 5 : t.min * 4);
+    const d = distance ?? (t.kind === 'body' ? kmToAu(shownRadius(BODY[t.id], this.options.enlarge)) * 5 : this.minDistance(t) * 4);
     const cur = this.view.mode === 'orbit' ? this.view : null;
     this.go({ mode: 'orbit', target: t, yaw: cur?.yaw ?? 0.6, pitch: cur?.pitch ?? 0.25, dist: d, fov: 50, pole: cur?.pole, lockSun: t.kind === 'body' && t.id !== 'sun' });
   }
@@ -215,7 +220,10 @@ export class Engine {
       if (this.trip.t >= this.trip.seconds) this.trip = null;
     } else this.siteFade = Math.min(1, this.siteFade + dt / 0.9);
 
-    const f = this.buildFrame(this.view, this.currentPose(), this.options, this.width, this.height, dt, this.trip !== null);
+    const k = this.frames === 0 ? 1 : 1 - Math.exp(-dt * 6);
+    this.shift.x += (this.centre.x - this.shift.x) * k;
+    this.shift.y += (this.centre.y - this.shift.y) * k;
+    const f = this.buildFrame(this.view, this.currentPose(), this.options, this.width, this.height, dt, this.trip !== null, this.shift);
     this.last = f;
     this.renderer.setRenderTarget(null);
     this.renderer.setScissorTest(false);
@@ -234,13 +242,15 @@ export class Engine {
   }
   /** Where the inset sits, in CSS pixels from the bottom left. The UI frames the same rectangle. */
   insetRect(): { x: number; y: number; w: number; h: number } {
-    const s = Math.round(Math.min(300, this.width * 0.34, this.height * 0.36));
-    return { x: Math.round((this.width - s) / 2), y: 104, w: s, h: s };
+    // Bottom left, under the list of questions, clear of the subject. Top right on narrow screens.
+    if (this.width <= 900) { const s = Math.round(Math.min(150, this.width * 0.4)); return { x: this.width - s - 8, y: this.height - s - 44, w: s, h: s }; }
+    const s = Math.round(Math.max(170, Math.min(300, this.height - 590)));
+    return { x: 16, y: 16, w: s, h: s };
   }
   private drawInset(dt: number): void {
     const { x, y, w, h } = this.insetRect();
     const o = { ...this.options, enlarge: 1, tilt: 1, ...this.inset!.options };
-    const pose = viewPose(this.inset!.view, this.clock.ms, (t) => (t.kind === 'point' ? t.pos : this.truePos.get(t.id)!));
+    const pose = viewPose(this.inset!.view, this.clock.ms, (t) => (t.kind === 'body' ? this.truePos.get(t.id)! : this.positionOf(t)));
     const f = this.buildFrame(this.inset!.view, pose, o, w, h, dt, false);
     this.renderer.setViewport(x, y, w, h);
     this.renderer.setScissor(x, y, w, h);
@@ -250,7 +260,7 @@ export class Engine {
     this.renderer.setScissorTest(false);
   }
 
-  private buildFrame(view: View, pose: Pose, o: Options, width: number, height: number, dt: number, moving: boolean): Frame {
+  private buildFrame(view: View, pose: Pose, o: Options, width: number, height: number, dt: number, moving: boolean, shift = { x: 0, y: 0 }): Frame {
     this.ephemeris();
     const enlarge = view.mode === 'surface' && !moving ? 1 : o.enlarge;
     const options = enlarge === o.enlarge ? o : { ...o, enlarge, tilt: 1 };
@@ -262,6 +272,9 @@ export class Engine {
     this.camera.aspect = aspect;
     this.camera.fov = aspect >= 1 ? pose.fov : (Math.atan(Math.tan((pose.fov * Math.PI) / 360) / aspect) * 360) / Math.PI;
     this.camera.updateProjectionMatrix();
+    this.camera.projectionMatrix.elements[8] = -shift.x;
+    this.camera.projectionMatrix.elements[9] = -shift.y;
+    this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();
     const z = scale(pose.forward, -1);
     const m = new THREE.Matrix4().lookAt(new THREE.Vector3(...z), new THREE.Vector3(), new THREE.Vector3(...pose.up));
     this.camera.quaternion.setFromRotationMatrix(m);
@@ -305,7 +318,8 @@ export class Engine {
     if (o.bodyNames && f.sunDist < 20000) {
       for (const b of BODIES) {
         if (f.site?.site.kind === 'body' && f.site.site.body === b.id) continue;
-        if (b.kind === 'moon' && (moonsHidden(o.enlarge) || dist(f.eye, f.pos.get(b.id)!) > f.pose.scale * 14 + 0.004)) continue;
+        if (b.kind === 'moon' && (moonsHidden(o.enlarge) || dist(f.pos.get(b.id)!, f.pos.get(b.parent!)!) / dist(f.eye, f.pos.get(b.id)!) < 26 * f.radPerPx)) continue;
+        if ((o.only && !o.only.includes(b.id)) || (b.id === 'sun' && f.site && f.site.covered > 0.9)) continue;
         const d = sub(f.pos.get(b.id)!, f.eye);
         if (!above(d)) continue;
         const px = this.bodies.pxRadius.get(b.id)!;
@@ -326,7 +340,7 @@ export class Engine {
     if (o.constellationNames && starsFade && len(f.eyePc) < 400) {
       this.meta.constellations.forEach((c, k) => {
         const d = this.constellationCentre(k, f.eyePc);
-        if (above(d)) out.push({ key: `c-${c.id}`, text: c.name, dir: d, kind: 'constellation', priority: 40 + c.lines.length * 0.1 });
+        if (above(d)) out.push({ key: `c-${c.id}`, text: c.name, dir: d, kind: 'constellation', priority: 55 + c.lines.length * 0.1 });
       });
     }
     if (o.starNames && f.options.stars) {
@@ -456,7 +470,7 @@ export class Engine {
     const v = new THREE.Vector3((x / f.width) * 2 - 1, 1 - (y / f.height) * 2, 0.5);
     // Our own unprojection: the camera's depth range is far too large for the usual one.
     const h = Math.tan((this.camera.fov * Math.PI) / 360);
-    const ray = new THREE.Vector3(v.x * h * this.camera.aspect, v.y * h, -1).normalize().applyQuaternion(this.camera.quaternion);
+    const ray = new THREE.Vector3((v.x - this.shift.x) * h * this.camera.aspect, (v.y - this.shift.y) * h, -1).normalize().applyQuaternion(this.camera.quaternion);
     let best: TargetRef | null = null;
     let score = 16;
     const off = (d: Vec3) => ray.angleTo(new THREE.Vector3(...norm(d))) / f.radPerPx;
@@ -477,7 +491,7 @@ export class Engine {
     const v = new THREE.Vector3(...norm(dir)).transformDirection(this.camera.matrixWorldInverse);
     if (v.z >= 0) return null;
     const k = this.height / 2 / (Math.tan((this.camera.fov * Math.PI) / 360) * -v.z);
-    return { x: this.width / 2 + v.x * k, y: this.height / 2 - v.y * k };
+    return { x: (this.width / 2) * (1 + this.shift.x) + v.x * k, y: (this.height / 2) * (1 - this.shift.y) - v.y * k };
   }
   /** Nothing left to load or bake: the picture is final. */
   get settled(): boolean {

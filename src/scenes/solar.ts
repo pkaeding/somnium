@@ -22,7 +22,7 @@ export const solarSystem: SceneDef = {
     'The hard part to picture is how empty it is. At true size every planet is smaller than a pixel from here, so they are drawn enlarged. Drag the size slider down to 1 to see the honest version.',
   ],
   setup(app) {
-    app.options({ enlarge: 400, orbits: true });
+    app.options({ enlarge: 10 ** 2.6, orbits: true });
     app.rate(DAY / 1000 * 2);
   },
   views: [
@@ -138,8 +138,8 @@ export const solarEclipse: SceneDef = {
   ],
   setup: (app) => solar.setup(app),
   views: [
-    { id: 'side', label: 'From the side', go: (a, i) => { a.inset(null); a.go(orbitView('earth', 0.0046, 62, 9, { lockSun: true }), i); } },
-    { id: 'shadow', label: 'The shadow on Earth', go: (a, i) => { a.inset(null); a.go(orbitView('earth', kmToAu(27000), 14, 8, { lockSun: true }), i); } },
+    { id: 'side', label: 'From the side', go: (a, i) => { a.inset(null); a.options({ shadows: true }); a.go({ ...orbitView('earth', 0.0036, 78, 10, { lockSun: true }), target: { kind: 'between', a: 'earth', b: 'moon', t: 0.5 } }, i); } },
+    { id: 'shadow', label: 'The shadow on Earth', go: (a, i) => { a.inset(null); a.options({ shadows: false }); a.go(orbitView('earth', kmToAu(27000), 14, 8, { lockSun: true }), i); } },
     { id: 'ground', label: 'Standing in the shadow', go: (a, i) => { a.inset(null); a.go({ mode: 'surface', site: { kind: 'body', body: 'earth', ...groundSpot(a) }, az: 180, alt: 40, fov: 7, track: 'sun' }, i); } },
   ],
   controls: (app) => [...solar.controls(app), {
@@ -161,7 +161,7 @@ export const lunarEclipse: SceneDef = {
   ],
   setup: (app) => lunar.setup(app),
   views: [
-    { id: 'side', label: 'From the side', go: (a, i) => a.go(orbitView('earth', 0.0056, 118, 9, { lockSun: true }), i) },
+    { id: 'side', label: 'From the side', go: (a, i) => a.go({ ...orbitView('earth', 0.0038, 100, 10, { lockSun: true }), target: { kind: 'between', a: 'earth', b: 'moon', t: 0.55 } }, i) },
     { id: 'ground', label: 'The Moon from Earth', go: (a, i) => {
       const p = subPoint('earth', 'moon', a.engine.clock.ms);
       a.go({ mode: 'surface', site: { kind: 'body', body: 'earth', lat: p.lat > 0 ? p.lat - 25 : p.lat + 25, lon: p.lon }, az: 180, alt: 60, fov: 2.4, track: 'moon' }, i);
@@ -191,11 +191,11 @@ export const moonFace: SceneDef = {
   setup(app) {
     face.mode = 'real';
     app.engine.spinOverride.clear();
-    app.options({ enlarge: 12, orbits: true });
+    app.options({ enlarge: 12, orbits: true, only: ['sun', 'earth', 'moon'] });
     app.rate((DAY / 1000) * 2.2);
   },
   views: [
-    { id: 'above', label: 'From above', go: (a, i) => { a.inset(moonInset()); a.go(orbitView('earth', 0.0145, 30, 62), i); } },
+    { id: 'above', label: 'From above', go: (a, i) => { a.inset(moonInset()); a.go(orbitView('earth', 0.03, 30, 62), i); } },
     { id: 'moon', label: 'Near the Moon', go: (a, i) => { a.inset(moonInset()); a.go(orbitView('moon', 0.0011, 60, 25), i); } },
   ],
   controls: (app) => [

@@ -19,7 +19,7 @@ const AIR: Partial<Record<BodyId, AirLook>> = {
 };
 const GROUND: Partial<Record<BodyId, GroundLook>> = {
   earth: { color: [0.05, 0.075, 0.045], rough: 0.05 }, moon: { color: [0.24, 0.235, 0.23], rough: 0.05 },
-  mars: { color: [0.33, 0.15, 0.08], rough: 0.05 }, pluto: { color: [0.36, 0.3, 0.25], rough: 0.09 },
+  mars: { color: [0.33, 0.15, 0.08], rough: 0.05 }, pluto: { color: [0.15, 0.12, 0.1], rough: 0.09 },
 };
 /** Air thick enough to hide stars by day. */
 export const hasSky = (b: BodyId): boolean => (AIR[b]?.amount ?? 0) > 0.6;
@@ -40,10 +40,10 @@ export class SurfaceLayer implements Layer {
         // Twilight: glow hugging the horizon under the Sun, a cooler wash opposite.
         float tw = smoothstep(-0.31, -0.04, s) * (1.0 - smoothstep(0.05, 0.4, s));
         col += uDusk * tw * pow(1.0 - clamp(abs(h), 0.0, 1.0), 9.0) * (0.16 + 0.84 * pow(0.5 + 0.5 * c, 5.0));
-        col += uZen * tw * 0.12;
+        col += uZen * tw * 0.12 * smoothstep(-0.2, 0.0, s);
         col += mix(uHor, vec3(1.0), 0.5) * day * 0.5 * pow(max(c, 0.0), 220.0);
         // A 360 degree sunset rings the horizon in totality.
-        col = col * uDim + uDusk * (1.0 - uDim) * day * 0.3 * pow(1.0 - clamp(h, 0.0, 1.0), 12.0) * step(uDim, 0.12);
+        col = col * uDim + uDusk * (1.0 - uDim) * day * 0.5 * pow(1.0 - clamp(h, 0.0, 1.0), 12.0) * step(uDim, 0.12);
         gl_FragColor = vec4(col * uAmt, 1.0);
         #include <colorspace_fragment>
       }`, { uUp: { value: new THREE.Vector3() }, uSunDir: { value: new THREE.Vector3() }, uZen: { value: new THREE.Vector3() }, uHor: { value: new THREE.Vector3() }, uDusk: { value: new THREE.Vector3() }, uAmt: { value: 1 }, uDim: { value: 1 } });
@@ -88,7 +88,7 @@ export class SurfaceLayer implements Layer {
       ground = { color: [0.16, 0.12, 0.1], rough: 0.09 };
     }
     const alt = Math.sin((s.sunAlt * Math.PI) / 180);
-    const dim = 1 - 0.93 * THREE.MathUtils.smoothstep(s.covered, 0.9, 1);
+    const dim = 1 - 0.988 * THREE.MathUtils.smoothstep(s.covered, 0.93, 1);
     this.air.visible = !!air && f.options.atmosphere;
     const sunDir = s.sunDir;
     if (air) {

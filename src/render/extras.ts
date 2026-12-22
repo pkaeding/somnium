@@ -124,7 +124,7 @@ export class StreamLayer implements Layer {
     });
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    this.pts = new THREE.Points(g, mat('uScale * clamp(2.2 / max(vD, 0.05), 1.3, 3.0)', '0.5 * smoothstep(1.0, 0.3, length(gl_PointCoord - 0.5) * 2.0)', '#8fe6c4'));
+    this.pts = new THREE.Points(g, mat('uScale * clamp(4.0 / max(vD, 0.05), 1.7, 4.5)', '0.8 * smoothstep(1.0, 0.3, length(gl_PointCoord - 0.5) * 2.0)', '#8fe6c4'));
     const lp: number[] = [];
     for (let i = 0; i < 1500; i++) lp.push(...orbitPointE(SWIFT_TUTTLE, ((i / 1500) * 2 - 1) ** 3 * Math.PI));
     const lg = new THREE.BufferGeometry();
@@ -176,7 +176,7 @@ export class SystemLayer implements Layer {
   }
   update(f: Frame): void {
     this.labels = [];
-    const sys = EXO_SYSTEMS.find((s) => dist(f.eye, exoOrigin(s)) < 20000);
+    const sys = EXO_SYSTEMS.find((s) => dist(f.eye, exoOrigin(s)) < 3000);
     this.object.visible = !!sys || (this.star !== null && dist(f.eye, this.star.pos) < 0.02 * AU_PER_PC);
     this.hide = sys ? { pos: scale(exoOrigin(sys), 1 / AU_PER_PC), r: sys.id === 'proxima' ? 0.03 : 0.5 } : { pos: [0, 0, 0], r: 0 };
     if (!this.object.visible) return;

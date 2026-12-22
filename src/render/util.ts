@@ -17,7 +17,7 @@ export const STAR_LOOK = /* glsl */ `
 vec2 starLook(float mag, float limit, float scale) {
   float x = limit - mag;
   float alpha = smoothstep(-0.4, 3.2, x) * 0.85 + 0.15 * smoothstep(-0.4, 0.2, x);
-  float size = 2.2 + 0.62 * pow(max(x, 0.0), 1.18);
+  float size = 2.1 + 0.5 * pow(max(x, 0.0), 1.42);
   return vec2(min(size, 34.0) * scale, x < -0.4 ? 0.0 : alpha);
 }
 `;
@@ -27,7 +27,7 @@ float starSprite(vec2 pc, float size) {
   if (r > 1.0) discard;
   // Tight core with a soft halo; small stars are nearly all core.
   float halo = exp(-5.0 * r * r) * mix(0.0, 0.35, smoothstep(4.0, 14.0, size));
-  float core = exp(-r * r * mix(3.0, 26.0, smoothstep(2.0, 18.0, size)));
+  float core = exp(-r * r * mix(3.0, 17.0, smoothstep(3.0, 20.0, size)));
   return (core + halo) * smoothstep(1.0, 0.7, r);
 }
 `;
@@ -40,11 +40,11 @@ export function fullscreen(fragmentShader: string, uniforms: Record<string, THRE
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
   const m = new THREE.Mesh(g, skyMaterial({
-    uniforms: { uTanHalf: { value: new THREE.Vector2() }, uCam: { value: new THREE.Matrix3() }, ...uniforms },
+    uniforms: { uTanHalf: { value: new THREE.Vector2() }, uCam: { value: new THREE.Matrix3() }, uShift: { value: new THREE.Vector2() }, ...uniforms },
     vertexShader: /* glsl */ `
-      uniform vec2 uTanHalf; uniform mat3 uCam; varying vec3 vDir; varying vec2 vUv;
+      uniform vec2 uTanHalf; uniform mat3 uCam; uniform vec2 uShift; varying vec3 vDir; varying vec2 vUv;
       void main() {
-        vDir = uCam * vec3(position.xy * uTanHalf, -1.0);
+        vDir = uCam * vec3((position.xy - uShift) * uTanHalf, -1.0);
         vUv = position.xy * 0.5 + 0.5;
         gl_Position = vec4(position.xy, 0.0, 1.0);
       }`,
@@ -56,6 +56,8 @@ export function fullscreen(fragmentShader: string, uniforms: Record<string, THRE
 export function aimFullscreen(m: THREE.ShaderMaterial, camera: THREE.PerspectiveCamera): void {
   const h = Math.tan((camera.fov * Math.PI) / 360);
   (m.uniforms.uTanHalf!.value as THREE.Vector2).set(h * camera.aspect, h);
+  // A shifted projection keeps the subject centred in the space the panels leave free.
+  (m.uniforms.uShift!.value as THREE.Vector2).set(-camera.projectionMatrix.elements[8]!, -camera.projectionMatrix.elements[9]!);
   (m.uniforms.uCam!.value as THREE.Matrix3).setFromMatrix4(camera.matrixWorld);
 }
 
