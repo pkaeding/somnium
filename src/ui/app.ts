@@ -5,9 +5,9 @@ import { formatDistance, formatLightTime } from '../core/units';
 import { add, dist, sub } from '../core/vec';
 import { exoSystem, siteState, type TargetRef, type View } from '../core/view';
 import { BODY } from '../data/bodies';
-import { drawSpectrum, type SpectrumLook } from './spectrum';
 import { DEFAULT_OPTIONS, type Frame, type Options } from '../render/frame';
 import type { Engine, Inset } from '../render/engine';
+import { MAX_DIST } from '../render/engine';
 import { SCENES } from '../scenes';
 import type { SceneDef } from '../scenes/types';
 import { decodeView, encodeView } from '../core/link';
@@ -27,6 +27,16 @@ const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 export const bestMonth = (ra: number): string => MONTH_NAMES[Math.floor((((ra - 150 + 720) % 360) / 30 + 2.68) % 12)]!;
 
 /** Ties scenes, engine and panels together. Scenes talk to this, never to the DOM. */
+export interface Chart {
+  title: string;
+  /** What it shows, for those who cannot see it. */
+  alt: string;
+  /** Height wanted, px. It gets less on small screens. */
+  height: number;
+  /** Move the subject up into the space above. */
+  lift: boolean;
+  draw(canvas: HTMLCanvasElement): void;
+}
 export class App {
   scene: SceneDef | null = null;
   viewId = '';
@@ -165,12 +175,14 @@ export class App {
     e.satellites.visible = false;
     e.aurora.visible = false;
     this.eyepiece(false);
-    this.spectrum(null);
+    this.chart(null);
     this.canvasFilter('');
     e.deepSky.glow = 1;
     e.skyline.visible = false;
     e.comets.comet = null;
     e.localGroup.visible = false;
+    e.expansion.visible = false;
+    e.maxDist = MAX_DIST;
     e.surface.hills = 1;
     e.neighbourhood.shellPc = 0;
     e.meteors.rate = 0;
@@ -308,34 +320,35 @@ export class App {
     this.refresh();
   }
   /** Centre the subject in the space between the panels. */
-  // ---- light split into colours ----
+  // ---- a drawing beside the sky ----
 
-  private spectrumLook: SpectrumLook | null = null;
-  private spectrumDrawn = '';
-  spectrum(look: SpectrumLook | null, title = ''): void {
-    this.spectrumLook = look;
-    this.spectrumDrawn = '';
-    this.$('#spectrum').hidden = !look;
-    this.$('#spectrum-title').textContent = title;
-    if (look) this.$('#spectrum canvas').setAttribute('aria-label', `${title}, compared with ${look.element.name.toLowerCase()}`);
-    if (look) this.placeSpectrum();
+  private chartLook: Chart | null = null;
+  private chartDrawn = '';
+  chart(look: Chart | null): void {
+    this.chartLook = look;
+    this.chartDrawn = '';
+    this.$('#chart').hidden = !look;
+    if (!look) return;
+    this.$('#chart-title').textContent = look.title;
+    this.$('#chart canvas').setAttribute('aria-label', look.alt);
+    this.placeChart();
   }
   /** Between the panels, above the time bar. On a phone, above the card. */
-  private placeSpectrum(): void {
-    if (!this.spectrumLook) return;
+  private placeChart(): void {
+    if (!this.chartLook) return;
     const { width: w, height: h } = this.engine;
     const box = (s: string) => { const r = this.$(s).getBoundingClientRect(); return r.width ? r : null; };
-    const tall = this.spectrumLook.strips.length > 1;
-    const fig = this.$('#spectrum');
+    const { lift, height: want } = this.chartLook;
+    const fig = this.$('#chart');
     const left = w > 900 ? (box('#menu')?.right ?? 0) + 14 : 8;
     const right = w > 900 ? (box('#card')?.left ?? w) - 14 : w - 8;
     const bottom = (w > 900 ? box('#timebar')?.top : (box('#card') ?? box('#timebar'))?.top) ?? h;
-    const height = Math.min(tall ? 460 : 230, (bottom - 70) * (tall ? 0.94 : w > 900 ? 0.5 : 0.62));
+    const height = Math.min(want, (bottom - 70) * (!lift ? 0.94 : w > 900 ? 0.5 : 0.62));
     const key = [left, right, bottom, height, w, h].map(Math.round).join();
-    if (key === this.spectrumDrawn) return;
-    this.spectrumDrawn = key;
+    if (key === this.chartDrawn) return;
+    this.chartDrawn = key;
     Object.assign(fig.style, { left: `${left}px`, width: `${right - left}px`, top: `${bottom - height - 12}px`, height: `${height}px` });
-    drawSpectrum(fig.querySelector('canvas')!, this.spectrumLook);
+    this.chartLook.draw(fig.querySelector('canvas')!);
   }
 
   // ---- the round window of a telescope ----
@@ -379,9 +392,9 @@ export class App {
     if (this.root.classList.contains('ui-hidden')) this.engine.centre = { x: 0, y: 0 };
     else if (w > 900) this.engine.centre = { x: ((menu?.right ?? 0) + (card?.left ?? w)) / w - 1, y: 0.06 };
     else this.engine.centre = { x: 0, y: card ? 1 - card.top / h : 0.06 };
-    this.placeSpectrum();
-    // The star itself goes in what is left above its light.
-    if (this.spectrumLook?.graph && !this.root.classList.contains('ui-hidden')) this.engine.centre.y = 1 - (this.$('#spectrum').getBoundingClientRect().top + 20) / h;
+    this.placeChart();
+    // The subject goes in what is left above it.
+    if (this.chartLook?.lift && !this.root.classList.contains('ui-hidden')) this.engine.centre.y = 1 - (this.$('#chart').getBoundingClientRect().top + 20) / h;
   }
   refresh(): void {
     this.recentre();

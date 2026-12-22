@@ -29,6 +29,7 @@ import { AuroraLayer } from './aurora';
 import { SatelliteLayer } from './satellites';
 import { LineupLayer } from './lineup';
 import { CometLayer } from './comet';
+import { ExpansionLayer } from './expansion';
 import { LocalGroupLayer } from './localgroup';
 import { SkylineLayer } from './skyline';
 import { GuideLayer, hasSky, MeteorLayer, SurfaceLayer } from './sky';
@@ -37,7 +38,7 @@ import { ConstellationLayer, StarLayer } from './stars';
 export interface Inset { view: View; title: string; /** Options that differ from the main view. */ options?: Partial<Options> }
 interface Trip { from: Pose; t: number; seconds: number }
 /** Far enough to hold the Milky Way and Andromeda in one view. */
-const MAX_DIST = 4e11;
+export const MAX_DIST = 4e11;
 
 export class Engine {
   readonly renderer: THREE.WebGLRenderer;
@@ -57,6 +58,9 @@ export class Engine {
   readonly guides = new GuideLayer();
   readonly surface = new SurfaceLayer();
   readonly localGroup = new LocalGroupLayer();
+  readonly expansion = new ExpansionLayer();
+  /** How far out the camera may go, AU. */
+  maxDist = MAX_DIST;
   readonly skyline = new SkylineLayer();
   readonly lines = new LineLayer();
   readonly lineup: LineupLayer;
@@ -113,7 +117,7 @@ export class Engine {
     this.bodies = this.layer(new BodyLayer(quality));
     this.stream = this.layer(new StreamLayer(quality));
     this.neighbourhood = this.layer(new NeighbourhoodLayer(catalog, meta.nakedEye));
-    for (const l of [this.orbits, this.guides, this.lines, this.shadows, this.meteors, this.surface, this.skyline, this.localGroup]) this.layer(l);
+    for (const l of [this.orbits, this.guides, this.lines, this.shadows, this.meteors, this.surface, this.skyline, this.localGroup, this.expansion]) this.layer(l);
     this.comets = this.layer(new CometLayer(quality));
     this.lineup = this.layer(new LineupLayer(quality));
     this.life = this.layer(new LifeLayer(quality));
@@ -488,7 +492,7 @@ export class Engine {
     else {
       const min = this.minDistance(v.target);
       // Zoom the gap to the surface, so you slow down as you approach.
-      v.dist = Math.min(MAX_DIST, Math.max(min * 1.0001, min + (v.dist - min) * Math.exp(d * 1.6) + (d > 0 ? min * 0.02 : 0)));
+      v.dist = Math.min(this.maxDist, Math.max(min * 1.0001, min + (v.dist - min) * Math.exp(d * 1.6) + (d > 0 ? min * 0.02 : 0)));
     }
     this.onUserMove?.();
   }
@@ -536,7 +540,7 @@ export class Engine {
   }
   /** Nothing left to load or bake: the picture is final. */
   get settled(): boolean {
-    return !this.trip && this.siteFade >= 1 && this.galaxy.settled && this.deepSky.settled && pendingTextures.count === 0;
+    return !this.trip && this.siteFade >= 1 && this.galaxy.settled && this.deepSky.settled && this.expansion.settled && pendingTextures.count === 0;
   }
 }
 export const EXO_TARGET = (id: string): TargetRef => {

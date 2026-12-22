@@ -1,3 +1,4 @@
+import { fitCanvas } from './canvas';
 import { etched, fluxAt, rainbow, SEEN, stretch, type Element } from '../core/spectrum';
 
 export interface Strip { label: string; flux: Float32Array; strong?: boolean }
@@ -13,15 +14,9 @@ const LEFT = 8;
 
 /** The rainbow strips, with an element's own lines from a laboratory underneath. */
 export function drawSpectrum(canvas: HTMLCanvasElement, look: SpectrumLook): void {
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const [w, h] = [canvas.clientWidth, canvas.clientHeight];
-  if (!w || !h) return;
-  canvas.width = Math.round(w * dpr);
-  canvas.height = Math.round(h * dpr);
-  const g = canvas.getContext('2d')!;
-  g.scale(dpr, dpr);
-  g.font = '12px sans-serif';
-  g.textBaseline = 'middle';
+  const got = fitCanvas(canvas);
+  if (!got) return;
+  const { g, w, h, dpr } = got;
   const many = look.strips.length > 1;
   const x0 = many ? Math.min(118, w * 0.3) : LEFT;
   const wide = w - x0 - LEFT;

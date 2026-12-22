@@ -2,6 +2,7 @@ import { decode, ELEMENTS, SEEN, stretch } from '../core/spectrum';
 import { SPECTRA } from '../data/spectra';
 import { orbitView } from './solar';
 import type { App } from '../ui/app';
+import { drawSpectrum, type SpectrumLook } from '../ui/spectrum';
 import type { SceneDef } from './types';
 
 let name = 'Sun';
@@ -10,10 +11,12 @@ let beta = 0;
 const star = () => SPECTRA.find((s) => s.name === name)!;
 const show = (app: App): void => {
   const all = app.viewId === 'row';
-  app.spectrum({
+  const look: SpectrumLook = {
     strips: (all ? SPECTRA : [star()]).map((s) => ({ label: s.name, flux: decode(s.name), strong: s.name === name })),
     element, beta: all ? 0 : beta, graph: !all,
-  }, all ? 'Hottest at the top, coolest at the bottom' : `${name === 'Sun' ? 'Sunlight' : `Light of a star like ${name}`}, spread into its colours`);
+  };
+  const title = all ? 'Hottest at the top, coolest at the bottom' : `${name === 'Sun' ? 'Sunlight' : `Light of a star like ${name}`}, spread into its colours`;
+  app.chart({ title, alt: `${title}, compared with ${element.name.toLowerCase()}`, height: all ? 460 : 230, lift: !all, draw: (c) => drawSpectrum(c, look) });
 };
 const go = (app: App, instant: boolean): void => {
   app.options({ orbits: false, enlarge: 1, bodyNames: false, starNames: false, constellations: false, only: ['sun'] });
