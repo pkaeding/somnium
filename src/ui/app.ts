@@ -61,6 +61,14 @@ export class App {
     window.addEventListener('keydown', (e) => this.key(e));
     this.$('#card-close').addEventListener('click', () => root.classList.toggle('card-hidden'));
     this.$('#menu-toggle').addEventListener('click', () => root.classList.toggle('menu-open'));
+    const credits = this.$('#credits') as HTMLDialogElement;
+    this.$('#credits-open').addEventListener('click', () => {
+      credits.showModal();
+      const body = this.$('#credits-body');
+      if (!body.childElementCount) import('./credits').then((m) => body.replaceChildren(...m.buildCredits())).catch(() => { body.textContent = 'The credits could not be loaded. Check your connection and try again.'; });
+    });
+    this.$('#credits-close').addEventListener('click', () => credits.close());
+    credits.addEventListener('click', (e) => { if (e.target === credits) credits.close(); });
     this.$('#info-close').addEventListener('click', () => { this.picked = null; this.updateInfo(); });
   }
   $(sel: string): HTMLElement { return this.root.querySelector(sel) as HTMLElement; }
@@ -185,6 +193,7 @@ export class App {
     e.impact.visible = false;
     e.skylight.visible = false;
     e.oldEarth.era = null;
+    e.asteroids.show = 'none';
     e.maxDist = MAX_DIST;
     e.surface.hills = 1;
     e.neighbourhood.shellPc = 0;
@@ -303,7 +312,7 @@ export class App {
     setTimeout(() => { t.hidden = true; }, 5000);
   }
   private key(e: KeyboardEvent): void {
-    if ((e.target as HTMLElement).matches('input, select, textarea')) return;
+    if ((e.target as HTMLElement).matches('input, select, textarea') || (e.target as HTMLElement).closest('dialog')) return;
     const k = 40;
     const act: Record<string, () => void> = {
       ' ': () => this.togglePlay(), ArrowLeft: () => this.engine.rotate(k, 0), ArrowRight: () => this.engine.rotate(-k, 0),

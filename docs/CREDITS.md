@@ -1,9 +1,9 @@
 # Data and image credits
 | What | Source | Licence |
 |---|---|---|
-| Star catalogue (`public/data/stars.bin`, `velocities.bin`, names) | [HYG database v4.1](https://github.com/astronexus/HYG-Database), David Nash | CC BY-SA 4.0 |
-| Constellation figures (`catalog.json`) | [Stellarium](https://github.com/Stellarium/stellarium) "modern" sky culture | CC BY-SA 4.0 |
-| Planet, Sun and Moon textures (`public/textures/2k_*`) | [Solar System Scope](https://www.solarsystemscope.com/textures/), based on NASA imagery | CC BY 4.0 |
+| Star catalogue (`public/data/stars.bin`, `velocities.bin`, names) | [HYG database v4.1](https://github.com/astronexus/HYG-Database), David Nash | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Constellation figures (`catalog.json`) | [Stellarium](https://github.com/Stellarium/stellarium) "modern" sky culture | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Planet, Sun and Moon textures (`public/textures/2k_*`) | [Solar System Scope](https://www.solarsystemscope.com/textures/), based on NASA imagery | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Precession of the pole (coefficients in `src/core/motion.ts`) | [Vondrák, Capitaine & Wallace 2011](https://doi.org/10.1051/0004-6361/201117274), A&A 534, A22 | published formula |
 | Planetary positions | [astronomy-engine](https://github.com/cosinekitty/astronomy), Don Cross | MIT |
 
@@ -16,9 +16,10 @@ Deep-sky objects (`src/data/deepsky.ts`) are typed in from published values, che
 - More tilts: [Colombo et al. (2014)](https://arxiv.org/abs/1401.3759) for the Whirlpool (173 and 22 degrees); the Large Magellanic Cloud (329 and 26) is within the 3 degree uncertainty of a [2025 Gaia and SDSS study](https://arxiv.org/abs/2501.04616) (327 and 24).
 - Star sizes: Pollux is 8.97 Suns wide (Baines et al. 2025, quoted in [this 2026 TESS study](https://arxiv.org/abs/2602.22472)). Rigel's angular width is 2.76 milliarcseconds ([Chesneau et al. 2014](https://arxiv.org/abs/1405.0907)); at 264 parsecs that is 78 Suns, but its distance is uncertain.
 - Moon colour near the horizon: airmass from Kasten and Young (1989), with typical clear-air losses.
+- Asteroids: orbits from the [JPL Small-Body Database](https://ssd.jpl.nasa.gov/tools/sbdb_query.html) and the path of Apophis from [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), fetched 22 December 2026. Shares found are rounded from [NASA's counts](https://science.nasa.gov/science-research/planetary-science/planetary-defense/near-earth-asteroids/). How often each size hits, and crater widths, are round estimates of ours in line with common published ones.
 - Earth's past, prepared by `scripts/old-earth/build.mjs`:
-  - Ice and land 21,000 years ago: Shao et al. (2024), [doi:10.5281/zenodo.14506525](https://doi.org/10.5281/zenodo.14506525), CC BY 4.0. Reduced and smoothed here.
-  - Land 66 million years ago, and today's coastlines: Merdith et al. (2021) plate model, [doi:10.5281/zenodo.4485738](https://doi.org/10.5281/zenodo.4485738), CC BY 4.0, through the [GPlates Web Service](https://gws.gplates.org/).
+  - Ice and land 21,000 years ago: Shao et al. (2024), [doi:10.5281/zenodo.14506525](https://doi.org/10.5281/zenodo.14506525), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reduced and smoothed here.
+  - Land 66 million years ago, and today's coastlines: Merdith et al. (2021) plate model, [doi:10.5281/zenodo.4485738](https://doi.org/10.5281/zenodo.4485738), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), through the [GPlates Web Service](https://gws.gplates.org/).
   - Earth's orbit: La2004, Laskar et al. (2004), A&A 428, 261, from IMCCE, Paris Observatory. June sunlight is worked out from it here.
   - Ice volume: LR04 stack, Lisiecki and Raymo (2005), Paleoceanography 20, PA1003, from NOAA.
   - Antarctic temperature: EPICA Dome C, Jouzel et al. (2007), Science 317, 793, from NOAA.
@@ -48,5 +49,17 @@ Deep-sky objects (`src/data/deepsky.ts`) are typed in from published values, che
 
 The Pleiades and Beehive stars are moved from their Hipparcos distances to the accepted ones when the catalogue loads (`fixClusters`).
 
-The files in `public/data` are derived from the first two rows and carry the same
-CC BY-SA 4.0 licence. Changes made: reprojected, sorted, quantised and re-encoded.
+The star files in `public/data` (`stars.bin`, `velocities.bin`, `catalog.json`) are derived from the first two rows and carry the same
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) licence. Changes made: reprojected, sorted, quantised and re-encoded.
+
+## Software
+- [three.js](https://threejs.org/) draws the scenes. Copyright © 2010-2026 three.js authors. MIT licence.
+- [astronomy-engine](https://github.com/cosinekitty/astronomy) places the planets. Copyright © 2019-2023 Don Cross. MIT licence.
+
+The MIT licence, for both:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

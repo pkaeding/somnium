@@ -28,6 +28,13 @@ node scripts/shots.mjs perseids   # screenshots of a scene (needs `npm run previ
 git config core.hooksPath .githooks   # once per clone: requires a prompt log entry with code
 ```
 
+## Publishing
+The build is a folder of plain files with relative paths, so any static host will do.
+For GitHub Pages: push to a repository, then choose **GitHub Actions** under
+Settings > Pages > Source. `.github/workflows/pages.yml` tests, builds and publishes
+each push to `main`. The credits panel on the page is made from `docs/CREDITS.md`;
+several of the data licences require it.
+
 - [docs/SPEC.md](docs/SPEC.md): what it is for and how it is put together
 - [docs/PROGRESS.md](docs/PROGRESS.md): what is done and what is next
 - [docs/CREDITS.md](docs/CREDITS.md): where the data and images come from

@@ -30,6 +30,7 @@ import { SatelliteLayer } from './satellites';
 import { LineupLayer } from './lineup';
 import { CometLayer } from './comet';
 import { SITE } from '../core/chicxulub';
+import { AsteroidLayer } from './asteroids';
 import { OldEarthLayer } from './oldearth';
 import { SkylightLayer } from './skylight';
 import { ImpactLayer } from './impact';
@@ -66,6 +67,7 @@ export class Engine {
   readonly impact = new ImpactLayer();
   readonly skylight = new SkylightLayer();
   readonly oldEarth: OldEarthLayer;
+  readonly asteroids = new AsteroidLayer();
   /** How far out the camera may go, AU. */
   maxDist = MAX_DIST;
   readonly skyline = new SkylineLayer();
@@ -125,7 +127,7 @@ export class Engine {
     this.oldEarth = new OldEarthLayer(quality, SITE.then);
     this.stream = this.layer(new StreamLayer(quality));
     this.neighbourhood = this.layer(new NeighbourhoodLayer(catalog, meta.nakedEye));
-    for (const l of [this.orbits, this.guides, this.lines, this.shadows, this.meteors, this.surface, this.skyline, this.localGroup, this.expansion, this.impact, this.skylight, this.oldEarth]) this.layer(l);
+    for (const l of [this.orbits, this.guides, this.lines, this.shadows, this.meteors, this.surface, this.skyline, this.localGroup, this.expansion, this.impact, this.skylight, this.oldEarth, this.asteroids]) this.layer(l);
     this.comets = this.layer(new CometLayer(quality));
     this.lineup = this.layer(new LineupLayer(quality));
     this.life = this.layer(new LifeLayer(quality));
@@ -548,7 +550,7 @@ export class Engine {
   }
   /** Nothing left to load or bake: the picture is final. */
   get settled(): boolean {
-    return !this.trip && this.siteFade >= 1 && this.galaxy.settled && this.deepSky.settled && this.expansion.settled && this.impact.settled && this.skylight.settled && pendingTextures.count === 0;
+    return !this.trip && this.siteFade >= 1 && this.galaxy.settled && this.deepSky.settled && this.expansion.settled && this.impact.settled && this.skylight.settled && this.asteroids.settled && pendingTextures.count === 0;
   }
 }
 export const EXO_TARGET = (id: string): TargetRef => {

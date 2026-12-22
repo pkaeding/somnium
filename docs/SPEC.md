@@ -61,6 +61,7 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Is the universe really getting bigger? | `expansion` | Map of 43,000 real galaxies that stretches about any chosen cluster; from inside; the evidence from 554 supernovae |
 | What would the sky look like with different eyes? | `other-light` | Eight measured all-sky maps, radio to gamma rays, beside the sky by eye; the Milky Way unrolled in all eight |
 | What did the asteroid do to Earth? | `chicxulub` | Earth 66 million years ago, the strike, the fallout, the dark; the crater drawn over your own city |
+| Could an asteroid hit us again? | `asteroids` | 1,093 large near-Earth asteroids on their real orbits; Apophis passing in 2029; size against harm and odds |
 | Why do ice ages come and go? | `ice-ages` | Ice sheets and dry sea floor on the globe; orbit, sunlight, ice and temperature graphs for up to 2 million years |
 | Did a comet bring back the ice age? | `younger-dryas` | The Greenland temperature record, and the case for and against three causes. The impact idea is shown as disputed |
 | How do we know what stars are made of? | `starlight` | Measured light of ten stars split into colours, next to the lines of seven substances; hot to cool; sliding toward red when moving away |

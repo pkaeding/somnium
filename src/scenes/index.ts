@@ -1,3 +1,4 @@
+import { asteroids } from './asteroids';
 import { chicxulub } from './chicxulub';
 import { coldSnap, iceAges } from './iceage';
 import { comets } from './comets';
@@ -25,5 +26,5 @@ export const SCENES: readonly SceneDef[] = [
   solarSystem, orbitalPlanes, solarEclipse, lunarEclipse, moonFace, seasonsSky, nightSky, perseids,
   skyMars, skyPluto, skyExoplanet, visibleStars, neighbourhood, milkyWayBand, grandTour,
   moonPhases, moonrise, origin, seasons, retrograde, poleStarScene, starlight, skylight, telescope, comets, aurora, satellites, tides, starDrift, parallax, lightTime, life, voyager, sizes, localGroup, expansion,
-  chicxulub, iceAges, coldSnap,
+  chicxulub, asteroids, iceAges, coldSnap,
 ];

@@ -37,6 +37,19 @@ h1 { font: 400 23px/1 var(--serif); margin: 0; }
 #questions button:hover { color: var(--ink); }
 #questions button[aria-current='true'] { color: var(--ink); border-left-color: var(--amber); }
 
+#credits-open { flex: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 9px 15px; text-align: left; font-size: 13px; color: var(--dim); }
+#credits-open:hover { color: var(--ink); }
+#credits { width: min(760px, calc(100% - 24px)); max-height: calc(100% - 48px); padding: 0; background: var(--night); color: var(--ink); border: 1px solid var(--rule); border-radius: 8px; overflow-y: auto; overscroll-behavior: contain; }
+#credits::backdrop { background: rgba(0, 0, 0, 0.6); }
+#credits-close { position: sticky; top: 12px; float: right; margin: 12px 14px 0 0; background: var(--night); }
+#credits-body { padding: 18px 24px 24px; font-size: 14px; overflow-wrap: anywhere; }
+#credits h2, #credits h3 { font: 400 23px/1.2 var(--serif); margin: 0 0 14px; }
+#credits h3 { font-size: 18px; margin-top: 24px; }
+#credits p { margin: 0 0 9px; }
+#credits .item { display: list-item; list-style: disc outside; }
+#credits dd { margin: 0 0 3px; } #credits dt { margin-top: 10px; color: var(--ink); }
+#credits a { color: var(--blue); }
+
 #card { right: 16px; top: 16px; width: 344px; max-height: calc(100% - 120px); overflow-y: auto; }
 #card-body { padding: 18px 20px 20px; }
 #card h2, #fatal h2 { font: 400 25px/1.2 var(--serif); margin: 0 26px 14px 0; text-wrap: balance; }
@@ -111,6 +124,9 @@ h1 { font: 400 23px/1 var(--serif); margin: 0; }
   #menu-toggle { display: block; }
   #questions, #find { display: none; }
   .menu-open #questions, .menu-open #find { display: block; }
+  /* An open list lies over the time bar and the card, or its last entries could not be reached. */
+  .menu-open #menu { z-index: 5; background: var(--night); }
+  #app:not(.menu-open) #credits-open { display: none; }
   #card { top: auto; bottom: 92px; right: 8px; left: 8px; width: auto; max-height: 44%; }
   .card-hidden #card { left: auto; }
   #info { left: 8px; top: 72px; }
