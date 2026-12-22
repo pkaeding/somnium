@@ -183,6 +183,7 @@ export class App {
     e.localGroup.visible = false;
     e.expansion.visible = false;
     e.impact.visible = false;
+    e.skylight.visible = false;
     e.maxDist = MAX_DIST;
     e.surface.hills = 1;
     e.neighbourhood.shellPc = 0;
@@ -321,6 +322,13 @@ export class App {
     this.refresh();
   }
   /** Centre the subject in the space between the panels. */
+  /** Left and right edges of the sky the panels leave clear, px. */
+  clearSpan(): [number, number] {
+    const { width: w } = this.engine;
+    const box = (s: string) => { const r = this.$(s).getBoundingClientRect(); return r.width ? r : null; };
+    return w > 900 && !this.root.classList.contains('ui-hidden') ? [box('#menu')?.right ?? 0, box('#card')?.left ?? w] : [0, w];
+  }
+
   // ---- a drawing beside the sky ----
 
   private chartLook: Chart | null = null;

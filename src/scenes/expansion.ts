@@ -31,7 +31,7 @@ export const expansion: SceneDef = {
     'It does not mean we are at the centre. Stay with any other galaxy and it looks the same from there. Think of raisins in rising dough: every raisin sees all the others move off, and none is in the middle.',
     'Things held together do not stretch. Gravity wins inside galaxies and clusters, so you, the solar system and the Milky Way are not growing. Andromeda is even coming toward us.',
     'Run it backwards and everything was closer together, hotter and denser. About 13.8 billion years ago it was all packed tightly: the Big Bang. That was not an explosion at one spot. It happened everywhere.',
-    'Every dot on the map is a real galaxy, about 43,000 of them. The two empty wedges are where our own Milky Way blocks the view. The map thins out with distance only because faint galaxies are harder to see.',
+    'Every dot on the map is a real galaxy, about 43,000 of them. The flat gap through the middle is not a real void. It is where the stars and dust of our own Milky Way block the view, and radio telescopes have found plenty of galaxies hiding there. The map thins out with distance only because faint galaxies are harder to see.',
   ],
   setup(app) {
     stay = 'home';

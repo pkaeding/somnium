@@ -16,6 +16,15 @@ Deep-sky objects (`src/data/deepsky.ts`) are typed in from published values, che
 - More tilts: [Colombo et al. (2014)](https://arxiv.org/abs/1401.3759) for the Whirlpool (173 and 22 degrees); the Large Magellanic Cloud (329 and 26) is within the 3 degree uncertainty of a [2025 Gaia and SDSS study](https://arxiv.org/abs/2501.04616) (327 and 24).
 - Star sizes: Pollux is 8.97 Suns wide (Baines et al. 2025, quoted in [this 2026 TESS study](https://arxiv.org/abs/2602.22472)). Rigel's angular width is 2.76 milliarcseconds ([Chesneau et al. 2014](https://arxiv.org/abs/1405.0907)); at 264 parsecs that is 78 Suns, but its distance is uncertain.
 - Moon colour near the horizon: airmass from Kasten and Young (1989), with typical clear-air losses.
+- The sky in other light: maps cut by the [hips2fits service](https://alasky.cds.unistra.fr/hips-image-services/hips2fits) of CDS, Strasbourg, then coloured by `scripts/sky/build.py`.
+  - Radio 408 MHz: Haslam et al. (1982), reprocessed by Remazeilles et al. (2015), from NASA LAMBDA.
+  - Hydrogen: HI4PI Collaboration (2016), A&A 594, A116.
+  - Microwaves: WMAP nine-year V band, Bennett et al. (2013), from NASA LAMBDA.
+  - Far infrared, 100 micrometres: IRAS, reprocessed as IRIS by Miville-Deschenes and Lagache (2005); map by IRAP/CADE.
+  - Near infrared: 2MASS, University of Massachusetts and IPAC/Caltech, Skrutskie et al. (2006).
+  - Visible: ESA/Gaia/DPAC, Gaia DR3.
+  - X-rays: ROSAT all-sky survey, MPE, Voges et al. (1999); maps by IRAP/CADE. Divided by watching time here.
+  - Gamma rays: Fermi LAT, Atwood et al. (2009), from NASA HEASARC SkyView.
 - How the Moon was made: our own simulation (`scripts/giant-impact/`), with the usual starting point of [Canup and Asphaug (2001)](https://www.nature.com/articles/35089010) and Tillotson equations of state. The basalt constants match [Benz and Asphaug (1999)](https://www.aanda.org/articles/aa/full_html/2016/06/aa28060-15/T1.html) as tabulated there. The iron ones, attributed to Melosh (1989), were entered from memory and have not been checked. Day and month lengths follow from keeping the total spin of Earth and Moon the same, without the Sun's part.
 - Expanding universe: galaxies from the 2MASS Redshift Survey, Huchra et al. (2012), ApJS 199, 26, through [VizieR](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/199/26). Exploding stars from [Pantheon+](https://github.com/PantheonPlusSH0ES/DataRelease), Scolnic et al. (2022). Our own motion, 369.8 km/s, from Planck (2018).
 - Starlight: A. J. Pickles (1998), PASP 110, 863, a [library of measured star spectra](https://archive.stsci.edu/hlsps/reference-atlases/cdbs/grid/pickles/), from STScI. Ten of its 131 types, 310 to 760 nm. Laboratory wavelengths are the standard values in air.

@@ -113,7 +113,10 @@ export class ExpansionLayer implements Layer {
   labels(f: Frame): Label[] {
     if (!this.visible || !this.names) return [];
     const eye = mly(f.eye);
+    // Not a void: say so where people will wonder about it. Just beside the plane, so as not to sit on the rings.
+    const gap = spread(ringPoint([0, 0, 0], 300, 0.46), this.centre, this.scale);
     return [
+      { key: 'ex-gap', text: 'Hidden behind our own Milky Way', dir: sub(gap, eye), kind: 'place', priority: 95 },
       ...PLACES.map((p): Label => ({ key: `ex-${p.id}`, text: p.name, dir: sub(spread(p.pos, this.centre, this.scale), eye), kind: p.id === 'home' ? 'place' : 'deep', priority: p.id === 'home' ? 99 : 90, offset: 8 })),
       ...RULER_MLY.map((r): Label => ({ key: `ex-r${r}`, text: `${r} million light-years`, dir: sub(ringPoint(this.centre, r, 3.6), eye), kind: 'line', priority: 70 })),
     ];

@@ -6,6 +6,7 @@ test('Expanding universe: the real map loads, stretches, and looks the same from
   expect(await page.evaluate(() => window.__cosmos.engine.expansion.map!.count)).toBeGreaterThan(40000);
   expect(await sky.litShare()).toBeGreaterThan(0.02);
   await expect(sky.label('Coma Cluster')).toBeVisible();
+  await expect(sky.label('Hidden behind our own Milky Way')).toBeVisible();
   await expect(sky.read('when')).toHaveText('Today');
   await sky.slide('size', 1.4);
   await expect(sky.read('when')).toContainText('billion years from now');
