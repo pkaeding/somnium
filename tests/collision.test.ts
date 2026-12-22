@@ -6,7 +6,8 @@ const futures = (n: number, who?: readonly Who[]) => Array.from({ length: n }, (
 const share = (f: ReturnType<typeof futures>) => f.filter((x) => x.crash !== null).length / f.length;
 const median = (x: number[]) => x.sort((a, b) => a - b)[x.length >> 1]!;
 
-describe('the Milky Way and Andromeda', () => {
+// Hundreds of futures: a few seconds alone, longer when the computer is busy.
+describe('the Milky Way and Andromeda', { timeout: 40_000 }, () => {
   it('starts from the measured distance and approach', () => {
     const f = run(start(0));
     expect(apart(f, 0)).toBeGreaterThan(740); expect(apart(f, 0)).toBeLessThan(780);

@@ -205,6 +205,8 @@ export class App {
     e.made.visible = false;
     e.marks.marks = [];
     e.collision.visible = false;
+    e.blackHoles.falling = false;
+    e.blackHoles.turn = 0;
     e.maxDist = MAX_DIST;
     e.surface.hills = 1;
     e.neighbourhood.shellPc = 0;

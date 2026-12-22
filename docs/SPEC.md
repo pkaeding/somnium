@@ -55,6 +55,7 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Why do planets sometimes go backwards? | `retrograde` | Days either side of a Mars opposition; earlier and later passes |
 | Will Polaris always be the pole star? | `pole-star` | Year, 10,000 BC to AD 15,000 |
 | Do the stars ever move? | `star-drift` | 100,000 years either way |
+| How did anyone measure the universe without leaving home? | `how-we-know` | Four steps, each using the last: Earth by two shadows, the Moon from two cities, the Sun by the 1769 transit of Venus, light by Jupiter’s moon Io |
 | How do we know how far away the stars are? | `parallax` | Exaggerate the yearly sway, or see it at its real size; seven stars; why it happens, from space |
 | What are the moving lights that don't blink? | `satellites` | The next good pass of the Space Station, Tiangong or Hubble from your city; low satellites from space; GPS and the geostationary ring |
 | Where did the Moon come from? | `moon-origin` | Our own giant-impact simulation, by heat or by origin; the close young Moon in the sky, with day and month lengths |
@@ -74,6 +75,7 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | What are the northern lights? | `aurora` | Under the curtains in Tromsø; the ring from space; what your own city would need; as a camera or as eyes see it |
 | How far have we sent anything? | `voyager` | Voyagers, Pioneers and New Horizons on their real paths; the journey; eleven planet passes and what each did to the speed; Voyager 1's look back at Earth |
 | How do stars live and die? | `life` | Five weights of star from birth to white dwarf, neutron star or black hole; the Sun's future with the planets' orbits; five stars at the same age |
+| What would you see if you fell into a black hole? | `black-hole` | A free fall past the horizon with the sky bent and shifted, to where physics stops; the same fall watched from afar; three sizes of hole |
 | How far back in time are we looking? | `light-time` | Pick a year, see the stars whose light left then |
 | Which way does a comet's tail point? | `comets` | Five real visits; days before and after rounding the Sun; from space and from the ground |
 | Why does the sea rise and fall twice a day? | `tides` | Moon's and Sun's pull on or off, day of the month |

@@ -36,6 +36,11 @@ export class BlackHoleLayer implements Layer {
   readonly object = new THREE.Group();
   /** True while light bending is on show. For tests. */
   active = false;
+  /** The eye is falling freely from far away, not hovering. This holds inside the hole too. */
+  falling = false;
+  /** Radians the eye is turned away from the hole, to the right. */
+  turn = 0;
+  private readonly spin = new THREE.Matrix4();
   private readonly holes: Hole[];
   private readonly quad: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
   private readonly ball;
@@ -52,7 +57,7 @@ export class BlackHoleLayer implements Layer {
     const e = EFFORT[quality];
     this.quad = fullscreen(/* glsl */ `
       precision highp float; varying vec3 vDir;
-      uniform vec3 uHole, uAxis, uAxisX, uStarDir, uStarColor; uniform float uD, uTime, uPx, uFade, uOuter, uStarCos, uGain, uFloor, uSpan, uCubeOn;
+      uniform vec3 uHole, uAxis, uAxisX, uStarDir, uStarColor; uniform float uD, uTime, uPx, uFade, uOuter, uStarCos, uGain, uFloor, uSpan, uCubeOn, uFall; uniform mat3 uTurn;
       uniform samplerCube uCube;
       ${NOISE}
       vec4 h4(vec3 p) { vec4 q = fract(vec4(p.xyzx) * vec4(0.1031, 0.1030, 0.0973, 0.1099)); q += dot(q, q.wzxy + 33.33); return fract((q.xxyz + q.yzzw) * q.zywx); }
@@ -75,9 +80,11 @@ export class BlackHoleLayer implements Layer {
         return c;
       }
       // Glowing gas at p (length r), whose light sets off with angular momentum bz about the axis.
-      vec4 disc(vec3 p, float r, float bz) {
+      vec4 disc(vec3 p, float r, float bz, float g) {
         float rate = sqrt(0.5 / (r * r * r));
-        float shift = sqrt(1.0 - 1.5 / r) / (sqrt(1.0 - 1.0 / uD) * (1.0 - rate * bz));
+        float shift = g * sqrt(1.0 - 1.5 / r) / (1.0 - rate * bz);
+        // To a faller the gas ahead would be blinding. Hold it down so its pattern still shows.
+        if (uFall > 0.5) shift = min(shift, 0.75 + 0.18 * log(1.0 + max(shift, 0.0)));
         vec3 y = cross(uAxis, uAxisX); float a = atan(dot(p, y), dot(p, uAxisX));
         // Inner gas laps outer gas, which would wind any pattern up without end. Fade between two that restart in turn.
         float n = 0.0; const float LIFE = 90.0;
@@ -94,14 +101,22 @@ export class BlackHoleLayer implements Layer {
         return vec4(col * 1.5 * t * t * shift * shift * dens, clamp(dens * 0.92, 0.0, 1.0));
       }
       void main() {
-        vec3 dir = normalize(vDir); float mu = dot(dir, uHole); vec3 side = dir - uHole * mu; float sn = max(length(side), 1e-6);
+        vec3 dir = uTurn * normalize(vDir); float mu = dot(dir, uHole); vec3 side = dir - uHole * mu; float sn = max(length(side), 1e-6);
         vec3 e1 = -uHole, e2 = side / sn;
         float b = max(uD * sn / sqrt(1.0 - 1.0 / uD), 1e-3), u = 1.0 / uD;
         float v = sqrt(max(0.0, 1.0 / (b * b) - u * u + u * u * u)) * (mu > 0.0 ? 1.0 : -1.0);
+        float g = 1.0 / sqrt(max(1.0 - 1.0 / uD, 1e-4)); bool lost = false;
+        if (uFall > 0.5) {
+          // See core/fall.ts. Light that would need to have come from inside the hole is lost.
+          float beta = sqrt(u), den = 1.0 - beta * mu, s = max(sn, 1e-3);
+          lost = den <= 0.0; g = 1.0 / max(den, 1e-3); b = uD * s * g; v = u * (mu - beta) / s;
+        }
         // The path stays in one plane, which cuts the disc's plane along a line, so it can only meet the disc at these angles.
         float cross_ = atan(-dot(uAxis, e1), dot(uAxis, e2)); if (cross_ <= 0.0) cross_ += 3.14159265;
-        float bz = -b * dot(cross(e1, e2), uAxis), phi = 0.0, left = 1.0; vec3 col = vec3(0.0); const float h = ${f5(e.step)};
-        for (int i = 0; i < ${e.steps}; i++) {
+        float bz = -b * dot(cross(e1, e2), uAxis), phi = 0.0, left = lost ? 0.0 : 1.0; vec3 col = vec3(0.0);
+        for (int i = 0; i < ${e.steps + 24}; i++) {
+          if (lost) break;
+          float h = ${f5(e.step)} / max(1.0, u);
           float k1 = u * (1.5 * u - 1.0), x = u + 0.5 * h * v, k2 = x * (1.5 * x - 1.0); x += 0.25 * h * h * k1; float k3 = x * (1.5 * x - 1.0);
           x = u + h * v + 0.5 * h * h * k2; float k4 = x * (1.5 * x - 1.0);
           float un = u + h * v + h * h / 6.0 * (k1 + k2 + k3), vn = v + h / 6.0 * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
@@ -110,15 +125,19 @@ export class BlackHoleLayer implements Layer {
           if (cross_ < phi + h) {
             float t = (cross_ - phi) / h, uc = u + t * (c1 + t * (c2 + t * c3)); cross_ += 3.14159265;
             if (uc > 1.0 / uOuter && uc < ${f5(1 / ISCO)}) {
-              vec4 g = disc((cos(phi + t * h) * e1 + sin(phi + t * h) * e2) / uc, 1.0 / uc, bz);
+              vec4 g = disc((cos(phi + t * h) * e1 + sin(phi + t * h) * e2) / uc, 1.0 / uc, bz, g);
               col += left * g.rgb; left *= 1.0 - g.a;
             }
           }
-          if (!(un < 1.0)) break;
+          if (vn > 0.0 && !(un < 1.0)) break;
           if (un <= 0.0) {
             float t = u / (u - un);
             for (int j = 0; j < 3; j++) t -= (u + t * (c1 + t * (c2 + t * c3))) / (c1 + t * (2.0 * c2 + 3.0 * t * c3));
-            phi += h * t; col += left * sky(cos(phi) * e1 + sin(phi) * e2); break;
+            phi += h * t;
+            vec3 far = sky(cos(phi) * e1 + sin(phi) * e2);
+            // Falling, light ahead is bluer and brighter, light behind redder and dimmer. Brightness is held back so that the rest still shows.
+            if (uFall > 0.5) far *= mix(vec3(1.25, 0.8, 0.55), vec3(0.75, 0.92, 1.35), smoothstep(0.5, 1.8, g)) * clamp(g, 0.25, 2.2);
+            col += left * far; break;
           }
           u = un; v = vn; phi += h;
         }
@@ -126,7 +145,7 @@ export class BlackHoleLayer implements Layer {
         #include <colorspace_fragment>
       }`, {
       uHole: { value: new THREE.Vector3() }, uAxis: { value: new THREE.Vector3() }, uAxisX: { value: new THREE.Vector3() }, uD: { value: 100 }, uTime: { value: 0 }, uPx: { value: 0.001 }, uFade: { value: 0 }, uOuter: { value: 13 },
-      uStarDir: { value: new THREE.Vector3(0, 1, 0) }, uStarColor: { value: new THREE.Vector3() }, uStarCos: { value: 2 }, uCube: { value: null }, uCubeOn: { value: 0 }, uGain: { value: 0.4 }, uFloor: { value: 0.5 }, uSpan: { value: 1 },
+      uStarDir: { value: new THREE.Vector3(0, 1, 0) }, uStarColor: { value: new THREE.Vector3() }, uStarCos: { value: 2 }, uCube: { value: null }, uCubeOn: { value: 0 }, uGain: { value: 0.4 }, uFloor: { value: 0.5 }, uSpan: { value: 1 }, uFall: { value: 0 }, uTurn: { value: new THREE.Matrix3() },
     }, { blending: THREE.NormalBlending });
     this.quad.renderOrder = ORDER.stars + 5;
 
@@ -190,10 +209,12 @@ export class BlackHoleLayer implements Layer {
       (u.uHole!.value as THREE.Vector3).copy(v3(norm(rel)));
       (u.uAxis!.value as THREE.Vector3).copy(v3(near.axis));
       (u.uAxisX!.value as THREE.Vector3).copy(v3(norm(cross(near.axis, [0.3, 0.8, 0.52]))));
-      u.uD!.value = Math.max(D, 1.6);
+      u.uD!.value = this.falling ? D : Math.max(D, 1.6);
+      u.uFall!.value = this.falling ? 1 : 0;
+      (u.uTurn!.value as THREE.Matrix3).setFromMatrix4(this.spin.makeRotationAxis(v3(f.pose.up), -this.turn));
       // The gas's own clock, sped up so that the inner edge goes round in about eight seconds.
       u.uTime!.value = (f.t * 2 * Math.PI) / (8 * orbitRate(ISCO));
-      u.uPx!.value = f.radPerPx / f.pixelRatio;
+      u.uPx!.value = Math.min(f.radPerPx / f.pixelRatio, this.falling ? 0.0016 : 1);
       u.uFade!.value = fade;
       u.uOuter!.value = near.outer;
       const s = this.galaxy.sky;
