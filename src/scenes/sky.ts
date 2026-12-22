@@ -23,11 +23,11 @@ const skyOptions = { constellations: true, constellationNames: true, starNames: 
 const facing = (app: App) => (app.location.lat >= 0 ? 180 : 0);
 
 /** Day of year (0-364) while holding a local hour. */
-function setDay(app: App, day: number, hour: number): void {
+export function setDay(app: App, day: number, hour: number): void {
   const y = new Date(app.engine.clock.ms).getUTCFullYear();
   app.time(atLocalSolarHour(Date.UTC(y, 0, 1, 12) + day * DAY, app.location.lon, hour));
 }
-const dayOfYear = (ms: number) => Math.floor((ms - Date.UTC(new Date(ms).getUTCFullYear(), 0, 1)) / DAY);
+export const dayOfYear = (ms: number) => Math.floor((ms - Date.UTC(new Date(ms).getUTCFullYear(), 0, 1)) / DAY);
 
 export const seasonsSky: SceneDef = {
   id: 'seasons-sky', q: 6, title: 'Through the year', question: 'Why do we see different constellations at different times of year?',

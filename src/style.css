@@ -26,6 +26,7 @@ h1 { font: 400 23px/1 var(--serif); margin: 0; }
 #menu-toggle { display: none; }
 #questions { list-style: none; margin: 0; padding: 0 6px 8px; }
 #questions button { width: 100%; text-align: left; border: 0; border-left: 2px solid transparent; border-radius: 0; padding: 5px 9px; color: var(--dim); font-size: 14px; }
+#questions h2 { font: 400 15px/1.2 var(--serif); margin: 12px 0 5px; padding: 11px 9px 0; border-top: 1px solid var(--rule); }
 #questions button:hover { color: var(--ink); }
 #questions button[aria-current='true'] { color: var(--ink); border-left-color: var(--amber); }
 
