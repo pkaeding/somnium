@@ -21,7 +21,7 @@ test('one continuous flight from the ground to outside the galaxy', async ({ sky
   await page.locator('#views button', { hasText: 'Leave the disc' }).click();
   const seen: number[] = [];
   await expect.poll(async () => {
-    const s = await page.evaluate(() => ({ d: window.__cosmos.engine.last!.sunDist, go: window.__cosmos.engine.travelling }));
+    const s = await page.evaluate(() => ({ d: window.__somnium.engine.last!.sunDist, go: window.__somnium.engine.travelling }));
     seen.push(s.d);
     return s.go;
   }, { timeout: 90_000, intervals: [150] }).toBe(false);
@@ -33,7 +33,7 @@ test('one continuous flight from the ground to outside the galaxy', async ({ sky
 test('dragging looks around, scrolling zooms, and neither goes through a planet', async ({ sky, page }) => {
   await sky.open();
   await sky.load('solar-system', 'inner');
-  const view = () => page.evaluate(() => window.__cosmos.engine.view as { yaw: number; dist: number });
+  const view = () => page.evaluate(() => window.__somnium.engine.view as { yaw: number; dist: number });
   const a = await view();
   await page.mouse.move(560, 300);
   await page.mouse.down();
@@ -49,7 +49,7 @@ test('dragging looks around, scrolling zooms, and neither goes through a planet'
   await expect.poll(async () => (await view()).dist).toBeLessThan(before);
   await spin(60, -400);
   await sky.frames(2);
-  const min = await page.evaluate(() => { const e = window.__cosmos.engine; return e.view.mode === 'orbit' ? e.minDistance(e.view.target) : 0; });
+  const min = await page.evaluate(() => { const e = window.__somnium.engine; return e.view.mode === 'orbit' ? e.minDistance(e.view.target) : 0; });
   expect((await view()).dist).toBeGreaterThanOrEqual(min);
   expect((await view()).dist).toBeLessThan(min * 1.2);
   await spin(80, 400);
@@ -139,13 +139,13 @@ test('a copied link brings back the same view', async ({ sky, page, context }) =
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await sky.open();
   await sky.load('solar-system', 'inner');
-  await page.evaluate(() => { const v = window.__cosmos.engine.view; if (v.mode === 'orbit') { v.yaw = 1.234; v.dist = 2.5; } });
+  await page.evaluate(() => { const v = window.__somnium.engine.view; if (v.mode === 'orbit') { v.yaw = 1.234; v.dist = 2.5; } });
   await page.locator('#share').click();
   const url = await page.evaluate(() => navigator.clipboard.readText());
   await page.goto('about:blank');
   await page.goto(url);
-  await page.waitForFunction(() => !!window.__cosmos);
-  const v = await page.evaluate(() => window.__cosmos.engine.view as { yaw: number; dist: number });
+  await page.waitForFunction(() => !!window.__somnium);
+  const v = await page.evaluate(() => window.__somnium.engine.view as { yaw: number; dist: number });
   expect(v.yaw).toBeCloseTo(1.234, 4);
   expect(v.dist).toBeCloseTo(2.5, 4);
 });
@@ -153,11 +153,11 @@ test('a copied link brings back the same view', async ({ sky, page, context }) =
 test('nothing in the sky shows through a planet', async ({ sky, page }) => {
   await sky.open('', true);
   await sky.load('solar-system', 'inner');
-  await page.evaluate(() => { window.__cosmos.app.options({ enlarge: 1 }); window.__cosmos.app.visit({ kind: 'body', id: 'jupiter' }); });
+  await page.evaluate(() => { window.__somnium.app.options({ enlarge: 1 }); window.__somnium.app.visit({ kind: 'body', id: 'jupiter' }); });
   await sky.settle();
-  const at = await page.evaluate(() => { const e = window.__cosmos.engine, f = e.last!, j = f.pos.get('jupiter')!; return e.project([j[0] - f.eye[0], j[1] - f.eye[1], j[2] - f.eye[2]])!; });
+  const at = await page.evaluate(() => { const e = window.__somnium.engine, f = e.last!, j = f.pos.get('jupiter')!; return e.project([j[0] - f.eye[0], j[1] - f.eye[1], j[2] - f.eye[2]])!; });
   const face = async (sky_: boolean) => {
-    await page.evaluate((on) => window.__cosmos.app.options({ stars: on, constellations: on, limitMag: on ? 11 : 6.5 }), sky_);
+    await page.evaluate((on) => window.__somnium.app.options({ stars: on, constellations: on, limitMag: on ? 11 : 6.5 }), sky_);
     await sky.frames(3);
     return page.screenshot({ clip: { x: at.x - 90, y: at.y - 90, width: 180, height: 180 }, style: '#labels { visibility: hidden }' });
   };
@@ -174,6 +174,12 @@ test('panels stay clear of each other at every desktop width', async ({ sky, pag
     expect(bar!.x + bar!.width, `bar at ${width}`).toBeLessThanOrEqual(width);
     expect(card!.y + card!.height, `card at ${width}`).toBeLessThanOrEqual(bar!.y);
   }
+});
+
+test('the page carries its name, in the tab and above the questions', async ({ sky, page }) => {
+  await sky.open();
+  await expect(page).toHaveTitle('Somnium: a dream of the night sky');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Somnium\s*a dream of the night sky$/);
 });
 
 test('a control answers at once, without waiting for a frame to be drawn', async ({ sky, page }) => {

@@ -26,5 +26,5 @@ test('Satellites: from space, the high ring, and gone in other scenes', async ({
   await sky.load('satellites', 'high');
   await expect(sky.label('GPS, 20,200 km up')).toBeVisible();
   await sky.load('night-sky');
-  expect(await page.evaluate(() => window.__cosmos.engine.satellites.visible)).toBe(false);
+  expect(await page.evaluate(() => window.__somnium.engine.satellites.visible)).toBe(false);
 });

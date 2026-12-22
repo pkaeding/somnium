@@ -20,5 +20,5 @@ test('Falling into a black hole: past the edge, looking back, and never seen to 
   await expect(sky.label('Your friend')).toBeVisible();
   await expect(page.locator('#chart')).toBeVisible();
   await sky.load('night-sky');
-  expect(await page.evaluate(() => [window.__cosmos.engine.blackHoles.falling, window.__cosmos.engine.blackHoles.turn])).toEqual([false, 0]);
+  expect(await page.evaluate(() => [window.__somnium.engine.blackHoles.falling, window.__somnium.engine.blackHoles.turn])).toEqual([false, 0]);
 });

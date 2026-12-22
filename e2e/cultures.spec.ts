@@ -14,5 +14,5 @@ test('Other people’s skies: each has its own figures and place, and the same s
   await expect(sky.label('Favdna’s Bow and Arrow')).toBeVisible({ timeout: 20_000 });
   // The modern figures come back afterwards.
   await sky.load('night-sky');
-  expect(await page.evaluate(() => [window.__cosmos.engine.constellations.object.geometry.getAttribute('position').count > 1000, window.__cosmos.engine.marks.marks.length])).toEqual([true, 0]);
+  expect(await page.evaluate(() => [window.__somnium.engine.constellations.object.geometry.getAttribute('position').count > 1000, window.__somnium.engine.marks.marks.length])).toEqual([true, 0]);
 });

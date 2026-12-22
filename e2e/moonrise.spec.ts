@@ -4,7 +4,7 @@ test('Big Moon: the same size all night, and huge behind a distant house', async
   await sky.open();
   await sky.load('big-moon');
   await expect(sky.label('a hole-punch hole at arm’s length')).toBeVisible();
-  const px = () => page.evaluate(() => window.__cosmos.engine.bodies.pxRadius.get('moon')!);
+  const px = () => page.evaluate(() => window.__somnium.engine.bodies.pxRadius.get('moon')!);
   const width = async () => parseFloat((await sky.read('width').textContent())!.match(/([\d.]+)°/)![1]!);
   const [w, p] = [await width(), await px()];
   await sky.slide('hours', 6);

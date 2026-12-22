@@ -13,7 +13,7 @@ test('Comets: the tail points away from the Sun, coming and going', async ({ sky
   await sky.load('comets', 'close');
   await page.locator('#ctl-dust').uncheck();
   const [lit, dark] = await page.evaluate(async () => {
-    const e = window.__cosmos.engine;
+    const e = window.__somnium.engine;
     const r = e.comets.position(e.clock.ms)!;
     const d = Math.hypot(...r);
     const at = (k: number) => e.project([0, 1, 2].map((i) => r[i]! * (1 + k / d) - e.last!.eye[i]!) as [number, number, number])!;
@@ -35,7 +35,7 @@ test('Comets: Hale-Bopp hangs in the evening sky of 1997, and leaves with its sc
   await sky.open();
   await sky.load('comets', 'sky');
   await page.locator('#ctl-comet').selectOption('hale-bopp');
-  await page.evaluate(() => { const e = window.__cosmos.engine; e.go(e.view, { instant: true }); });
+  await page.evaluate(() => { const e = window.__somnium.engine; e.go(e.view, { instant: true }); });
   await sky.settle();
   expect(new Date(await sky.ms()).getUTCFullYear()).toBe(1997);
   await expect(sky.label('Comet Hale-Bopp')).toBeVisible();
@@ -47,7 +47,7 @@ test('no scene runs its clock absurdly fast', async ({ sky, page }) => {
   await sky.open();
   // Milliseconds passed off as seconds once sent Halley's Comet flying at 1,000 days a second.
   const fast = await page.evaluate(() => {
-    const { app, engine, scenes } = window.__cosmos;
+    const { app, engine, scenes } = window.__somnium;
     return scenes.flatMap((s) => s.views.map((v) => {
       engine.clock.rate = 1;
       app.load(s.id, { instant: true, view: v });

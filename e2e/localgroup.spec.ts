@@ -15,7 +15,7 @@ test('Our galaxy’s family: reach, families, and flying to a small galaxy', asy
   await sky.label('Sculptor Dwarf').click();
   await expect(page.locator('#info-name')).toHaveText('Sculptor Dwarf');
   await expect(page.locator('#info-dist')).toContainText('light-years');
-  await page.evaluate(() => { const e = window.__cosmos.engine; e.go(e.view, { instant: true }); });
+  await page.evaluate(() => { const e = window.__somnium.engine; e.go(e.view, { instant: true }); });
   await sky.settle();
   await sky.frames(2);
   // Close up it is a glow, not a marker.
@@ -28,9 +28,9 @@ test('search finds a small galaxy and leaves the other scenes uncluttered', asyn
   await page.locator('#search').fill('fornax dw');
   await page.keyboard.press('Enter');
   await expect(page.locator('#info-name')).toHaveText('Fornax Dwarf');
-  await page.evaluate(() => { const e = window.__cosmos.engine; e.go(e.view, { instant: true }); });
+  await page.evaluate(() => { const e = window.__somnium.engine; e.go(e.view, { instant: true }); });
   await sky.settle();
-  expect(await page.evaluate(() => window.__cosmos.engine.localGroup.object.visible)).toBe(true);
+  expect(await page.evaluate(() => window.__somnium.engine.localGroup.object.visible)).toBe(true);
   await sky.load('solar-system');
-  expect(await page.evaluate(() => window.__cosmos.engine.localGroup.object.visible)).toBe(false);
+  expect(await page.evaluate(() => window.__somnium.engine.localGroup.object.visible)).toBe(false);
 });

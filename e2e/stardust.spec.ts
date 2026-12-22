@@ -19,5 +19,5 @@ test('Exploded stars: the bubble grows, the iron is charted, and near blasts are
   await sky.slide('far', 300);
   await expect(sky.read('next')).toContainText('Spica');
   await sky.load('night-sky');
-  expect(await page.evaluate(() => [window.__cosmos.engine.bubble.object.visible, window.__cosmos.engine.neighbourhood.object.visible])).toEqual([false, false]);
+  expect(await page.evaluate(() => [window.__somnium.engine.bubble.object.visible, window.__somnium.engine.neighbourhood.object.visible])).toEqual([false, false]);
 });

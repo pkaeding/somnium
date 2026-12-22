@@ -7,7 +7,7 @@ for (let part = 0; part < PARTS; part++) test(`every view of every scene draws s
   // This looks for errors and empty pictures, not layout. Fewer pixels draw much faster in software.
   await page.setViewportSize({ width: 910, height: 500 });
   await sky.open();
-  const scenes = await page.evaluate(() => window.__cosmos.scenes);
+  const scenes = await page.evaluate(() => window.__somnium.scenes);
   expect(scenes.length).toBeGreaterThanOrEqual(15);
   const all = scenes.flatMap((s) => s.views.map((v) => ({ s, v })));
   for (const { s, v } of all.filter((_, i) => i % PARTS === part)) {
@@ -43,10 +43,10 @@ test('Q3: totality hides the Sun; hours earlier it does not; most new moons miss
   await sky.load('solar-eclipse', 'ground');
   await expect(sky.read('covered')).toHaveText('100%');
   await expect(sky.read('kind')).toContainText('Total, 2 August 2027');
-  const dark = await page.evaluate(() => window.__cosmos.engine.last!.limitMag);
+  const dark = await page.evaluate(() => window.__somnium.engine.last!.limitMag);
   await sky.slide('minutes', -90);
   await expect(sky.read('covered')).toHaveText('0%');
-  expect(await page.evaluate(() => window.__cosmos.engine.last!.limitMag)).toBeLessThan(dark - 3);
+  expect(await page.evaluate(() => window.__somnium.engine.last!.limitMag)).toBeLessThan(dark - 3);
   await page.locator('#ctl-step-miss').click();
   await expect(sky.read('kind')).toContainText('no eclipse');
   await page.locator('#ctl-step-next').click();
@@ -65,8 +65,8 @@ test('Q5: the near side stays put with real spin and drifts away without it', as
   await sky.settle();
   await expect(page.locator('#inset')).toBeVisible();
   const off = async () => parseFloat((await sky.read('wobble').textContent())!);
-  await page.evaluate(() => { window.__cosmos.engine.clock.playing = false; });
-  const add = (d: number) => page.evaluate((n) => { window.__cosmos.engine.clock.ms += n * 86400e3; }, d);
+  await page.evaluate(() => { window.__somnium.engine.clock.playing = false; });
+  const add = (d: number) => page.evaluate((n) => { window.__somnium.engine.clock.ms += n * 86400e3; }, d);
   await add(13); await sky.frames(12);
   await expect.poll(off).toBeLessThan(11);
   await page.locator('#ctl-spin').selectOption('none');
@@ -109,7 +109,7 @@ test('Q8: Earth meets the stream only near the peak, and meteors fall', async ({
   await sky.load('perseids', 'ground');
   await expect(sky.label('✕ radiant')).toBeVisible();
   await sky.slide('boost', 200);
-  await page.waitForFunction(() => window.__cosmos.engine.meteors.count > 3, null, { timeout: 60_000 });
+  await page.waitForFunction(() => window.__somnium.engine.meteors.count > 3, null, { timeout: 60_000 });
 });
 
 test('Q9 and Q10: other worlds have the same constellations', async ({ sky }) => {

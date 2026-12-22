@@ -30,5 +30,5 @@ test('Other light: eight strips on a phone, and gone afterwards', async ({ sky, 
   expect(canvas.y + canvas.height).toBeLessThanOrEqual(box.y + box.height);
   await sky.load('night-sky');
   await expect(page.locator('#chart')).toBeHidden();
-  expect(await page.evaluate(() => window.__cosmos.engine.skylight.visible)).toBe(false);
+  expect(await page.evaluate(() => window.__somnium.engine.skylight.visible)).toBe(false);
 });

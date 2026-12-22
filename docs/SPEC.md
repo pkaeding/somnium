@@ -1,4 +1,4 @@
-# Cosmos: a night sky you can fly through
+# Somnium: a dream of the night sky
 
 ## Goal
 Build intuition for *why the night sky looks the way it does*. One continuous,
@@ -143,7 +143,7 @@ bent sky. `core/blackhole.ts` holds the same step in TypeScript, tested against
 the weak and strong field formulas. The disc is illustrative and labelled so.
 
 ### Test hook
-`window.__cosmos` exposes ready state, clock control, scene loading, camera
+`window.__somnium` exposes ready state, clock control, scene loading, camera
 state, statistics and projected screen positions. Used only by e2e tests.
 
 ## Testing

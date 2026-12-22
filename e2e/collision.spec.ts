@@ -16,5 +16,5 @@ test('The next big collision: futures differ, the odds are counted, and stars ar
   await sky.load('collision', 'many');
   await expect(page.locator('#chart')).toBeVisible();
   await sky.load('night-sky');
-  expect(await page.evaluate(() => window.__cosmos.engine.collision.object.visible)).toBe(false);
+  expect(await page.evaluate(() => window.__somnium.engine.collision.object.visible)).toBe(false);
 });

@@ -13,5 +13,5 @@ test('Asteroids: the swarm loads, a near miss is near, and size sets the harm', 
   await expect(sky.read('gap')).toContainText('31,600 km');
   await expect(sky.label('Apophis')).toBeVisible();
   await sky.load('night-sky');
-  expect(await page.evaluate(() => window.__cosmos.engine.asteroids.object.visible)).toBe(false);
+  expect(await page.evaluate(() => window.__somnium.engine.asteroids.object.visible)).toBe(false);
 });

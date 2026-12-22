@@ -19,17 +19,17 @@ export class Sky {
   /** The sky is drawn at half resolution for speed. Ask for `sharp` when the test measures pixels. */
   async open(hash = '', sharp = false): Promise<void> {
     await this.page.goto(`/?now=2026-12-21T22:00:00Z&q=low&res=${sharp ? 1 : 0.5}${hash ? `#${hash}` : ''}`);
-    await this.page.waitForFunction(() => !!window.__cosmos);
+    await this.page.waitForFunction(() => !!window.__somnium);
   }
   async load(id: string, view?: string): Promise<void> {
     await this.page.evaluate(([i, v]) => {
-      window.__cosmos.app.load(i!, { instant: true, view: v });
-      window.__cosmos.engine.clock.playing = false;
+      window.__somnium.app.load(i!, { instant: true, view: v });
+      window.__somnium.engine.clock.playing = false;
     }, [id, view]);
     await this.settle();
   }
   async settle(): Promise<void> {
-    await this.page.waitForFunction(() => window.__cosmos.engine.settled, null, { timeout: 90_000 });
+    await this.page.waitForFunction(() => window.__somnium.engine.settled, null, { timeout: 90_000 });
   }
   /** Move a slider the way a user's drag does. */
   async slide(id: string, value: number): Promise<void> {
@@ -40,12 +40,12 @@ export class Sky {
     await this.frames(3);
   }
   async frames(n: number): Promise<void> {
-    const f = await this.page.evaluate(() => window.__cosmos.engine.frames);
-    await this.page.waitForFunction((k) => window.__cosmos.engine.frames >= k, f + n);
+    const f = await this.page.evaluate(() => window.__somnium.engine.frames);
+    await this.page.waitForFunction((k) => window.__somnium.engine.frames >= k, f + n);
   }
   read(id: string) { return this.page.locator(`#ctl-${id}`); }
   label(text: string) { return this.page.locator('.label:not([hidden])', { hasText: new RegExp(`^${text}$`) }); }
-  ms(): Promise<number> { return this.page.evaluate(() => window.__cosmos.engine.clock.ms); }
+  ms(): Promise<number> { return this.page.evaluate(() => window.__somnium.engine.clock.ms); }
   /** Share of canvas pixels that are not black, from a real screenshot without panels or labels. */
   async litShare(): Promise<number> {
     const style = '.panel, #labels { visibility: hidden !important; }';

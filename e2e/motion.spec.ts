@@ -88,7 +88,7 @@ test('Star drift: stars, names, figures and centres move together, and zero is t
   await sky.load('star-drift', 'dipper');
   const box = async (n: string) => (await sky.label(n).boundingBox())!;
   const [dubhe, bear] = [await box('Dubhe'), await box('Ursa Major')];
-  const uniforms = () => page.evaluate(() => { const e = window.__cosmos.engine; return [e.stars, e.constellations].map((l) => l.object.material.uniforms.uYears!.value as number); });
+  const uniforms = () => page.evaluate(() => { const e = window.__somnium.engine; return [e.stars, e.constellations].map((l) => l.object.material.uniforms.uYears!.value as number); });
   expect(await uniforms()).toEqual([0, 0]);
   await sky.slide('years', 100000);
   expect(await uniforms()).toEqual([100000, 100000]);
@@ -119,13 +119,13 @@ test('Light time: pick a year, get the stars whose light left then', async ({ sk
   await sky.load('light-time', 'sphere');
   await page.locator('#ctl-jump-moon').click();
   await expect(sky.read('stars')).toContainText('Zosma');
-  expect(await page.evaluate(() => window.__cosmos.engine.neighbourhood.shellPc * 3.2616)).toBeCloseTo(57, 0);
+  expect(await page.evaluate(() => window.__somnium.engine.neighbourhood.shellPc * 3.2616)).toBeCloseTo(57, 0);
 });
 
 test('scenes leave nothing behind, whatever order you visit them in', async ({ sky, page }) => {
   await sky.open();
   const state = () => page.evaluate(() => {
-    const e = window.__cosmos.engine;
+    const e = window.__somnium.engine;
     return JSON.stringify({ o: e.options, v: e.view, y: e.catalog.years, l: e.lines.size, s: e.spinOverride.size, h: e.constellations.highlight, i: e.inset, n: e.neighbourhood.visible, sh: e.neighbourhood.shellPc, c: e.shadows.caster, ms: e.clock.ms, r: e.clock.rate });
   });
   const ids = ['moon-phases', 'seasons', 'retrograde', 'pole-star', 'star-drift', 'light-time', 'solar-system', 'night-sky'];

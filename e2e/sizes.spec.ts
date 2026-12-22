@@ -13,7 +13,7 @@ test('Sizes: step up from Earth, slide to the biggest, and leave no trace', asyn
   await expect(sky.label('M87\\*')).toBeVisible();
   await expect(sky.label('Earth')).toBeHidden();
   await sky.load('solar-system');
-  expect(await page.evaluate(() => window.__cosmos.engine.lineup.object.visible)).toBe(false);
+  expect(await page.evaluate(() => window.__somnium.engine.lineup.object.visible)).toBe(false);
 });
 
 test('Sizes: a link opens at the right place in the row', async ({ sky, page, context }) => {

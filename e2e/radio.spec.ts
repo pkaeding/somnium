@@ -16,5 +16,5 @@ test('Is anybody out there: the bubble grows past worlds, letters travel, and th
   await sky.load('radio', 'galaxy');
   await expect(sky.label('Everything we have ever sent is inside this ring')).toBeVisible();
   await sky.load('night-sky');
-  expect(await page.evaluate(() => window.__cosmos.engine.marks.object.visible)).toBe(false);
+  expect(await page.evaluate(() => window.__somnium.engine.marks.object.visible)).toBe(false);
 });

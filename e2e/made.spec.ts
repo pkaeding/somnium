@@ -18,5 +18,5 @@ test('What you are made of: dots gather, elements light up, bars are drawn', asy
   await sky.load('made-of', 'bars');
   await expect(page.locator('#chart')).toBeVisible();
   await sky.load('night-sky');
-  expect(await page.evaluate(() => [window.__cosmos.engine.made.object.visible, window.__cosmos.engine.life.object.visible])).toEqual([false, false]);
+  expect(await page.evaluate(() => [window.__somnium.engine.made.object.visible, window.__somnium.engine.life.object.visible])).toEqual([false, false]);
 });

@@ -1,6 +1,6 @@
 import { expect, test } from './helpers';
 
-const fov = () => window.__cosmos.engine.view.mode === 'surface' ? window.__cosmos.engine.view.fov : 0;
+const fov = () => window.__somnium.engine.view.mode === 'surface' ? window.__somnium.engine.view.fov : 0;
 
 test('Telescope: each instrument narrows the view and gathers more light', async ({ sky, page }) => {
   await sky.open();
@@ -37,5 +37,5 @@ test('Telescope: nothing of it is left behind in the next scene', async ({ sky, 
   await sky.load('night-sky');
   await expect(page.locator('#eyepiece')).toBeHidden();
   await expect(page.locator('#sky')).toHaveCSS('filter', 'none');
-  expect(await page.evaluate(() => [window.__cosmos.engine.deepSky.glow, window.__cosmos.engine.options.reach])).toEqual([1, null]);
+  expect(await page.evaluate(() => [window.__somnium.engine.deepSky.glow, window.__somnium.engine.options.reach])).toEqual([1, null]);
 });

@@ -39,11 +39,11 @@ async function boot(): Promise<void> {
   app.fromHash(true);
   engine.start();
   root.classList.add('ready');
-  window.__cosmos = { engine, app, scenes: SCENES.map((s) => ({ id: s.id, views: s.views.map((v) => v.id) })) };
+  window.__somnium = { engine, app, scenes: SCENES.map((s) => ({ id: s.id, views: s.views.map((v) => v.id) })) };
 }
 
 declare global {
-  interface Window { __cosmos: { engine: Engine; app: App; scenes: { id: string; views: string[] }[] } }
+  interface Window { __somnium: { engine: Engine; app: App; scenes: { id: string; views: string[] }[] } }
 }
 boot().catch((e: unknown) => {
   console.error(e);

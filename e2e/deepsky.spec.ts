@@ -1,6 +1,6 @@
 import { expect, test } from './helpers';
 
-const dist = (page: import('@playwright/test').Page) => page.evaluate(() => { const v = window.__cosmos.engine.view; return v.mode === 'orbit' ? v.dist : 0; });
+const dist = (page: import('@playwright/test').Page) => page.evaluate(() => { const v = window.__somnium.engine.view; return v.mode === 'orbit' ? v.dist : 0; });
 
 test('Q12: Andromeda and the Magellanic Clouds are there to see, and gone from a city', async ({ sky, page }) => {
   test.setTimeout(240_000);
@@ -14,7 +14,7 @@ test('Q12: Andromeda and the Magellanic Clouds are there to see, and gone from a
   await expect(sky.label('Small Magellanic Cloud')).toBeVisible();
   // The glow itself, not just the name: compare the patch of sky with and without it.
   const patch = async () => {
-    const at = await page.evaluate(() => { const e = window.__cosmos.engine; const v = e.view; return e.project(v.mode === 'orbit' && v.target.kind === 'point' ? v.target.pos : [1, 0, 0])!; });
+    const at = await page.evaluate(() => { const e = window.__somnium.engine; const v = e.view; return e.project(v.mode === 'orbit' && v.target.kind === 'point' ? v.target.pos : [1, 0, 0])!; });
     return (await page.screenshot({ clip: { x: at.x - 30, y: at.y - 30, width: 60, height: 60 } })).length;
   };
   const shown = await patch();
@@ -33,7 +33,7 @@ test('clicking a name flies there and says what is real', async ({ sky, page }) 
   await expect(page.locator('#info-text')).toContainText('the fine structure is illustrative');
   await expect(page.locator('#info-dist')).toContainText('2.50 million light-years');
   await sky.settle();
-  expect(await page.evaluate(() => window.__cosmos.engine.last!.sunDist / 63241)).toBeGreaterThan(2e6);
+  expect(await page.evaluate(() => window.__somnium.engine.last!.sunDist / 63241)).toBeGreaterThan(2e6);
   expect(await sky.litShare()).toBeGreaterThan(0.02);
 });
 
@@ -47,13 +47,13 @@ for (let part = 0; part < PARTS; part++) test(`every stop of the tour arrives an
   let far = 0;
   for (let i = part; i < stops.length; i += PARTS) {
     await page.locator('#ctl-stop').selectOption(String(i));
-    await page.evaluate(() => { const e = window.__cosmos.engine; e.go(e.view, { instant: true }); });
+    await page.evaluate(() => { const e = window.__somnium.engine; e.go(e.view, { instant: true }); });
     await sky.settle();
     await sky.frames(2);
     await expect(sky.read('text')).not.toBeEmpty();
     expect(await sky.litShare(), stops[i]).toBeGreaterThan(0.0005);
     await page.screenshot({ path: `screenshots/tour-${String(i + 1).padStart(2, '0')}.png` });
-    far = await page.evaluate(() => window.__cosmos.engine.last!.sunDist);
+    far = await page.evaluate(() => window.__somnium.engine.last!.sunDist);
   }
   // The last stop looks back from beyond Andromeda.
   if (stops.length % PARTS === (part + 1) % PARTS) expect(far / 63241).toBeGreaterThan(2.5e6);
@@ -62,17 +62,17 @@ for (let part = 0; part < PARTS; part++) test(`every stop of the tour arrives an
 test('Sagittarius A*: a black shadow of the right size, with bent light only near it', async ({ sky, page }) => {
   test.setTimeout(240_000);
   await sky.open('scene=grand-tour', true);
-  const active = () => page.evaluate(() => window.__cosmos.engine.blackHoles.active);
+  const active = () => page.evaluate(() => window.__somnium.engine.blackHoles.active);
   expect(await active()).toBe(false);
   const stop = await page.locator('#ctl-stop option').allTextContents();
   await page.locator('#ctl-stop').selectOption(String(stop.findIndex((s) => s.includes('Sagittarius A*'))));
-  await page.evaluate(() => { const e = window.__cosmos.engine; e.go(e.view, { instant: true }); });
+  await page.evaluate(() => { const e = window.__somnium.engine; e.go(e.view, { instant: true }); });
   await sky.settle();
   await sky.frames(3);
   expect(await active()).toBe(true);
   // Look from high above the disc, where nothing crosses in front of the shadow.
   const px = await page.evaluate(() => {
-    const e = window.__cosmos.engine;
+    const e = window.__somnium.engine;
     const v = e.view;
     if (v.mode !== 'orbit' || v.target.kind !== 'point') throw new Error('no target');
     v.pitch = 1.5;
@@ -98,7 +98,7 @@ test('Sagittarius A*: a black shadow of the right size, with bent light only nea
   expect(dark / px.r).toBeGreaterThan(0.9);
   expect(dark / px.r).toBeLessThan(1.1);
   const near = await dist(page);
-  for (let i = 0; i < 25; i++) await page.evaluate(() => window.__cosmos.engine.zoom(0.4));
+  for (let i = 0; i < 25; i++) await page.evaluate(() => window.__somnium.engine.zoom(0.4));
   await sky.frames(2);
   expect(await dist(page)).toBeGreaterThan(near * 1000);
   expect(await active()).toBe(false);

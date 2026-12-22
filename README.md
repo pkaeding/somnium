@@ -1,9 +1,12 @@
-# Cosmos
+# Somnium: a dream of the night sky
 
 A night sky you can fly through. One to-scale universe in the browser, from
 standing in a field on Earth to looking down on the whole galaxy, built to
 answer questions like *why do we only see one side of the Moon?* and *what is
 the cloudy stripe in the sky?*
+
+Named after *Somnium* ("The Dream"), Johannes Kepler's story of a journey to the
+Moon, published in 1634, which describes how the sky looks from there.
 
 ```bash
 npm install

@@ -9,9 +9,9 @@ test('Solar storms: the cloud crosses, the ring widens, and the record is drawn'
   await page.selectOption('#ctl-storm', 'carrington');
   await expect(sky.read('trip')).toContainText('2,400 km a second');
   await sky.load('solar-storms', 'ring');
-  expect(await page.evaluate(() => window.__cosmos.engine.aurora.kp)).toBe(9);
+  expect(await page.evaluate(() => window.__somnium.engine.aurora.kp)).toBe(9);
   await sky.slide('mark', 2009);
   await expect(page.locator('#chart')).toBeVisible();
   await sky.load('night-sky');
-  expect(await page.evaluate(() => [window.__cosmos.engine.storm.object.visible, window.__cosmos.engine.aurora.object.visible])).toEqual([false, false]);
+  expect(await page.evaluate(() => [window.__somnium.engine.storm.object.visible, window.__somnium.engine.aurora.object.visible])).toEqual([false, false]);
 });
