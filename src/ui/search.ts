@@ -17,7 +17,7 @@ function entries(app: App): Entry[] {
     ...BODIES.map((b) => ({ name: b.name, kind: kinds[b.kind], rank: 0, go: () => app.visit({ kind: 'body', id: b.id }) })),
     ...meta.constellations.map((c, k) => ({ name: c.name, alt: c.english, kind: 'constellation', rank: 10, go: () => app.showConstellation(k) })),
     ...meta.named.filter((s) => starDistPc(catalog, s.index) < UNKNOWN_DISTANCE_PC).map((s) => ({
-      name: s.name, kind: `star, ${formatDistance(starDistPc(catalog, s.index) * AU_PER_PC)}`,
+      name: s.name, kind: `${formatDistance(starDistPc(catalog, s.index) * AU_PER_PC)}`,
       rank: 20 + magFrom(catalog, s.index, [0, 0, 0]), go: () => app.visit(app.engine.starTarget(s.index, s.name)),
     })),
   ];

@@ -139,3 +139,17 @@ test('a copied link brings back the same view', async ({ sky, page, context }) =
   expect(v.yaw).toBeCloseTo(1.234, 4);
   expect(v.dist).toBeCloseTo(2.5, 4);
 });
+
+test('nothing in the sky shows through a planet', async ({ sky, page }) => {
+  await sky.open();
+  await sky.load('solar-system', 'inner');
+  await page.evaluate(() => { window.__cosmos.app.options({ enlarge: 1 }); window.__cosmos.app.visit({ kind: 'body', id: 'jupiter' }); });
+  await sky.settle();
+  const at = await page.evaluate(() => { const e = window.__cosmos.engine, f = e.last!, j = f.pos.get('jupiter')!; return e.project([j[0] - f.eye[0], j[1] - f.eye[1], j[2] - f.eye[2]])!; });
+  const face = async (sky_: boolean) => {
+    await page.evaluate((on) => window.__cosmos.app.options({ stars: on, constellations: on, limitMag: on ? 11 : 6.5 }), sky_);
+    await sky.frames(3);
+    return page.screenshot({ clip: { x: at.x - 90, y: at.y - 90, width: 180, height: 180 }, style: '#labels { visibility: hidden }' });
+  };
+  expect((await face(true)).equals(await face(false))).toBe(true);
+});

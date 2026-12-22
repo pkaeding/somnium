@@ -100,6 +100,9 @@ export function makeGlobe(look: GlobeLook, q: Quality): THREE.Mesh<THREE.BufferG
   if (look.texture) defines.TEXTURED = '';
   if (look.earth) { defines.NIGHTMAP = ''; defines.CLOUDS = ''; }
   const mat = new THREE.ShaderMaterial({
+    // Not see-through. three draws every opaque object before any transparent one, whatever the
+    // renderOrder, which would paint the stars over the planets. This keeps them in one queue.
+    transparent: true, blending: THREE.NoBlending,
     defines,
     uniforms: {
       uSun: { value: new THREE.Vector3() }, uSunR: { value: BODY.sun.radiusKm }, uLight: { value: new THREE.Vector3(1, 1, 1) },
@@ -123,6 +126,7 @@ export function makeGlobe(look: GlobeLook, q: Quality): THREE.Mesh<THREE.BufferG
 /** A glowing sphere: the Sun, or another star up close. */
 export function makeStarBall(color: THREE.Color, q: Quality, map?: string): THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> {
   const m = new THREE.Mesh(sphereGeometry(q), new THREE.ShaderMaterial({
+    transparent: true, blending: THREE.NoBlending, // see makeGlobe
     uniforms: { uColor: { value: color }, uTime: { value: 0 }, uMap: { value: map ? texture(map) : null } },
     defines: map ? { TEXTURED: '' } : {},
     vertexShader: SURFACE_VERT,

@@ -21,7 +21,7 @@ export class LabelLayer {
   private readonly v = new THREE.Vector3();
   constructor(private readonly root: HTMLElement, private readonly max = 90) {}
 
-  show(labels: Label[], camera: THREE.PerspectiveCamera, width: number, height: number, blocked: DOMRect[] = []): void {
+  show(labels: Label[], camera: THREE.PerspectiveCamera, width: number, height: number, blocked: DOMRect[] = [], discs: { x: number; y: number; r: number }[] = []): void {
     const taken: [number, number, number, number][] = blocked.map((r) => [r.left, r.top, r.right, r.bottom]);
     const inv = camera.matrixWorldInverse;
     let n = 0;
@@ -33,6 +33,8 @@ export class LabelLayer {
       const k = 1 / (Math.tan((camera.fov * Math.PI) / 360) * -this.v.z);
       const x = width / 2 + (this.v.x * k * height) / 2 - (camera.projectionMatrix.elements[8]! * width) / 2;
       const y = height / 2 + (camera.projectionMatrix.elements[9]! * height) / 2 - (this.v.y * k * height) / 2 + (l.offset ?? 0);
+      // Stars and figures behind a planet should not be named across its face.
+      if ((l.kind === 'star' || l.kind === 'constellation') && discs.some((d) => Math.hypot(x - d.x, y - (l.offset ?? 0) - d.y) < d.r)) continue;
       if (x < -40 || x > width + 40 || y < 0 || y > height) continue;
       const w = l.text.length * (l.kind === 'constellation' ? 8 : 6.6) + 8;
       const box: [number, number, number, number] = [x - w / 2, y, x + w / 2, y + 17];

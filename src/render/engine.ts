@@ -366,7 +366,12 @@ export class Engine {
       }
       out.push({ key: 'gc', text: 'Galactic centre', dir: sub(galactocentricToWorld([0, 0, 0]), f.eye), kind: 'place', priority: 70, offset: 10 });
     }
-    this.labels.show(out, this.camera, this.width, this.height, this.blocked());
+    const discs = BODIES.flatMap((b) => {
+      const r = this.bodies.pxRadius.get(b.id)!;
+      const p = this.bodies.globes.get(b.id)!.visible && r > 12 ? this.project(sub(f.pos.get(b.id)!, f.eye)) : null;
+      return p ? [{ ...p, r }] : [];
+    });
+    this.labels.show(out, this.camera, this.width, this.height, this.blocked(), discs);
   }
   /** Middle of a constellation as seen from a viewpoint (pc). */
   constellationCentre(k: number, eyePc: Vec3): Vec3 {

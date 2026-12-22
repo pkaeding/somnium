@@ -78,6 +78,7 @@ export class App {
       this.options({ bodyNames: true, starNames: true, orbits: true, enlarge: 1 });
       this.inset(null);
     }
+    this.options({ constellations: false, constellationNames: false });
     this.viewId = '';
     this.picked = t;
     this.engine.focus(t);
@@ -95,7 +96,7 @@ export class App {
     const { ra, dec } = worldToRaDec(d);
     const name = this.engine.meta.constellations[k]!;
     this.engine.go({ mode: 'orbit', target: { kind: 'point', name: name.name, pos, min: 1 }, yaw: Math.atan2(d[2], -d[0]), pitch: Math.asin(-d[1]), dist: 1000, fov: 48 });
-    this.toast(`${name.name}, ${name.english}. Best seen at 10 pm around ${bestMonth(ra)}${dec > 50 ? ', and up all year in the north' : dec < -50 ? ', and only from the south' : ''}.`);
+    this.toast(`${name.name}${name.english === name.name ? '' : `, ${name.english}`}. Best seen at 10 pm around ${bestMonth(ra)}${dec > 50 ? ', and up all year in the north' : dec < -50 ? ', and only from the south' : ''}.`);
   }
   /** Copy a link to exactly what is on screen. */
   async share(): Promise<void> {
