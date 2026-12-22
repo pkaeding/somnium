@@ -175,3 +175,16 @@ test('panels stay clear of each other at every desktop width', async ({ sky, pag
     expect(card!.y + card!.height, `card at ${width}`).toBeLessThanOrEqual(bar!.y);
   }
 });
+
+test('a control answers at once, without waiting for a frame to be drawn', async ({ sky, page }) => {
+  await sky.open();
+  await sky.load('light-time', 'sphere');
+  const [before, after] = await page.evaluate(() => {
+    const text = () => document.querySelector('#ctl-stars')!.textContent;
+    const was = text();
+    document.querySelector<HTMLElement>('#ctl-jump-moon')!.click();
+    return [was, text()];
+  });
+  expect(before).toContain('Porrima');
+  expect(after).toContain('Zosma');
+});

@@ -73,17 +73,44 @@ export class StarLayer implements Layer {
   }
 }
 
+const LINE_STYLE = () => skyMaterial({
+  uniforms: { uEye: { value: new THREE.Vector3() }, uAlpha: { value: 0 }, uHi: { value: -1 }, uYears: { value: 0 } },
+  vertexShader: /* glsl */ `
+    attribute float cid; attribute vec3 vel; uniform vec3 uEye; uniform float uAlpha, uHi, uYears; varying float vA;
+    void main() {
+      vec3 rel = position + vel * uYears - uEye; float d = length(rel);
+      vA = uAlpha * (abs(cid - uHi) < 0.5 ? 2.2 : 1.0);
+      gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * (rel / d), 1.0);
+    }`,
+  fragmentShader: `varying float vA; void main() { gl_FragColor = vec4(0.45, 0.66, 1.0, vA); }`,
+});
 /** Stick figures joined star to star in 3D, so they warp as you move. */
 export class ConstellationLayer implements Layer {
   readonly object: THREE.LineSegments<THREE.BufferGeometry, THREE.ShaderMaterial>;
   /** Index of the highlighted constellation in meta.constellations, or -1. */
   highlight = -1;
+  private shown: readonly unknown[] | null = null;
 
-  constructor(private readonly cat: StarCatalog, meta: CatalogMeta) {
+  constructor(private readonly cat: StarCatalog, private readonly meta: CatalogMeta) {
+    this.object = new THREE.LineSegments(this.build(meta.constellations), LINE_STYLE());
+    this.object.frustumCulled = false;
+    this.object.renderOrder = ORDER.skyLines;
+  }
+  /** Draw another people's figures instead of the modern 88, or null to go back. */
+  use(figures: readonly { lines: readonly (readonly number[])[] }[] | null): void {
+    const want = figures ?? this.meta.constellations;
+    if (want === this.shown) return;
+    this.shown = want;
+    this.highlight = -1;
+    this.object.geometry.dispose();
+    this.object.geometry = this.build(want);
+  }
+  private build(figures: readonly { lines: readonly (readonly number[])[] }[]): THREE.BufferGeometry {
+    const { cat } = this;
     const pos: number[] = [];
     const vel: number[] = [];
     const id: number[] = [];
-    meta.constellations.forEach((c, k) => {
+    figures.forEach((c, k) => {
       for (const line of c.lines) for (let i = 1; i < line.length; i++) {
         for (const s of [line[i - 1]!, line[i]!]) {
           pos.push(cat.position[s * 3]!, cat.position[s * 3 + 1]!, cat.position[s * 3 + 2]!);
@@ -96,19 +123,7 @@ export class ConstellationLayer implements Layer {
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute('vel', new THREE.Float32BufferAttribute(vel, 3));
     g.setAttribute('cid', new THREE.Float32BufferAttribute(id, 1));
-    this.object = new THREE.LineSegments(g, skyMaterial({
-      uniforms: { uEye: { value: new THREE.Vector3() }, uAlpha: { value: 0 }, uHi: { value: -1 }, uYears: { value: 0 } },
-      vertexShader: /* glsl */ `
-        attribute float cid; attribute vec3 vel; uniform vec3 uEye; uniform float uAlpha, uHi, uYears; varying float vA;
-        void main() {
-          vec3 rel = position + vel * uYears - uEye; float d = length(rel);
-          vA = uAlpha * (abs(cid - uHi) < 0.5 ? 2.2 : 1.0);
-          gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * (rel / d), 1.0);
-        }`,
-      fragmentShader: `varying float vA; void main() { gl_FragColor = vec4(0.45, 0.66, 1.0, vA); }`,
-    }));
-    this.object.frustumCulled = false;
-    this.object.renderOrder = ORDER.skyLines;
+    return g;
   }
   update(f: Frame): void {
     const u = this.object.material.uniforms;

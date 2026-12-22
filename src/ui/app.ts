@@ -59,6 +59,11 @@ export class App {
     this.$('#share').addEventListener('click', () => void this.share());
     window.addEventListener('hashchange', () => this.fromHash(false));
     window.addEventListener('keydown', (e) => this.key(e));
+    // Say what a control did straight away: on a slow computer the next frame can be seconds off.
+    // Only on the event each kind acts on. Boxes and menus send others first, and a refresh then would undo the choice.
+    for (const [t, kind] of [['input', '[type=range]'], ['change', 'input, select'], ['click', 'button']] as const) {
+      this.$('#controls').addEventListener(t, (e) => { if ((e.target as HTMLElement).matches(kind)) this.refresh(); });
+    }
     this.$('#card-close').addEventListener('click', () => root.classList.toggle('card-hidden'));
     this.$('#menu-toggle').addEventListener('click', () => root.classList.toggle('menu-open'));
     const credits = this.$('#credits') as HTMLDialogElement;
@@ -108,6 +113,7 @@ export class App {
   showConstellation(k: number): void {
     this.options({ constellations: true, constellationNames: true, starNames: true, orbits: false, enlarge: 1, limitMag: 6 });
     this.inset(null);
+    this.engine.constellations.use(null);
     this.engine.constellations.highlight = k;
     const d = this.engine.constellationCentre(k, [0, 0, 0]);
     this.viewId = '';
@@ -208,6 +214,7 @@ export class App {
     e.shadows.caster = 'both';
     e.lines.clear();
     e.catalog.years = 0;
+    e.constellations.use(null);
     e.constellations.highlight = -1;
     this.time(this.today);
     this.rate(1);

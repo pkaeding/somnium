@@ -59,6 +59,7 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | What are the moving lights that don't blink? | `satellites` | The next good pass of the Space Station, Tiangong or Hubble from your city; low satellites from space; GPS and the geostationary ring |
 | Where did the Moon come from? | `moon-origin` | Our own giant-impact simulation, by heat or by origin; the close young Moon in the sky, with day and month lengths |
 | Is the universe really getting bigger? | `expansion` | Map of 43,000 real galaxies that stretches about any chosen cluster; from inside; the evidence from 554 supernovae |
+| What pictures did other people see in the stars? | `cultures` | The night sky with the figures of eight peoples, each from its own land; the same famous stars compared across all eight |
 | What would the sky look like with different eyes? | `other-light` | Eight measured all-sky maps, radio to gamma rays, beside the sky by eye; the Milky Way unrolled in all eight |
 | What did the asteroid do to Earth? | `chicxulub` | Earth 66 million years ago, the strike, the fallout, the dark; the crater drawn over your own city |
 | Could an asteroid hit us again? | `asteroids` | 1,093 large near-Earth asteroids on their real orbits; Apophis passing in 2029; size against harm and odds |
