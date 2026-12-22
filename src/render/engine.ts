@@ -21,6 +21,7 @@ import { ShadowLayer, StreamLayer, SystemLayer } from './extras';
 import { DEFAULT_OPTIONS, type Frame, type Layer, type Options, type Quality } from './frame';
 import { GalaxyLayer } from './galaxy';
 import { LabelLayer, type Label } from './labels';
+import { LineLayer } from './lines';
 import { GuideLayer, hasSky, MeteorLayer, SurfaceLayer } from './sky';
 import { ConstellationLayer, StarLayer } from './stars';
 
@@ -45,6 +46,7 @@ export class Engine {
   readonly orbits = new OrbitLayer();
   readonly guides = new GuideLayer();
   readonly surface = new SurfaceLayer();
+  readonly lines = new LineLayer();
   readonly shadows = new ShadowLayer();
   readonly stream: StreamLayer;
   readonly meteors = new MeteorLayer();
@@ -92,7 +94,7 @@ export class Engine {
     this.bodies = this.layer(new BodyLayer(quality));
     this.stream = this.layer(new StreamLayer(quality));
     this.neighbourhood = this.layer(new NeighbourhoodLayer(catalog, meta.nakedEye));
-    for (const l of [this.orbits, this.guides, this.shadows, this.meteors, this.surface]) this.layer(l);
+    for (const l of [this.orbits, this.guides, this.lines, this.shadows, this.meteors, this.surface]) this.layer(l);
     this.labels = new LabelLayer(labelRoot);
     this.bindInput();
     new ResizeObserver(() => this.resize()).observe(canvas.parentElement!);
@@ -249,7 +251,7 @@ export class Engine {
   }
   private drawInset(dt: number): void {
     const { x, y, w, h } = this.insetRect();
-    const o = { ...this.options, enlarge: 1, tilt: 1, ...this.inset!.options };
+    const o = { ...this.options, enlarge: 1, moonScale: 1, tilt: 1, ...this.inset!.options };
     const pose = viewPose(this.inset!.view, this.clock.ms, (t) => (t.kind === 'body' ? this.truePos.get(t.id)! : this.positionOf(t)));
     const f = this.buildFrame(this.inset!.view, pose, o, w, h, dt, false);
     this.renderer.setViewport(x, y, w, h);
@@ -263,7 +265,7 @@ export class Engine {
   private buildFrame(view: View, pose: Pose, o: Options, width: number, height: number, dt: number, moving: boolean, shift = { x: 0, y: 0 }): Frame {
     this.ephemeris();
     const enlarge = view.mode === 'surface' && !moving ? 1 : o.enlarge;
-    const options = enlarge === o.enlarge ? o : { ...o, enlarge, tilt: 1 };
+    const options = enlarge === o.enlarge ? o : { ...o, enlarge, moonScale: 1, tilt: 1 };
     const pos = new Map<BodyId, Vec3>();
     for (const b of BODIES) pos.set(b.id, shownPosition(b.id, this.truePos, options.enlarge, options.tilt));
 
@@ -355,7 +357,7 @@ export class Engine {
     }
     if (f.site) {
       const s = f.site.state;
-      const north = f.site.site.kind === 'body';
+      const north = f.site.site.kind === 'body' && f.site.site.spinAt === undefined;
       if (north) for (const [t, d] of [['N', s.north], ['S', scale(s.north, -1)], ['E', s.east], ['W', scale(s.east, -1)]] as const) out.push({ key: `az-${t}`, text: t, dir: d, kind: 'compass', priority: 100, offset: 10 });
     }
     if (o.armNames && Math.abs(f.eyeGc[2]) > 4) {

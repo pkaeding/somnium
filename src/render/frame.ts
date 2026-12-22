@@ -20,6 +20,8 @@ export interface Options {
   only: BodyId[] | null;
   /** How many times larger than life the planets are drawn. */
   enlarge: number;
+  /** Further enlargement of our Moon alone, for diagrams where its lit half has to be visible. */
+  moonScale: number;
   /** Vertical exaggeration of orbital tilt. 1 is real. */
   tilt: number;
   eclipticPlane: boolean;
@@ -35,7 +37,7 @@ export interface Options {
 export const DEFAULT_OPTIONS: Options = {
   stars: true, limitMag: 6.5, galaxy: true, dust: true,
   constellations: false, constellationNames: false, starNames: false, bodyNames: true,
-  orbits: true, only: null, enlarge: 1, tilt: 1,
+  orbits: true, only: null, enlarge: 1, moonScale: 1, tilt: 1,
   eclipticPlane: false, eclipticLine: false, equatorLine: false, galacticLine: false,
   atmosphere: true, ground: true, shadows: false, meteors: false, armNames: false,
 };
