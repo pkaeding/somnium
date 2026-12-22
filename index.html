@@ -9,7 +9,7 @@
 </head>
 <body>
   <div id="app">
-    <canvas aria-label="3D view of space. Drag to look around, scroll to zoom."></canvas>
+    <canvas id="sky" aria-label="3D view of space. Drag to look around, scroll to zoom."></canvas>
     <div id="eyepiece" hidden></div>
     <div id="labels"></div>
     <div id="scale-badge" class="panel" hidden></div>
@@ -40,6 +40,8 @@
       <button id="info-close" type="button" aria-label="Close">×</button>
       <h3 id="info-name"></h3><p id="info-text"></p><p id="info-dist"></p>
     </aside>
+
+    <figure id="spectrum" class="panel" hidden><figcaption id="spectrum-title"></figcaption><canvas role="img"></canvas></figure>
 
     <div id="timebar" class="panel" role="group" aria-label="Time">
       <button id="play" type="button">Pause</button>

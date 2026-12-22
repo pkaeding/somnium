@@ -81,7 +81,7 @@ test('Sagittarius A*: a black shadow of the right size, with bent light only nea
     return { at: e.project(e.last!.pose.forward)!, r: Math.asin((Math.sqrt(27) / 2) * Math.sqrt(1 - 1 / D) / D) / e.last!.radPerPx };
   });
   await sky.frames(3);
-  const png = (await page.locator('canvas').screenshot({ style: '.panel, #labels { visibility: hidden !important; }' })).toString('base64');
+  const png = (await page.locator('#sky').screenshot({ style: '.panel, #labels { visibility: hidden !important; }' })).toString('base64');
   const dark = await page.evaluate(async ({ png, at }) => {
     const img = new Image();
     img.src = `data:image/png;base64,${png}`;

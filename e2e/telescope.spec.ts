@@ -23,9 +23,9 @@ test('Telescope: Orion is too wide for high power and well placed in December', 
   await page.selectOption('#ctl-target', 'orion');
   await expect(sky.read('size')).toContainText('Too wide to fit');
   await expect(sky.read('tonight')).toContainText('in the south');
-  await expect(page.locator('canvas')).toHaveCSS('filter', /grayscale/);
+  await expect(page.locator('#sky')).toHaveCSS('filter', /grayscale/);
   await page.locator('#ctl-eyes').click();
-  await expect(page.locator('canvas')).toHaveCSS('filter', 'none');
+  await expect(page.locator('#sky')).toHaveCSS('filter', 'none');
   await page.click('#views button[data-view="find"]');
   await expect(page.locator('#eyepiece')).toBeHidden();
 });
@@ -36,6 +36,6 @@ test('Telescope: nothing of it is left behind in the next scene', async ({ sky, 
   await page.selectOption('#ctl-target', 'pleiades');
   await sky.load('night-sky');
   await expect(page.locator('#eyepiece')).toBeHidden();
-  await expect(page.locator('canvas')).toHaveCSS('filter', 'none');
+  await expect(page.locator('#sky')).toHaveCSS('filter', 'none');
   expect(await page.evaluate(() => [window.__cosmos.engine.deepSky.glow, window.__cosmos.engine.options.reach])).toEqual([1, null]);
 });

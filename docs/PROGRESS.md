@@ -7,7 +7,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 350 unit tests (3 s), 69 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 356 unit tests (3 s), 71 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- What stars are made of (`data/spectra.ts`, `core/spectrum.ts`, `ui/spectrum.ts`, `scenes/starlight.ts`). Atlas averages by star type, not each named star's own spectrum. Gaps are deepened in the strip, not in the curve.
 - Through a telescope (`core/telescope.ts`, `scenes/telescope.ts`). True fields of view and light grasp; the `reach` option sets the faintest star shown. Left out: blur from the air, stars fainter than the catalogue, flipped images. "Life size" assumes a typical screen at arm's length. How dim nebulae look to the eye is judged, not calculated.
 - Northern lights (`core/aurora.ts`, `render/aurora.ts`, `scenes/aurora.ts`). Ring position follows NOAA's rule and a correction table traced through IGRF-14; curtain shapes are invented.
 - The way out (`core/probes.ts`, `data/probepaths.ts`, `scenes/voyager.ts`): drawn with the shared line layer, no layer of its own.
@@ -37,4 +38,4 @@ Working notes so a fresh context can pick up. Newest state first.
 
 ## Next
 - The user ran it on their own machine: smooth. Exact frame rates still not measured.
-- Ideas: how we know what stars are made of (splitting starlight into colours); how the Moon was made.
+- Ideas: how the Moon was made; the expanding universe.

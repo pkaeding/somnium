@@ -5,6 +5,7 @@ import { formatDistance, formatLightTime } from '../core/units';
 import { add, dist, sub } from '../core/vec';
 import { exoSystem, siteState, type TargetRef, type View } from '../core/view';
 import { BODY } from '../data/bodies';
+import { drawSpectrum, type SpectrumLook } from './spectrum';
 import { DEFAULT_OPTIONS, type Frame, type Options } from '../render/frame';
 import type { Engine, Inset } from '../render/engine';
 import { SCENES } from '../scenes';
@@ -164,6 +165,7 @@ export class App {
     e.satellites.visible = false;
     e.aurora.visible = false;
     this.eyepiece(false);
+    this.spectrum(null);
     this.canvasFilter('');
     e.deepSky.glow = 1;
     e.skyline.visible = false;
@@ -306,6 +308,36 @@ export class App {
     this.refresh();
   }
   /** Centre the subject in the space between the panels. */
+  // ---- light split into colours ----
+
+  private spectrumLook: SpectrumLook | null = null;
+  private spectrumDrawn = '';
+  spectrum(look: SpectrumLook | null, title = ''): void {
+    this.spectrumLook = look;
+    this.spectrumDrawn = '';
+    this.$('#spectrum').hidden = !look;
+    this.$('#spectrum-title').textContent = title;
+    if (look) this.$('#spectrum canvas').setAttribute('aria-label', `${title}, compared with ${look.element.name.toLowerCase()}`);
+    if (look) this.placeSpectrum();
+  }
+  /** Between the panels, above the time bar. On a phone, above the card. */
+  private placeSpectrum(): void {
+    if (!this.spectrumLook) return;
+    const { width: w, height: h } = this.engine;
+    const box = (s: string) => { const r = this.$(s).getBoundingClientRect(); return r.width ? r : null; };
+    const tall = this.spectrumLook.strips.length > 1;
+    const fig = this.$('#spectrum');
+    const left = w > 900 ? (box('#menu')?.right ?? 0) + 14 : 8;
+    const right = w > 900 ? (box('#card')?.left ?? w) - 14 : w - 8;
+    const bottom = (w > 900 ? box('#timebar')?.top : (box('#card') ?? box('#timebar'))?.top) ?? h;
+    const height = Math.min(tall ? 460 : 230, (bottom - 70) * (tall ? 0.94 : w > 900 ? 0.5 : 0.62));
+    const key = [left, right, bottom, height, w, h].map(Math.round).join();
+    if (key === this.spectrumDrawn) return;
+    this.spectrumDrawn = key;
+    Object.assign(fig.style, { left: `${left}px`, width: `${right - left}px`, top: `${bottom - height - 12}px`, height: `${height}px` });
+    drawSpectrum(fig.querySelector('canvas')!, this.spectrumLook);
+  }
+
   // ---- the round window of a telescope ----
 
   private lastEyepiece = '';
@@ -336,7 +368,7 @@ export class App {
     return true;
   }
   /** Tint or dim the whole picture, but not the panels. */
-  canvasFilter(css: string): void { this.root.querySelector('canvas')!.style.filter = css; }
+  canvasFilter(css: string): void { this.root.querySelector<HTMLCanvasElement>('#sky')!.style.filter = css; }
 
   private recentre(): void {
     const w = this.engine.width;
@@ -347,6 +379,9 @@ export class App {
     if (this.root.classList.contains('ui-hidden')) this.engine.centre = { x: 0, y: 0 };
     else if (w > 900) this.engine.centre = { x: ((menu?.right ?? 0) + (card?.left ?? w)) / w - 1, y: 0.06 };
     else this.engine.centre = { x: 0, y: card ? 1 - card.top / h : 0.06 };
+    this.placeSpectrum();
+    // The star itself goes in what is left above its light.
+    if (this.spectrumLook?.graph && !this.root.classList.contains('ui-hidden')) this.engine.centre.y = 1 - (this.$('#spectrum').getBoundingClientRect().top + 20) / h;
   }
   refresh(): void {
     this.recentre();

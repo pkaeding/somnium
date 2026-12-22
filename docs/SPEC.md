@@ -57,6 +57,7 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Do the stars ever move? | `star-drift` | 100,000 years either way |
 | How do we know how far away the stars are? | `parallax` | Exaggerate the yearly sway, or see it at its real size; seven stars; why it happens, from space |
 | What are the moving lights that don't blink? | `satellites` | The next good pass of the Space Station, Tiangong or Hubble from your city; low satellites from space; GPS and the geostationary ring |
+| How do we know what stars are made of? | `starlight` | Measured light of ten stars split into colours, next to the lines of seven substances; hot to cool; sliding toward red when moving away |
 | What would I see through a telescope? | `telescope` | Ten targets through eyes, binoculars and two telescopes, at true field of view; the middle at life size; as eye or camera; where and when to look |
 | What are the northern lights? | `aurora` | Under the curtains in Tromsø; the ring from space; what your own city would need; as a camera or as eyes see it |
 | How far have we sent anything? | `voyager` | Voyagers, Pioneers and New Horizons on their real paths; the journey; eleven planet passes and what each did to the speed; Voyager 1's look back at Earth |

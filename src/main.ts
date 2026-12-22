@@ -28,7 +28,7 @@ async function boot(): Promise<void> {
   const [stars, velocities, meta] = await Promise.all([get('stars.bin').then((r) => r.arrayBuffer()), get('velocities.bin').then((r) => r.arrayBuffer()), get('catalog.json').then((r) => r.json())]);
   const catalog = decodeStars(stars, velocities);
   fixClusters(catalog);
-  const engine = new Engine(root.querySelector('canvas')!, root.querySelector('#labels')!, catalog, decodeMeta(meta), pickQuality(params.get('q')));
+  const engine = new Engine(root.querySelector<HTMLCanvasElement>('#sky')!, root.querySelector('#labels')!, catalog, decodeMeta(meta), pickQuality(params.get('q')));
   // ?now= pins "today" so tests and shared links are repeatable.
   const now = Date.parse(params.get('now') ?? '');
   const app = new App(engine, root, Number.isFinite(now) ? now : Date.now());

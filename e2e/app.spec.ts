@@ -41,7 +41,7 @@ test('dragging looks around, scrolling zooms, and neither goes through a planet'
   await page.mouse.up();
   expect((await view()).yaw).not.toBeCloseTo(a.yaw, 2);
   // One real event proves the wiring; the rest go in a batch, as each would otherwise wait for a frame.
-  const spin = (n: number, dy: number) => page.locator('canvas').evaluate((c, [k, d]) => {
+  const spin = (n: number, dy: number) => page.locator('#sky').evaluate((c, [k, d]) => {
     for (let i = 0; i < k!; i++) c.dispatchEvent(new WheelEvent('wheel', { deltaY: d, cancelable: true }));
   }, [n, dy]);
   const before = (await view()).dist;

@@ -49,7 +49,7 @@ export class Sky {
   /** Share of canvas pixels that are not black, from a real screenshot without panels or labels. */
   async litShare(): Promise<number> {
     const style = '.panel, #labels { visibility: hidden !important; }';
-    const png = (await this.page.locator('canvas').screenshot({ style })).toString('base64');
+    const png = (await this.page.locator('#sky').screenshot({ style })).toString('base64');
     return this.page.evaluate(async (b64) => {
       const img = new Image();
       img.src = `data:image/png;base64,${b64}`;
