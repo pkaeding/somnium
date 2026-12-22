@@ -1,4 +1,5 @@
 import './style.css';
+import { fixClusters } from './core/deepsky';
 import { decodeMeta, decodeStars } from './core/stars';
 import type { Quality } from './render/frame';
 import { Engine } from './render/engine';
@@ -25,7 +26,9 @@ async function boot(): Promise<void> {
     return r;
   };
   const [stars, meta] = await Promise.all([get('stars.bin').then((r) => r.arrayBuffer()), get('catalog.json').then((r) => r.json())]);
-  const engine = new Engine(root.querySelector('canvas')!, root.querySelector('#labels')!, decodeStars(stars), decodeMeta(meta), pickQuality(params.get('q')));
+  const catalog = decodeStars(stars);
+  fixClusters(catalog);
+  const engine = new Engine(root.querySelector('canvas')!, root.querySelector('#labels')!, catalog, decodeMeta(meta), pickQuality(params.get('q')));
   // ?now= pins "today" so tests and shared links are repeatable.
   const now = Date.parse(params.get('now') ?? '');
   const app = new App(engine, root, Number.isFinite(now) ? now : Date.now());

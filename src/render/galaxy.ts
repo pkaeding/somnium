@@ -58,7 +58,7 @@ vec3 marchGalaxy(vec3 dirWorld, float jitter, int steps, float detail) {
   vec3 o = uEyeGc, d = normalize(uToGal * dirWorld);
   // Clip to a slab around the disc.
   const float H = 2.2, RM = 16.0;
-  float t0 = 0.0, t1 = 80.0;
+  float t0 = 0.0, t1 = 5000.0;
   if (abs(d.z) > 1e-5) {
     float a = (-H - o.z) / d.z, b = (H - o.z) / d.z;
     t0 = max(t0, min(a, b)); t1 = min(t1, max(a, b));
@@ -238,10 +238,17 @@ export class GalaxyLayer implements Layer {
     quad.material.uniforms.uFloor!.value = 0.55 * (1 - outside);
     // Dimmer still behind the planets, where it is only a backdrop.
     quad.material.uniforms.uSpan!.value = night * (fr.options.orbits && outside === 0 ? 0.3 : 0.72 + 0.28 * outside);
-    const alpha = 0.42 * THREE.MathUtils.smoothstep(away, 0.4, 3);
+    // From another galaxy the points would pile up into a white blot.
+    const alpha = 0.42 * THREE.MathUtils.smoothstep(away, 0.4, 3) * (1 - 0.85 * THREE.MathUtils.smoothstep(away, 60, 400));
     this.points.visible = alpha > 0.01;
     this.points.material.uniforms.uAlpha!.value = alpha;
     this.points.material.uniforms.uScale!.value = fr.pixelRatio;
+  }
+
+  /** The baked sky and how it is exposed, for anything that needs to bend it. */
+  get sky(): { texture: THREE.CubeTexture; ready: boolean; gain: number; floor: number; span: number } {
+    const u = this.skyQuad.material.uniforms;
+    return { texture: this.cube.texture, ready: this.settled && this.skyQuad.visible, gain: u.uGain!.value as number, floor: u.uFloor!.value as number, span: u.uSpan!.value as number };
   }
 
   private bakeFace(i: number): void {
