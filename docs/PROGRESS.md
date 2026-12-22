@@ -7,7 +7,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 429 unit tests (6 s), 93 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 436 unit tests (6 s), 94 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Kepler’s dream (`core/dream.ts`, `scenes/dream.ts`). Living on the Moon: Earth’s height, phases and the month-long day come from the same ephemeris and Moon rotation as everything else. `Row.range` in `ui/record.ts` fixes a curve’s scale, so a small wander looks small.
 - How do we know (`core/ladder.ts`, `ui/twoviews.ts`, `scenes/ladder.ts`). Each distance is really solved from the sight lines, not read from the ephemeris; Io’s lateness is the one figure worked backwards from the known answer, and the page says so.
 - Falling into a black hole (`core/fall.ts`, `scenes/fall.ts`; `falling` and `turn` on `BlackHoleLayer`). The faller’s light rays start differently but follow the same path equation, so the shader works inside the horizon. The picture is always Sagittarius A*, since all non-spinning holes look alike at the same number of radii; only the clocks, distances and pull change with mass.
 - Other people’s skies (`core/cultures.ts`, `data/cultures.ts`, `scenes/cultures.ts`, `scripts/build-cultures.mjs`). `ConstellationLayer.use(figures)` swaps the figure set. Only sky cultures licensed CC BY-SA are used; the Arabic sets (no changes allowed) and the GPL ones are left out on purpose.

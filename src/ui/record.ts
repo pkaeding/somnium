@@ -1,6 +1,6 @@
 import { fitCanvas } from './canvas';
 
-export interface Row { name: string; color: string; value(t: number): number | null; say(v: number): string; low?: string; high?: string }
+export interface Row { name: string; color: string; value(t: number): number | null; say(v: number): string; low?: string; high?: string; /** Fixed ends for the scale. Without them the curve fills its strip. */ range?: [number, number] }
 export interface Record_ {
   rows: Row[];
   /** Years or thousands of years ago, oldest first. */
@@ -33,8 +33,9 @@ export function drawRecord(canvas: HTMLCanvasElement, r: Record_): void {
     const v: (number | null)[] = [];
     for (let x = x0; x <= x1; x++) v.push(row.value(T(x)));
     const real = v.filter((q): q is number => q !== null);
-    const [lo, hi] = [Math.min(...real), Math.max(...real)];
+    const [lo, hi] = row.range ?? [Math.min(...real), Math.max(...real)];
     const Y = (q: number) => bottom + ((q - lo) / (hi - lo || 1)) * (top - bottom);
+    if (row.range && lo < 0 && hi > 0) { g.strokeStyle = 'rgba(236,230,216,0.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, Y(0)); g.lineTo(x1, Y(0)); g.stroke(); }
     g.strokeStyle = row.color; g.lineWidth = 1.6; g.beginPath();
     let pen = false;
     v.forEach((q, i) => { if (q === null) { pen = false; return; } if (pen) g.lineTo(x0 + i, Y(q)); else g.moveTo(x0 + i, Y(q)); pen = true; });

@@ -50,6 +50,7 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 
 | Question | Scene id | The thing you can play with |
 |---|---|---|
+| What if you lived on the Moon? | `dream` | Kepler’s Somnium: Earth hangs still and goes through phases, a day lasts a month, the edge sees earthrises and the far side sees no Earth |
 | Why does the Moon change shape? | `moon-phases` | Day of the month, seen from above and from Earth; where Earth's shadow really is |
 | Why do we have seasons? | `seasons` | Time of year, city, and a "what if" axis tilt |
 | Why do planets sometimes go backwards? | `retrograde` | Days either side of a Mars opposition; earlier and later passes |
