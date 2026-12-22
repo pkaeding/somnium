@@ -7,7 +7,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 312 unit tests (2 s), 57 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 323 unit tests (3 s), 59 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- The life of a star (`core/life.ts`, `data/startracks.ts`, `render/life.ts`, `scenes/life.ts`): real model tracks up to the end of the star; explosion, neutron star, black hole and gas clouds are simple formulas and drawings.
 - Measuring the stars (`core/parallax.ts`, `scenes/parallax.ts`), using the `sway` option.
 - Comets (`core/comets.ts`, `render/comet.ts`, `scenes/comets.ts`): five visits, JPL orbits, dust followed grain by grain.
 - Big rising Moon (`core/moonlook.ts`, `render/skyline.ts`, `scenes/moonrise.ts`). Globes seen from the ground on Earth now redden near the horizon.
@@ -30,4 +31,4 @@ Working notes so a fresh context can pick up. Newest state first.
 
 ## Next
 - The user ran it on their own machine: smooth. Exact frame rates still not measured.
-- Ideas: artificial satellites passing over, Voyager's path; life of a star.
+- Ideas: artificial satellites passing over, Voyager's path.

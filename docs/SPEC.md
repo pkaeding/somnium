@@ -56,6 +56,7 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Will Polaris always be the pole star? | `pole-star` | Year, 10,000 BC to AD 15,000 |
 | Do the stars ever move? | `star-drift` | 100,000 years either way |
 | How do we know how far away the stars are? | `parallax` | Exaggerate the yearly sway, or see it at its real size; seven stars; why it happens, from space |
+| How do stars live and die? | `life` | Five weights of star from birth to white dwarf, neutron star or black hole; the Sun's future with the planets' orbits; five stars at the same age |
 | How far back in time are we looking? | `light-time` | Pick a year, see the stars whose light left then |
 | Which way does a comet's tail point? | `comets` | Five real visits; days before and after rounding the Sun; from space and from the ground |
 | Why does the sea rise and fall twice a day? | `tides` | Moon's and Sun's pull on or off, day of the month |

@@ -26,6 +26,8 @@ export interface Options {
   tilt: number;
   /** How many times too wide Earth's yearly circle is, as far as the stars are concerned. Only from the ground. */
   sway: number;
+  /** The row on show has its sizes squeezed together to fit. Only says so on screen. */
+  evened: boolean;
   eclipticPlane: boolean;
   eclipticLine: boolean;
   equatorLine: boolean;
@@ -41,7 +43,7 @@ export interface Options {
 export const DEFAULT_OPTIONS: Options = {
   stars: true, limitMag: 6.5, galaxy: true, dust: true,
   constellations: false, constellationNames: false, starNames: false, bodyNames: true,
-  orbits: true, only: null, enlarge: 1, moonScale: 1, tilt: 1, sway: 1,
+  orbits: true, only: null, enlarge: 1, moonScale: 1, tilt: 1, sway: 1, evened: false,
   eclipticPlane: false, eclipticLine: false, equatorLine: false, galacticLine: false,
   atmosphere: true, ground: true, shadows: false, meteors: false, armNames: false, deepSky: true,
 };

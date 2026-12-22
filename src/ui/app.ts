@@ -159,6 +159,7 @@ export class App {
     e.stream.visible = false;
     e.neighbourhood.visible = false;
     e.lineup.visible = false;
+    e.life.visible = false;
     e.skyline.visible = false;
     e.comets.comet = null;
     e.localGroup.visible = false;
@@ -329,6 +330,7 @@ export class App {
     if (this.engine.view.mode === 'orbit') {
       if (o.enlarge > 1.01) notes.push(`Planets drawn ×${Number(o.enlarge.toPrecision(2))} too big`);
       if (o.moonScale > 1.01) notes.push(`the Moon ×${Math.round(o.enlarge * o.moonScale)}`);
+      if (o.evened) notes.push('Sizes evened out: big stars are far bigger than this');
       if (o.tilt > 1.01) notes.push(`Orbit tilts ×${o.tilt.toFixed(1)}`);
     }
     if (this.engine.view.mode === 'surface' && o.sway > 1.01) notes.push(`Swaying of the stars ×${Math.round(o.sway).toLocaleString('en-US')}`);

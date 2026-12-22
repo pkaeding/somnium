@@ -24,6 +24,7 @@ import { DEFAULT_OPTIONS, type Frame, type Layer, type Options, type Quality } f
 import { GalaxyLayer } from './galaxy';
 import { LabelLayer, type Label } from './labels';
 import { LineLayer } from './lines';
+import { LifeLayer } from './life';
 import { LineupLayer } from './lineup';
 import { CometLayer } from './comet';
 import { LocalGroupLayer } from './localgroup';
@@ -57,6 +58,7 @@ export class Engine {
   readonly skyline = new SkylineLayer();
   readonly lines = new LineLayer();
   readonly lineup: LineupLayer;
+  readonly life: LifeLayer;
   readonly comets: CometLayer;
   readonly shadows = new ShadowLayer();
   readonly stream: StreamLayer;
@@ -110,6 +112,7 @@ export class Engine {
     for (const l of [this.orbits, this.guides, this.lines, this.shadows, this.meteors, this.surface, this.skyline, this.localGroup]) this.layer(l);
     this.comets = this.layer(new CometLayer(quality));
     this.lineup = this.layer(new LineupLayer(quality));
+    this.life = this.layer(new LifeLayer(quality));
     this.deepSky = this.layer(new DeepSkyLayer(this.renderer, catalog, quality));
     this.blackHoles = this.layer(new BlackHoleLayer(this.galaxy, quality));
     this.labels = new LabelLayer(labelRoot);
@@ -357,7 +360,7 @@ export class Engine {
         if (this.systems.object.visible && above(d)) out.push({ key: `x-${l.name}`, text: l.name, dir: d, kind: 'body', priority: l.star ? 95 : 80, offset: 9 });
       }
     }
-    if (f.sunDist > 3000 && f.sunDist < 3e9) {
+    if (!this.life.visible && f.sunDist > 3000 && f.sunDist < 3e9) {
       out.push({ key: 'sun-far', text: f.sunDist > 5e8 ? 'You are here' : 'Sun', dir: scale(f.eye, -1), kind: 'place', priority: 99, offset: 8, onPick: () => this.onPick?.(body('sun')) });
     }
     const starsFade = f.limitMag > 3;
