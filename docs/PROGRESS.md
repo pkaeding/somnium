@@ -7,7 +7,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 436 unit tests (6 s), 94 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 445 unit tests (6 s), 95 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Finding hidden worlds (`core/hunt.ts`, `render/hunt.ts`, `ui/readings.ts`, `scenes/hunt.ts`). Dips and wobbles from real sizes, masses and orbits; “found” follows Kepler’s rule of three crossings and 7.1 times the noise. The noise is simulated and the page says so.
 - Kepler’s dream (`core/dream.ts`, `scenes/dream.ts`). Living on the Moon: Earth’s height, phases and the month-long day come from the same ephemeris and Moon rotation as everything else. `Row.range` in `ui/record.ts` fixes a curve’s scale, so a small wander looks small.
 - How do we know (`core/ladder.ts`, `ui/twoviews.ts`, `scenes/ladder.ts`). Each distance is really solved from the sight lines, not read from the ephemeris; Io’s lateness is the one figure worked backwards from the known answer, and the page says so.
 - Falling into a black hole (`core/fall.ts`, `scenes/fall.ts`; `falling` and `turn` on `BlackHoleLayer`). The faller’s light rays start differently but follow the same path equation, so the shader works inside the horizon. The picture is always Sagittarius A*, since all non-spinning holes look alike at the same number of radii; only the clocks, distances and pull change with mass.

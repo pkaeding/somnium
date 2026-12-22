@@ -76,6 +76,7 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | What are the northern lights? | `aurora` | Under the curtains in Tromsø; the ring from space; what your own city would need; as a camera or as eyes see it |
 | How far have we sent anything? | `voyager` | Voyagers, Pioneers and New Horizons on their real paths; the journey; eleven planet passes and what each did to the speed; Voyager 1's look back at Earth |
 | How do stars live and die? | `life` | Five weights of star from birth to white dwarf, neutron star or black hole; the Sun's future with the planets' orbits; five stars at the same age |
+| How do we find planets we can’t see? | `hidden-worlds` | A planet crossing its star or tugging it about; choose the planet, the telescope and the time spent watching, and see if it stands out from the noise |
 | What would you see if you fell into a black hole? | `black-hole` | A free fall past the horizon with the sky bent and shifted, to where physics stops; the same fall watched from afar; three sizes of hole |
 | How far back in time are we looking? | `light-time` | Pick a year, see the stars whose light left then |
 | Which way does a comet's tail point? | `comets` | Five real visits; days before and after rounding the Sun; from space and from the ground |

@@ -13,6 +13,7 @@ import { radio } from './radio';
 import { cultures } from './cultures';
 import { dream } from './dream';
 import { fallIn } from './fall';
+import { hunt } from './hunt';
 import { ladder } from './ladder';
 import { expansion } from './expansion';
 import { starlight } from './starlight';
@@ -34,6 +35,6 @@ import type { SceneDef } from './types';
 export const SCENES: readonly SceneDef[] = [
   solarSystem, orbitalPlanes, solarEclipse, lunarEclipse, moonFace, seasonsSky, nightSky, perseids,
   skyMars, skyPluto, skyExoplanet, visibleStars, neighbourhood, milkyWayBand, grandTour,
-  dream, moonPhases, moonrise, origin, seasons, retrograde, poleStarScene, cultures, starlight, skylight, telescope, comets, aurora, satellites, tides, starDrift, ladder, parallax, lightTime, life, fallIn, voyager, sizes, localGroup, collision, expansion,
+  dream, moonPhases, moonrise, origin, seasons, retrograde, poleStarScene, cultures, starlight, skylight, telescope, comets, aurora, satellites, tides, starDrift, ladder, parallax, lightTime, life, hunt, fallIn, voyager, sizes, localGroup, collision, expansion,
   chicxulub, asteroids, iceAges, coldSnap, solarStorms, stardust, madeOf, radio,
 ];

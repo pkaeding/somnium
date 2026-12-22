@@ -205,6 +205,7 @@ export class App {
     e.made.visible = false;
     e.marks.marks = [];
     e.collision.visible = false;
+    e.hunt.world = null;
     e.blackHoles.falling = false;
     e.blackHoles.turn = 0;
     e.maxDist = MAX_DIST;
