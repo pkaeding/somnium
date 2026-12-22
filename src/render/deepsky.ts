@@ -119,7 +119,7 @@ const SHAPES: Record<string, Shape> = {
     float r = length(p); vec3 d = p / max(r, 0.01);
     float n = fbm(d * 2.0 + 5.0, 4), rad = 0.86 + (n - 0.48) * 0.5;
     float f1 = 1.0 - abs(2.0 * fbm(d * vec3(1.6, 4.5, 4.5) + 1.2 * n + 11.0, 4) - 0.97) * 2.0, f2 = 1.0 - abs(2.0 * fbm(d * vec3(2.0, 5.5, 5.5) + 1.2 * n + 50.0, 4) - 0.97) * 2.0;
-    float skin = exp(-sq((r - rad) / 0.03)) * smoothstep(1.0, 0.95, r);
+    float skin = exp(-sq((r - rad) / 0.042)) * smoothstep(1.0, 0.95, r);
     float where_ = smoothstep(0.35, 0.8, abs(d.y + 0.25 * d.x) + (n - 0.48)) + 0.35 * smoothstep(0.52, 0.62, fbm(d * 1.7 + 90.0, 3));
     col = skin * where_ * (pow(max(f1, 0.0), 6.0) * vec3(1.0, 0.25, 0.22) + pow(max(f2, 0.0), 6.0) * vec3(0.22, 0.75, 0.85));
     dust = 0.0;` },

@@ -81,6 +81,23 @@ galactocentric kpc. Sun at 8.2 kpc from the centre, 20 pc above the plane. The
 same function exists in TypeScript (tests, point sampling) and GLSL (ray march);
 a test holds the constants to a single source.
 
+### Deep sky
+Nebulae and galaxies are procedural shapes baked once into a 3D texture on the
+GPU, a few slices per frame, the first time they are big enough to see, then ray
+marched. Position, size, tilt and total brightness are real; the fine structure is
+invented and the information panel says so. From afar each has the visibility its
+magnitude and spread give it (`smudgeVisibility`); within a few radii the exposure
+rises to that of a photograph (`closeness`). Globular clusters are points drawn from
+a King (1962) profile with real absolute magnitudes. Galaxy arms always trail:
+the receding side, the inclination and the turn on the sky fix the orientation.
+
+### Black holes
+Within 3000 Schwarzschild radii a full-screen pass integrates each pixel's light
+path, stepping in the angle swept about the hole. The path lies in a plane, so it
+can only cross the disc at known angles, and the baked galaxy cube map supplies the
+bent sky. `core/blackhole.ts` holds the same step in TypeScript, tested against
+the weak and strong field formulas. The disc is illustrative and labelled so.
+
 ### Test hook
 `window.__cosmos` exposes ready state, clock control, scene loading, camera
 state, statistics and projected screen positions. Used only by e2e tests.
@@ -101,6 +118,6 @@ while the camera is nearly still, and marched at low resolution when it moves.
 Spacecraft, ground-telescope planning accuracy, mobile-first layout.
 
 ## Backlog (once Q1-Q15 are solid)
-Black hole lensing, nebulae, star clusters, exoplanet hosts, light-travel-time
+Exoplanet hosts, light-travel-time
 bubble, proper motion over 100,000 years, precession of the pole, Moon phases,
 seasons and axial tilt, retrograde motion, Local Group, size comparison.

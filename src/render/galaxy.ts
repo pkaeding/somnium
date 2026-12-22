@@ -118,6 +118,8 @@ export class GalaxyLayer implements Layer {
   private readonly points: THREE.Points<THREE.BufferGeometry, THREE.ShaderMaterial>;
   private bakedAt: Vec3 | null = null;
   private bakedDust = -1;
+  private bakingAt: Vec3 = [0, 0, 0];
+  private bakingDust = 1;
   private face = 0;
   private lastEye: Vec3 = [0, 0, 0];
   private stillFor = 0;
@@ -204,13 +206,14 @@ export class GalaxyLayer implements Layer {
     const far = Math.max(0, Math.abs(fr.eyeGc[2]) - 0.02);
     let useCube = !stale;
     if (stale && (this.stillFor > 0.25 || !this.bakedAt)) {
-      if (this.face === 0) { (u.uEyeGc!.value as THREE.Vector3).set(...fr.eyeGc); u.uDust!.value = dust; }
+      if (this.face === 0) { (u.uEyeGc!.value as THREE.Vector3).set(...fr.eyeGc); u.uDust!.value = dust; this.bakingAt = [...fr.eyeGc]; this.bakingDust = dust; }
       this.bakeFace(this.face++);
       if (this.face === 6) {
         this.face = 0;
-        this.bakedAt = [...fr.eyeGc];
-        this.bakedDust = dust;
-        useCube = true;
+        // Where the bake began: the eye may have jumped since, and then this one is already stale.
+        this.bakedAt = this.bakingAt;
+        this.bakedDust = this.bakingDust;
+        useCube = dist(fr.eyeGc, this.bakedAt) <= 0.02 && this.bakedDust === dust;
       }
     } else if (stale) this.face = 0;
 

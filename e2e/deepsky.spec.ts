@@ -39,6 +39,7 @@ test('clicking a name flies there and says what is real', async ({ sky, page }) 
 
 test('every stop of the tour arrives and shows something', async ({ sky, page }) => {
   test.setTimeout(600_000);
+  await page.setViewportSize({ width: 960, height: 540 });
   await sky.open('scene=grand-tour');
   const stops = await page.locator('#ctl-stop option').allTextContents();
   expect(stops.length).toBeGreaterThanOrEqual(12);
@@ -75,7 +76,7 @@ test('Sagittarius A*: a black shadow of the right size, with bent light only nea
     v.pitch = 1.5;
     const rs = v.target.min / 5;
     const D = v.dist / rs;
-    return { at: e.project(v.target.pos)!, r: Math.asin((Math.sqrt(27) / 2) * Math.sqrt(1 - 1 / D) / D) / e.last!.radPerPx };
+    return { at: e.project(e.last!.pose.forward)!, r: Math.asin((Math.sqrt(27) / 2) * Math.sqrt(1 - 1 / D) / D) / e.last!.radPerPx };
   });
   await sky.frames(3);
   const png = (await page.locator('canvas').screenshot({ style: '.panel, #labels { visibility: hidden !important; }' })).toString('base64');
@@ -87,8 +88,9 @@ test('Sagittarius A*: a black shadow of the right size, with bent light only nea
     c.width = img.width; c.height = img.height;
     const g = c.getContext('2d')!;
     g.drawImage(img, 0, 0);
+    const d = g.getImageData(Math.round(at.x), Math.round(at.y), 300, 1).data;
     let r = 0;
-    for (; r < 300; r++) { const d = g.getImageData(Math.round(at.x + r), Math.round(at.y), 1, 1).data; if (d[0]! + d[1]! + d[2]! > 45) break; }
+    while (r < 300 && d[r * 4]! + d[r * 4 + 1]! + d[r * 4 + 2]! <= 45) r++;
     return r;
   }, { png, at: px.at });
   expect(dark / px.r).toBeGreaterThan(0.9);
