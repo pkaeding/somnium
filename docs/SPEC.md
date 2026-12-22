@@ -57,6 +57,7 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Do the stars ever move? | `star-drift` | 100,000 years either way |
 | How do we know how far away the stars are? | `parallax` | Exaggerate the yearly sway, or see it at its real size; seven stars; why it happens, from space |
 | What are the moving lights that don't blink? | `satellites` | The next good pass of the Space Station, Tiangong or Hubble from your city; low satellites from space; GPS and the geostationary ring |
+| Where did the Moon come from? | `moon-origin` | Our own giant-impact simulation, by heat or by origin; the close young Moon in the sky, with day and month lengths |
 | Is the universe really getting bigger? | `expansion` | Map of 43,000 real galaxies that stretches about any chosen cluster; from inside; the evidence from 554 supernovae |
 | How do we know what stars are made of? | `starlight` | Measured light of ten stars split into colours, next to the lines of seven substances; hot to cool; sliding toward red when moving away |
 | What would I see through a telescope? | `telescope` | Ten targets through eyes, binoculars and two telescopes, at true field of view; the middle at life size; as eye or camera; where and when to look |

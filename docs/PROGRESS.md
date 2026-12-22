@@ -7,7 +7,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 363 unit tests (3 s), 73 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 369 unit tests (3 s), 75 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- How the Moon was made (`scripts/giant-impact/`, `core/origin.ts`, `render/impact.ts`, `scenes/origin.ts`). Our own SPH run: 14,000 particles, 24 h, Theia 0.13 Earths at 46 degrees, touching at 9.4 km/s. Ends with 1.81 Moon masses in orbit, no iron, 80% Theia. Spin exact, energy drifts 1.5%. Too coarse to trust in detail, such as the clump that forms. Took about 11 minutes on 3 cores. The 4 MB file (3 MB sent) loads only when visited.
 - The expanding universe (`core/expansion.ts`, `render/expansion.ts`, `scenes/expansion.ts`, `ui/hubble.ts`, `scripts/build-galaxies.mjs`). The survey (340 KB) loads only when visited. Map distances come from speed at 70 km/s per megaparsec, so clusters are streaked. The stretch is uniform: clusters stretch too, though real ones would not. Charts beside the sky share `app.chart()`.
 - What stars are made of (`data/spectra.ts`, `core/spectrum.ts`, `ui/spectrum.ts`, `scenes/starlight.ts`). Atlas averages by star type, not each named star's own spectrum. Gaps are deepened in the strip, not in the curve.
 - Through a telescope (`core/telescope.ts`, `scenes/telescope.ts`). True fields of view and light grasp; the `reach` option sets the faintest star shown. Left out: blur from the air, stars fainter than the catalogue, flipped images. "Life size" assumes a typical screen at arm's length. How dim nebulae look to the eye is judged, not calculated.
@@ -39,4 +40,4 @@ Working notes so a fresh context can pick up. Newest state first.
 
 ## Next
 - The user ran it on their own machine: smooth. Exact frame rates still not measured.
-- Ideas: how the Moon was made; the sky in other kinds of light (radio, infrared).
+- Ideas: the sky in other kinds of light (radio, infrared).

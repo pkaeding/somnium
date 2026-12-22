@@ -182,6 +182,7 @@ export class App {
     e.comets.comet = null;
     e.localGroup.visible = false;
     e.expansion.visible = false;
+    e.impact.visible = false;
     e.maxDist = MAX_DIST;
     e.surface.hills = 1;
     e.neighbourhood.shellPc = 0;
