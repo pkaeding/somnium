@@ -7,7 +7,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 331 unit tests (3 s), 61 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 337 unit tests (3 s), 63 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- The way out (`core/probes.ts`, `data/probepaths.ts`, `scenes/voyager.ts`): drawn with the shared line layer, no layer of its own.
 - Satellites (`core/satellites.ts`, `data/satellites.ts`, `render/satellites.ts`, `scenes/satellites.ts`). Orbits are a snapshot of 22 December 2026, so pass times go stale; the card says so. To refresh: download the three CelesTrak groups again and rebuild the data file.
 - The life of a star (`core/life.ts`, `data/startracks.ts`, `render/life.ts`, `scenes/life.ts`): real model tracks up to the end of the star; explosion, neutron star, black hole and gas clouds are simple formulas and drawings.
 - Measuring the stars (`core/parallax.ts`, `scenes/parallax.ts`), using the `sway` option.
@@ -32,4 +33,4 @@ Working notes so a fresh context can pick up. Newest state first.
 
 ## Next
 - The user ran it on their own machine: smooth. Exact frame rates still not measured.
-- Ideas: Voyager's path.
+- Ideas: a phone-sized check of the newest scenes; a look at high quality at full size; the aurora; what a telescope shows.
