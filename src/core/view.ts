@@ -19,7 +19,7 @@ export type TargetRef =
   | { kind: 'between'; a: BodyId; b: BodyId; t: number }
   | { kind: 'point'; name: string; pos: Vec3; /** Closest sensible approach, AU. */ min: number };
 export type Site =
-  | { kind: 'body'; body: BodyId; lat: number; lon: number }
+  | { kind: 'body'; body: BodyId; lat: number; lon: number; /** Stop the ground turning, at this time, so the sky holds still while the clock runs. */ spinAt?: number }
   | { kind: 'exo'; system: string; lat: number; lon: number };
 
 export interface OrbitView {
@@ -66,7 +66,7 @@ export function siteState(site: Site, ms: number): SiteState {
   let radiusKm: number;
   if (site.kind === 'body') {
     centre = position(site.body, ms);
-    s = spin(site.body, ms);
+    s = spin(site.body, site.spinAt ?? ms);
     radiusKm = BODY[site.body].radiusKm;
   } else {
     const sys = exoSystem(site.system);
@@ -76,6 +76,19 @@ export function siteState(site: Site, ms: number): SiteState {
   }
   const f = localFrame(s, radiusKm, site.lat, site.lon, 0.002);
   return { ...f, eye: add(centre, f.offset), radiusKm, spin: s };
+}
+
+/** Look at a fixed point of the sky from Earth with a chosen way up. The sky does not turn with the hours. */
+export function skyView(ms: number, dir: Vec3, up: Vec3, fov: number): SurfaceView {
+  const d = norm(dir);
+  const s = spin('earth', ms);
+  // Stand where `up` is overhead and the target is on the horizon.
+  const u = norm(addScaled(up, d, -dot(up, d)));
+  const site: Site = {
+    kind: 'body', body: 'earth', spinAt: ms,
+    lat: Math.asin(Math.max(-1, Math.min(1, dot(u, s.pole)))) / DEG, lon: Math.atan2(dot(u, cross(s.pole, s.prime)), dot(u, s.prime)) / DEG,
+  };
+  return { mode: 'surface', site, ...altAz(siteState(site, ms), d), fov };
 }
 
 export type PositionOf = (t: TargetRef) => Vec3;

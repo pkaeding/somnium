@@ -12,6 +12,7 @@ describe('links to a view', () => {
     ['a star', { mode: 'orbit', target: { kind: 'point', name: 'Vega', pos: [123456.789, -9876543.21, 5], min: 0.01 }, yaw: 1, pitch: 0, dist: 3e9, fov: 50, pole: 'galactic', lockSun: false }],
     ['an eclipse', { mode: 'orbit', target: { kind: 'between', a: 'earth', b: 'moon', t: 0.5 }, yaw: 1, pitch: 0, dist: 0.003, fov: 50, pole: 'ecliptic', lockSun: true }],
     ['the ground', { mode: 'surface', site: { kind: 'body', body: 'mars', lat: -4.6, lon: 137.4 }, az: 250, alt: 20, fov: 75, track: 'earth' }],
+    ['a sky held still', { mode: 'surface', site: { kind: 'body', body: 'earth', lat: 5, lon: 6, spinAt: ms - 1000 }, az: 250, alt: 20, fov: 75, track: undefined }],
     ['an exoplanet', { mode: 'surface', site: { kind: 'exo', system: 'trappist1', lat: 10, lon: -60 }, az: 1, alt: 20, fov: 75, track: undefined }],
   ])('round-trips %s', (_n, v) => expect(trip(v)).toEqual({ scene: 'perseids', ms, view: v }));
 

@@ -40,12 +40,19 @@ test('dragging looks around, scrolling zooms, and neither goes through a planet'
   await page.mouse.move(660, 330, { steps: 4 });
   await page.mouse.up();
   expect((await view()).yaw).not.toBeCloseTo(a.yaw, 2);
-  for (let i = 0; i < 60; i++) await page.mouse.wheel(0, -400);
+  // One real event proves the wiring; the rest go in a batch, as each would otherwise wait for a frame.
+  const spin = (n: number, dy: number) => page.locator('canvas').evaluate((c, [k, d]) => {
+    for (let i = 0; i < k!; i++) c.dispatchEvent(new WheelEvent('wheel', { deltaY: d, cancelable: true }));
+  }, [n, dy]);
+  const before = (await view()).dist;
+  await page.mouse.wheel(0, -400);
+  await expect.poll(async () => (await view()).dist).toBeLessThan(before);
+  await spin(60, -400);
   await sky.frames(2);
   const min = await page.evaluate(() => { const e = window.__cosmos.engine; return e.view.mode === 'orbit' ? e.minDistance(e.view.target) : 0; });
   expect((await view()).dist).toBeGreaterThanOrEqual(min);
   expect((await view()).dist).toBeLessThan(min * 1.2);
-  for (let i = 0; i < 80; i++) await page.mouse.wheel(0, 400);
+  await spin(80, 400);
   await sky.frames(2);
   expect((await view()).dist).toBeGreaterThan(1e9);
 });

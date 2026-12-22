@@ -8,30 +8,34 @@ import { ORDER, skyMaterial, STAR_LOOK, STAR_SPRITE, v3 } from './util';
 export class StarLayer implements Layer {
   readonly object: THREE.Points<THREE.BufferGeometry, THREE.ShaderMaterial>;
 
-  constructor(cat: StarCatalog, quality: Quality) {
+  constructor(private readonly cat: StarCatalog, quality: Quality) {
     // Sorted brightest first, so a prefix is a sensible reduced set.
     const n = quality === 'low' ? 45000 : cat.count;
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(cat.position.subarray(0, n * 3), 3));
     g.setAttribute('absMag', new THREE.BufferAttribute(cat.absMag.subarray(0, n), 1));
+    const vel = new Float32Array(n * 3);
+    vel.set(cat.velocity.subarray(0, n * 3));
+    g.setAttribute('vel', new THREE.BufferAttribute(vel, 3));
     const color = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) color.set(kelvinToRgb(bvToKelvin(cat.bv[i]!)), i * 3);
     g.setAttribute('color', new THREE.BufferAttribute(color, 3));
     this.object = new THREE.Points(g, skyMaterial({
-      uniforms: { uEye: { value: new THREE.Vector3() }, uLimit: { value: 6.5 }, uScale: { value: 1 }, uAway: { value: 0 }, uHide: { value: new THREE.Vector4(0, 0, 0, 0) } },
+      uniforms: { uEye: { value: new THREE.Vector3() }, uLimit: { value: 6.5 }, uScale: { value: 1 }, uAway: { value: 0 }, uHide: { value: new THREE.Vector4(0, 0, 0, 0) }, uYears: { value: 0 } },
       vertexShader: /* glsl */ `
-        attribute float absMag; attribute vec3 color;
-        uniform vec3 uEye; uniform vec4 uHide; uniform float uLimit, uScale, uAway;
+        attribute float absMag; attribute vec3 color, vel;
+        uniform vec3 uEye; uniform vec4 uHide; uniform float uLimit, uScale, uAway, uYears;
         varying vec4 vColor; varying float vSize;
         ${STAR_LOOK}
         void main() {
           bool unknown = dot(position, position) > ${(UNKNOWN_DISTANCE_PC ** 2).toExponential()};
-          vec3 rel = unknown ? position : position - uEye;
+          vec3 pos = position + vel * uYears;
+          vec3 rel = unknown ? position : pos - uEye;
           float d = length(rel);
           float mag = absMag + 5.0 * log2(max(d, 1e-6) / 10.0) * 0.30103;
           vec2 look = starLook(mag, uLimit, uScale);
           if (unknown) look.y *= 1.0 - uAway;
-          if (d < 0.004 || distance(position, uHide.xyz) < uHide.w) look.y = 0.0; // drawn as a sphere instead
+          if (d < 0.004 || distance(pos, uHide.xyz) < uHide.w) look.y = 0.0; // drawn as a sphere instead
           vSize = look.x; vColor = vec4(mix(vec3(1.0), color, 0.8), look.y);
           gl_PointSize = look.x;
           gl_Position = look.y <= 0.0 ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * vec4(mat3(viewMatrix) * (rel / d), 1.0);
@@ -61,6 +65,9 @@ export class StarLayer implements Layer {
     (u.uEye!.value as THREE.Vector3).set(...f.eyePc);
     u.uLimit!.value = f.limitMag;
     u.uScale!.value = f.pixelRatio;
+    u.uYears!.value = this.cat.years;
+    // Fainter stars have no velocity on file. Leave them out rather than show them standing still.
+    this.object.geometry.setDrawRange(0, this.cat.years === 0 ? Infinity : this.cat.velocity.length / 3);
     // Stars with no measured distance would hang in front of you forever; let them go as you leave.
     u.uAway!.value = THREE.MathUtils.smoothstep(Math.hypot(...f.eyePc), 5, 60);
   }
@@ -72,26 +79,29 @@ export class ConstellationLayer implements Layer {
   /** Index of the highlighted constellation in meta.constellations, or -1. */
   highlight = -1;
 
-  constructor(cat: StarCatalog, meta: CatalogMeta) {
+  constructor(private readonly cat: StarCatalog, meta: CatalogMeta) {
     const pos: number[] = [];
+    const vel: number[] = [];
     const id: number[] = [];
     meta.constellations.forEach((c, k) => {
       for (const line of c.lines) for (let i = 1; i < line.length; i++) {
         for (const s of [line[i - 1]!, line[i]!]) {
           pos.push(cat.position[s * 3]!, cat.position[s * 3 + 1]!, cat.position[s * 3 + 2]!);
+          for (let j = 0; j < 3; j++) vel.push(cat.velocity[s * 3 + j] ?? 0);
           id.push(k);
         }
       }
     });
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('vel', new THREE.Float32BufferAttribute(vel, 3));
     g.setAttribute('cid', new THREE.Float32BufferAttribute(id, 1));
     this.object = new THREE.LineSegments(g, skyMaterial({
-      uniforms: { uEye: { value: new THREE.Vector3() }, uAlpha: { value: 0 }, uHi: { value: -1 } },
+      uniforms: { uEye: { value: new THREE.Vector3() }, uAlpha: { value: 0 }, uHi: { value: -1 }, uYears: { value: 0 } },
       vertexShader: /* glsl */ `
-        attribute float cid; uniform vec3 uEye; uniform float uAlpha, uHi; varying float vA;
+        attribute float cid; attribute vec3 vel; uniform vec3 uEye; uniform float uAlpha, uHi, uYears; varying float vA;
         void main() {
-          vec3 rel = position - uEye; float d = length(rel);
+          vec3 rel = position + vel * uYears - uEye; float d = length(rel);
           vA = uAlpha * (abs(cid - uHi) < 0.5 ? 2.2 : 1.0);
           gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * (rel / d), 1.0);
         }`,
@@ -108,6 +118,7 @@ export class ConstellationLayer implements Layer {
     this.object.visible = alpha > 0.005;
     u.uAlpha!.value = alpha;
     u.uHi!.value = this.highlight;
+    u.uYears!.value = this.cat.years;
     (u.uEye!.value as THREE.Vector3).copy(v3(f.eyePc));
   }
 }

@@ -8,6 +8,7 @@ Working notes so a fresh context can pick up. Newest state first.
 
 ## Done
 - Q1-Q15 scenes, all with unit + e2e tests. 100 unit tests, 24 e2e.
+- Motion scenes under "More to explore": Moon phases, seasons, retrograde, pole star, star drift, light time (`src/scenes/motion.ts`, `src/render/lines.ts`).
 - Contact-sheet review of every view at 1280x800 and a phone check.
 
 ## Known limits
@@ -17,5 +18,4 @@ Working notes so a fresh context can pick up. Newest state first.
 
 ## Next
 - Deep-sky objects, black hole, other galaxies (feature branch).
-- Motion scenes: Moon phases, seasons, retrograde, precession, star drift (feature branch).
 - Search box; look at quality=high; share link to exact view.

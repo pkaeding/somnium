@@ -12,6 +12,10 @@ export interface StarCatalog {
   position: Float32Array;
   absMag: Float32Array;
   bv: Float32Array;
+  /** pc per year, 3 per star, for the brightest stars only (every one the naked eye can see). */
+  velocity: Float32Array;
+  /** Years from now at which `starPos` gives positions. Everything drawn from the catalogue follows it. */
+  years: number;
 }
 export interface ConstellationInfo {
   id: string;
@@ -33,7 +37,7 @@ export interface CatalogMeta {
   named: NamedStar[];
 }
 
-export function decodeStars(buf: ArrayBuffer): StarCatalog {
+export function decodeStars(buf: ArrayBuffer, velocities?: ArrayBuffer): StarCatalog {
   if (buf.byteLength % 16) throw new Error('stars.bin is truncated');
   const count = buf.byteLength / 16;
   const dv = new DataView(buf);
@@ -48,7 +52,7 @@ export function decodeStars(buf: ArrayBuffer): StarCatalog {
     absMag[i] = dv.getInt16(o + 12, true) / 1000;
     bv[i] = dv.getInt16(o + 14, true) / 1000;
   }
-  return { count, position, absMag, bv };
+  return { count, position, absMag, bv, velocity: velocities ? new Float32Array(velocities) : new Float32Array(0), years: 0 };
 }
 export function decodeMeta(raw: {
   count: number; nakedEye: number; constellations: ConstellationInfo[];
@@ -61,9 +65,11 @@ export function decodeMeta(raw: {
 }
 
 export const apparentMag = (absMag: number, distPc: number): number => absMag + 5 * Math.log10(distPc / 10);
-export const starPos = (c: StarCatalog, i: number): Vec3 => [c.position[i * 3]!, c.position[i * 3 + 1]!, c.position[i * 3 + 2]!];
+const coord = (c: StarCatalog, k: number, years = c.years): number => c.position[k]! + (years === 0 ? 0 : (c.velocity[k] ?? 0) * years);
+/** Where a star is, pc: at the catalogue's current `years` unless told otherwise. */
+export const starPos = (c: StarCatalog, i: number, years?: number): Vec3 => [coord(c, i * 3, years), coord(c, i * 3 + 1, years), coord(c, i * 3 + 2, years)];
 export const starDistPc = (c: StarCatalog, i: number): number =>
-  Math.hypot(c.position[i * 3]!, c.position[i * 3 + 1]!, c.position[i * 3 + 2]!);
+  Math.hypot(coord(c, i * 3), coord(c, i * 3 + 1), coord(c, i * 3 + 2));
 export const hasDistance = (c: StarCatalog, i: number): boolean => starDistPc(c, i) < UNKNOWN_DISTANCE_PC;
 
 /** Magnitude of a catalogue star from a viewpoint in pc (world frame). */

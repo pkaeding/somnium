@@ -20,19 +20,20 @@ input[type='checkbox'] { accent-color: var(--amber); width: 16px; height: 16px; 
 select, input[type='datetime-local'] { background: #151726; border: 1px solid var(--rule); border-radius: 4px; padding: 4px 8px; }
 .panel { position: absolute; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
 
-#menu { left: 16px; top: 16px; width: 212px; max-height: calc(100% - 120px); overflow-y: auto; }
+#menu { left: 16px; top: 16px; width: 212px; max-height: calc(100% - 32px); display: flex; flex-direction: column; }
 #menu header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 8px; }
 h1 { font: 400 23px/1 var(--serif); margin: 0; }
 #menu-toggle { display: none; }
 #find { padding: 0 14px 8px; }
 #search { width: 100%; background: #151726; border: 1px solid var(--rule); border-radius: 4px; padding: 5px 9px; font-size: 14px; }
-#hits { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; }
+#hits { max-height: 300px; overflow-y: auto; list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; }
 #hits li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 9px; cursor: pointer; border-radius: 4px; }
 #hits li[aria-selected='true'], #hits li:hover { background: #242740; }
 #hits small { white-space: nowrap; color: var(--dim); text-align: right; }
 #hits .none { color: var(--dim); cursor: default; }
-#questions { list-style: none; margin: 0; padding: 0 6px 8px; }
+#questions { overflow-y: auto; list-style: none; margin: 0; padding: 0 6px 8px; }
 #questions button { width: 100%; text-align: left; border: 0; border-left: 2px solid transparent; border-radius: 0; padding: 5px 9px; color: var(--dim); font-size: 14px; }
+#questions h2 { font: 400 15px/1.2 var(--serif); margin: 12px 0 5px; padding: 11px 9px 0; border-top: 1px solid var(--rule); }
 #questions button:hover { color: var(--ink); }
 #questions button[aria-current='true'] { color: var(--ink); border-left-color: var(--amber); }
 

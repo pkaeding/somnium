@@ -1,7 +1,7 @@
 import { expect, test } from './helpers';
 
 test('every view of every scene draws something and logs nothing', async ({ sky, page }) => {
-  test.setTimeout(400_000);
+  test.setTimeout(900_000);
   await sky.open();
   const scenes = await page.evaluate(() => window.__cosmos.scenes);
   expect(scenes.length).toBeGreaterThanOrEqual(15);

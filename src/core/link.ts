@@ -26,6 +26,7 @@ export function encodeView(s: SharedView, hideEarthSite: boolean): string | null
     p.set('on', [where, r(v.site.lat, 5), r(v.site.lon, 5)].join(','));
     p.set('look', [v.az, v.alt, v.fov].map((x) => r(x)).join(','));
     if (v.track) p.set('track', v.track);
+    if (v.site.kind === 'body' && v.site.spinAt !== undefined) p.set('hold', String(Math.round(v.site.spinAt)));
   }
   return p.toString();
 }
@@ -81,6 +82,11 @@ function decodeSurface(p: URLSearchParams): View | null {
   if (where.startsWith('exo-') && EXO_SYSTEMS.some((s) => s.id === where.slice(4))) site = { kind: 'exo', system: where.slice(4), lat, lon };
   else if (isBodyId(where) && where !== 'sun') site = { kind: 'body', body: where, lat, lon };
   else return null;
+  if (p.has('hold') && site.kind === 'body') {
+    const hold = Number(p.get('hold'));
+    if (!within(hold, MIN_MS, MAX_MS)) return null;
+    site.spinAt = hold;
+  }
   const track = p.get('track');
   return { mode: 'surface', site, az, alt, fov, track: track && isBodyId(track) ? track : undefined };
 }

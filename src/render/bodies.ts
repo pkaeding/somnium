@@ -343,7 +343,7 @@ export class BodyLayer implements Layer {
     BODIES.forEach((b, i) => {
       const p = f.pos.get(b.id)!;
       const rp = toRender(p, f.eye);
-      const r = shownRadius(b, e);
+      const r = shownRadius(b, e) * (b.id === 'moon' ? f.options.moonScale : 1);
       const d = rp.length();
       const px = Math.asin(Math.min(1, r / d)) / f.radPerPx;
       this.pxRadius.set(b.id, px);

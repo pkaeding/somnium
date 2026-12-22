@@ -45,6 +45,18 @@ science behind it, and an e2e test that the scene loads and its control works.
 | Q14 | What part of the galaxy is the cloudy stripe? | `milky-way-band` | Dust on/off, fly from the ground to outside the disc |
 | Q15 | What else is cool to see? | `grand-tour` | Stops at real places across the galaxy |
 
+### More to explore: how things move
+Extra scenes, listed under their own heading (`q: null`), held to the same criteria.
+
+| Question | Scene id | The thing you can play with |
+|---|---|---|
+| Why does the Moon change shape? | `moon-phases` | Day of the month, seen from above and from Earth; where Earth's shadow really is |
+| Why do we have seasons? | `seasons` | Time of year, city, and a "what if" axis tilt |
+| Why do planets sometimes go backwards? | `retrograde` | Days either side of a Mars opposition; earlier and later passes |
+| Will Polaris always be the pole star? | `pole-star` | Year, 10,000 BC to AD 15,000 |
+| Do the stars ever move? | `star-drift` | 100,000 years either way |
+| How far back in time are we looking? | `light-time` | Pick a year, see the stars whose light left then |
+
 ## Architecture
 TypeScript, Vite, three.js, `astronomy-engine`. No UI framework.
 
@@ -68,6 +80,11 @@ TypeScript, Vite, three.js, `astronomy-engine`. No UI framework.
 ### Time
 One `SimClock` (UTC ms + rate). All layers read it. Valid range 1600 to 2500;
 outside that the ephemeris loses accuracy, so it is clamped.
+
+Star positions have a separate offset, `StarCatalog.years`, which goes much
+further. Star sprites, figures, names, picking and constellation centres all read
+it. The pole star scene uses it too, and moves Earth's axis with a precession
+model valid for 200,000 years. The clock does not move.
 
 ### Star rendering
 Brightness is computed on the GPU from *absolute* magnitude and distance to the
@@ -101,6 +118,5 @@ while the camera is nearly still, and marched at low resolution when it moves.
 Spacecraft, ground-telescope planning accuracy, mobile-first layout.
 
 ## Backlog (once Q1-Q15 are solid)
-Black hole lensing, nebulae, star clusters, exoplanet hosts, light-travel-time
-bubble, proper motion over 100,000 years, precession of the pole, Moon phases,
-seasons and axial tilt, retrograde motion, Local Group, size comparison.
+Black hole lensing, nebulae, star clusters, exoplanet hosts, Local Group,
+size comparison.

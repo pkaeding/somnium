@@ -163,6 +163,9 @@ export class App {
     e.orbits.highlight = null;
     e.constellations.highlight = -1;
     e.shadows.caster = 'both';
+    e.lines.clear();
+    e.catalog.years = 0;
+    e.constellations.highlight = -1;
     this.time(this.today);
     this.rate(1);
     s.setup(this);
@@ -172,7 +175,10 @@ export class App {
     this.showView(opts.view ?? s.views[0]!.id, opts.instant);
     this.updateInfo();
     this.root.classList.remove('card-hidden', 'menu-open');
-    for (const b of this.root.querySelectorAll<HTMLElement>('#questions button')) b.setAttribute('aria-current', String(b.dataset.scene === s.id));
+    for (const b of this.root.querySelectorAll<HTMLElement>('#questions button')) {
+      b.setAttribute('aria-current', String(b.dataset.scene === s.id));
+      if (b.dataset.scene === s.id) b.scrollIntoView({ block: 'nearest' });
+    }
   }
   fromHash(instant: boolean): void {
     const id = new URLSearchParams(location.hash.slice(1)).get('scene');
@@ -192,6 +198,7 @@ export class App {
   private buildList(): void {
     const list = this.$('#questions');
     for (const s of SCENES) {
+      if (s.q === null && !list.querySelector('h2')) list.append(el('li', {}, el('h2', {}, 'More to explore')));
       const b = el('button', { type: 'button' }, s.title);
       b.dataset.scene = s.id;
       b.title = s.question;
@@ -316,6 +323,7 @@ export class App {
     const notes: string[] = [];
     if (this.engine.view.mode === 'orbit') {
       if (o.enlarge > 1.01) notes.push(`Planets drawn ×${Number(o.enlarge.toPrecision(2))} too big`);
+      if (o.moonScale > 1.01) notes.push(`the Moon ×${Math.round(o.enlarge * o.moonScale)}`);
       if (o.tilt > 1.01) notes.push(`Orbit tilts ×${o.tilt.toFixed(1)}`);
     }
     const badge = this.$('#scale-badge');
@@ -324,6 +332,8 @@ export class App {
     const ins = this.$('#inset');
     const on = this.engine.inset !== null && !this.engine.travelling;
     ins.hidden = !on;
+    // The inset sits under the list of questions, which has to make room.
+    this.$('#menu').style.maxHeight = this.engine.inset && this.engine.width > 900 ? `${this.engine.height - this.engine.insetRect().h - 60}px` : '';
     if (on) {
       const r = this.engine.insetRect();
       Object.assign(ins.style, { left: `${r.x}px`, bottom: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px` });
