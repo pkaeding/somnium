@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { find } from '../src/core/find';
 import { decodeView, encodeView } from '../src/core/link';
+import { DEEP, DEEP_SKY, deepTarget } from '../src/data/deepsky';
 import type { View } from '../src/core/view';
 
 const ms = Date.UTC(2027, 7, 2, 10, 6);
@@ -16,6 +17,14 @@ describe('links to a view', () => {
     ['an exoplanet', { mode: 'surface', site: { kind: 'exo', system: 'trappist1', lat: 10, lon: -60 }, az: 1, alt: 20, fov: 75, track: undefined }],
   ])('round-trips %s', (_n, v) => expect(trip(v)).toEqual({ scene: 'perseids', ms, view: v }));
 
+  it('round-trips every deep-sky object, with what is real about it', () => {
+    for (const o of DEEP_SKY) {
+      const target = deepTarget(o);
+      const v: View = { mode: 'orbit', target, yaw: 1, pitch: 0.5, dist: Number(target.arrive!.dist.toPrecision(6)), fov: 50, pole: 'ecliptic', lockSun: false };
+      expect(trip(v)?.view, o.id).toEqual(v);
+    }
+    expect(encodeView({ scene: 'x', ms, view: { mode: 'orbit', target: deepTarget(DEEP('orion')), yaw: 0, pitch: 0, dist: 1, fov: 50, pole: 'ecliptic', lockSun: false } }, false)).toContain('at=deep%2Corion');
+  });
   it('never contains a real location', () => {
     const v: View = { mode: 'surface', site: { kind: 'body', body: 'earth', lat: 12.3456, lon: 65.4321 }, az: 0, alt: 10, fov: 60 };
     expect(encodeView({ scene: 'night-sky', ms, view: v }, true)).toBeNull();

@@ -1,5 +1,6 @@
 /** Exact views as URL text. Anything read back is untrusted, so it is checked field by field. */
 import { isBodyId } from '../data/bodies';
+import { DEEP_SKY, deepPos, deepTarget } from '../data/deepsky';
 import { EXO_SYSTEMS } from '../data/exoplanets';
 import { MAX_MS, MIN_MS } from './clock';
 import type { Site, TargetRef, View } from './view';
@@ -33,6 +34,8 @@ export function encodeView(s: SharedView, hideEarthSite: boolean): string | null
 function target(t: TargetRef): string {
   if (t.kind === 'body') return t.id;
   if (t.kind === 'between') return `between,${t.a},${t.b},${r(t.t)}`;
+  const deep = DEEP_SKY.find((o) => o.name === t.name && deepPos.get(o.id)!.every((x, i) => x === t.pos[i]));
+  if (deep) return `deep,${deep.id}`;
   return `point,${t.pos.map((x) => r(x, 12)).join(',')},${r(t.min)},${t.name.replace(/,/g, ' ')}`;
 }
 
@@ -55,7 +58,7 @@ function decodeOrbit(p: URLSearchParams): View | null {
   const t = decodeTarget(p.get('at')!);
   if (!cam || !t) return null;
   const [yaw, pitch, dist, fov] = cam as [number, number, number, number];
-  if (!within(pitch, -1.56, 1.56) || !within(dist, 1e-9, 4e10) || !within(fov, 0.01, 120)) return null;
+  if (!within(pitch, -1.56, 1.56) || !within(dist, 1e-9, 4e11) || !within(fov, 0.01, 120)) return null;
   return { mode: 'orbit', target: t, yaw, pitch, dist, fov, pole: p.get('pole') === 'g' ? 'galactic' : 'ecliptic', lockSun: p.get('lock') === '1' };
 }
 function decodeTarget(s: string): TargetRef | null {
@@ -64,6 +67,10 @@ function decodeTarget(s: string): TargetRef | null {
   if (kind === 'between') {
     const [a, b, t] = f;
     return a && b && isBodyId(a) && isBodyId(b) && within(Number(t), 0, 1) ? { kind: 'between', a, b, t: Number(t) } : null;
+  }
+  if (kind === 'deep') {
+    const o = DEEP_SKY.find((x) => x.id === f[0]);
+    return o ? deepTarget(o) : null;
   }
   if (kind !== 'point' || f.length !== 5) return null;
   const n = nums(f.slice(0, 4).join(','), 4);

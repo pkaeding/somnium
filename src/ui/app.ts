@@ -67,7 +67,7 @@ export class App {
   resetEphemeris(): void { this.engine.invalidate(); }
   select(t: TargetRef): void {
     this.picked = t;
-    if (this.engine.view.mode === 'orbit') this.engine.focus(t);
+    if (this.engine.view.mode === 'orbit' || (t.kind === 'point' && t.arrive)) this.engine.focus(t);
     else if (t.kind === 'body') this.engine.view.track = t.id;
     this.updateInfo();
   }
@@ -78,7 +78,7 @@ export class App {
       this.options({ bodyNames: true, starNames: true, orbits: true, enlarge: 1 });
       this.inset(null);
     }
-    this.options({ constellations: false, constellationNames: false });
+    this.options({ constellations: false, constellationNames: false, deepSky: true });
     this.viewId = '';
     this.picked = t;
     this.engine.focus(t);
@@ -348,7 +348,7 @@ export class App {
     const t = this.picked;
     const p = this.engine.positionOf(t);
     this.$('#info-name').textContent = t.kind === 'body' ? BODY[t.id].name : t.kind === 'point' ? t.name : '';
-    this.$('#info-text').textContent = t.kind === 'body' ? BODY[t.id].blurb : 'A star. Its colour shows its temperature: red is cool, blue is hot.';
+    this.$('#info-text').textContent = t.kind === 'body' ? BODY[t.id].blurb : (t.kind === 'point' && t.note) || 'A star. Its colour shows its temperature: red is cool, blue is hot.';
     const earth = this.engine.positionOf({ kind: 'body', id: 'earth' });
     const d = dist(p, earth);
     this.$('#info-dist').textContent = t.kind === 'body' && t.id === 'earth' ? '' : `${formatDistance(d)} from Earth. Its light takes ${formatLightTime(d)} to get here.`;

@@ -98,6 +98,10 @@ test('Star drift: stars, names, figures and centres move together, and zero is t
   await page.locator('#ctl-now-reset').click();
   await sky.frames(3);
   expect((await box('Dubhe')).x).toBeCloseTo(dubhe.x, 0);
+  await sky.load('star-drift', 'orion');
+  await expect(sky.label('Orion Nebula')).toBeVisible();
+  await sky.slide('years', 50000);
+  await expect(sky.label('Orion Nebula')).toBeHidden();
   await page.locator('#ctl-star').selectOption('Betelgeuse');
   await sky.slide('years', -100000);
   expect(await num(sky, 'moved')).toBeLessThan(2);

@@ -7,7 +7,9 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 100 unit tests, 24 e2e.
+- Q1-Q15 scenes, all with unit + e2e tests. 223 unit tests, 40 e2e (about 11 min).
+- Search box (`core/find.ts`, `ui/search.ts`) and exact-view links (`core/link.ts`).
+- 26 deep-sky objects, two black holes with real light bending, 15-stop tour (`data/deepsky.ts`, `render/deepsky.ts`, `render/blackhole.ts`).
 - Motion scenes under "More to explore": Moon phases, seasons, retrograde, pole star, star drift, light time (`src/scenes/motion.ts`, `src/render/lines.ts`).
 - Contact-sheet review of every view at 1280x800 and a phone check.
 
@@ -15,7 +17,11 @@ Working notes so a fresh context can pick up. Newest state first.
 - This machine's headless browser renders in software. Frame rates here mean nothing; the real iGPU has not been measured.
 - Eclipse shadows are off whenever bodies are enlarged (by design).
 - Phases of Phobos, Deimos, Titan and all exoplanets are arbitrary; periods and distances are real.
+- Nebulae and clusters have no motion data, so they are hidden whenever the star clock is off today.
+- 47 Tucanae is drawn about 60% of its true half-light size (King 1962 formula). Some galaxy distances, tilts and magnitudes were entered from memory; see the prompt log for sequence 9.
+- quality=high has never been looked at.
 
 ## Next
-- Deep-sky objects, black hole, other galaxies (feature branch).
-- Search box; look at quality=high; share link to exact view.
+- Check the from-memory deep-sky values against sources.
+- Look at quality=high.
+- Size comparison scene; exoplanet host stars in search; more of the Local Group.

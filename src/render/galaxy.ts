@@ -58,7 +58,7 @@ vec3 marchGalaxy(vec3 dirWorld, float jitter, int steps, float detail) {
   vec3 o = uEyeGc, d = normalize(uToGal * dirWorld);
   // Clip to a slab around the disc.
   const float H = 2.2, RM = 16.0;
-  float t0 = 0.0, t1 = 80.0;
+  float t0 = 0.0, t1 = 5000.0;
   if (abs(d.z) > 1e-5) {
     float a = (-H - o.z) / d.z, b = (H - o.z) / d.z;
     t0 = max(t0, min(a, b)); t1 = min(t1, max(a, b));
@@ -118,6 +118,8 @@ export class GalaxyLayer implements Layer {
   private readonly points: THREE.Points<THREE.BufferGeometry, THREE.ShaderMaterial>;
   private bakedAt: Vec3 | null = null;
   private bakedDust = -1;
+  private bakingAt: Vec3 = [0, 0, 0];
+  private bakingDust = 1;
   private face = 0;
   private lastEye: Vec3 = [0, 0, 0];
   private stillFor = 0;
@@ -204,13 +206,14 @@ export class GalaxyLayer implements Layer {
     const far = Math.max(0, Math.abs(fr.eyeGc[2]) - 0.02);
     let useCube = !stale;
     if (stale && (this.stillFor > 0.25 || !this.bakedAt)) {
-      if (this.face === 0) { (u.uEyeGc!.value as THREE.Vector3).set(...fr.eyeGc); u.uDust!.value = dust; }
+      if (this.face === 0) { (u.uEyeGc!.value as THREE.Vector3).set(...fr.eyeGc); u.uDust!.value = dust; this.bakingAt = [...fr.eyeGc]; this.bakingDust = dust; }
       this.bakeFace(this.face++);
       if (this.face === 6) {
         this.face = 0;
-        this.bakedAt = [...fr.eyeGc];
-        this.bakedDust = dust;
-        useCube = true;
+        // Where the bake began: the eye may have jumped since, and then this one is already stale.
+        this.bakedAt = this.bakingAt;
+        this.bakedDust = this.bakingDust;
+        useCube = dist(fr.eyeGc, this.bakedAt) <= 0.02 && this.bakedDust === dust;
       }
     } else if (stale) this.face = 0;
 
@@ -238,10 +241,17 @@ export class GalaxyLayer implements Layer {
     quad.material.uniforms.uFloor!.value = 0.55 * (1 - outside);
     // Dimmer still behind the planets, where it is only a backdrop.
     quad.material.uniforms.uSpan!.value = night * (fr.options.orbits && outside === 0 ? 0.3 : 0.72 + 0.28 * outside);
-    const alpha = 0.42 * THREE.MathUtils.smoothstep(away, 0.4, 3);
+    // From another galaxy the points would pile up into a white blot.
+    const alpha = 0.42 * THREE.MathUtils.smoothstep(away, 0.4, 3) * (1 - 0.85 * THREE.MathUtils.smoothstep(away, 60, 400));
     this.points.visible = alpha > 0.01;
     this.points.material.uniforms.uAlpha!.value = alpha;
     this.points.material.uniforms.uScale!.value = fr.pixelRatio;
+  }
+
+  /** The baked sky and how it is exposed, for anything that needs to bend it. */
+  get sky(): { texture: THREE.CubeTexture; ready: boolean; gain: number; floor: number; span: number } {
+    const u = this.skyQuad.material.uniforms;
+    return { texture: this.cube.texture, ready: this.settled && this.skyQuad.visible, gain: u.uGain!.value as number, floor: u.uFloor!.value as number, span: u.uSpan!.value as number };
   }
 
   private bakeFace(i: number): void {

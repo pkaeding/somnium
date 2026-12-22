@@ -17,7 +17,13 @@ export type TargetRef =
   | { kind: 'body'; id: BodyId }
   /** A point part-way from one body to another. */
   | { kind: 'between'; a: BodyId; b: BodyId; t: number }
-  | { kind: 'point'; name: string; pos: Vec3; /** Closest sensible approach, AU. */ min: number };
+  | {
+    kind: 'point'; name: string; pos: Vec3; /** Closest sensible approach, AU. */ min: number;
+    /** What it is, for the information panel. */
+    note?: string;
+    /** The best place to look at it from. */
+    arrive?: { dist: number; yaw: number; pitch: number };
+  };
 export type Site =
   | { kind: 'body'; body: BodyId; lat: number; lon: number; /** Stop the ground turning, at this time, so the sky holds still while the clock runs. */ spinAt?: number }
   | { kind: 'exo'; system: string; lat: number; lon: number };

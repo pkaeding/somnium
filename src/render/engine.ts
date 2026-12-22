@@ -16,6 +16,8 @@ import { AU_PER_PC, kmToAu } from '../core/units';
 import { add, dist, len, lerp, norm, scale, sub, type Vec3 } from '../core/vec';
 import { blendPose, exoSystem, siteState, tripSeconds, viewPose, type OrbitView, type Pose, type TargetRef, type View } from '../core/view';
 import { BodyLayer, moonsHidden, OrbitLayer, pendingTextures, shownPosition, shownRadius } from './bodies';
+import { BlackHoleLayer } from './blackhole';
+import { DeepSkyLayer } from './deepsky';
 import { NeighbourhoodLayer } from './neighbourhood';
 import { ShadowLayer, StreamLayer, SystemLayer } from './extras';
 import { DEFAULT_OPTIONS, type Frame, type Layer, type Options, type Quality } from './frame';
@@ -27,7 +29,8 @@ import { ConstellationLayer, StarLayer } from './stars';
 
 export interface Inset { view: View; title: string; /** Options that differ from the main view. */ options?: Partial<Options> }
 interface Trip { from: Pose; t: number; seconds: number }
-const MAX_DIST = 4e10;
+/** Far enough to hold the Milky Way and Andromeda in one view. */
+const MAX_DIST = 4e11;
 
 export class Engine {
   readonly renderer: THREE.WebGLRenderer;
@@ -52,6 +55,8 @@ export class Engine {
   readonly meteors = new MeteorLayer();
   readonly systems: SystemLayer;
   readonly neighbourhood: NeighbourhoodLayer;
+  readonly deepSky: DeepSkyLayer;
+  readonly blackHoles: BlackHoleLayer;
   readonly labels: LabelLayer;
   /** Extra labels supplied by the current scene. */
   extraLabels: ((f: Frame) => Label[]) | null = null;
@@ -95,6 +100,8 @@ export class Engine {
     this.stream = this.layer(new StreamLayer(quality));
     this.neighbourhood = this.layer(new NeighbourhoodLayer(catalog, meta.nakedEye));
     for (const l of [this.orbits, this.guides, this.lines, this.shadows, this.meteors, this.surface]) this.layer(l);
+    this.deepSky = this.layer(new DeepSkyLayer(this.renderer, catalog, quality));
+    this.blackHoles = this.layer(new BlackHoleLayer(this.galaxy, quality));
     this.labels = new LabelLayer(labelRoot);
     this.bindInput();
     new ResizeObserver(() => this.resize()).observe(canvas.parentElement!);
@@ -181,6 +188,7 @@ export class Engine {
     }
     from ??= viewPose(this.view, this.clock.ms, this.positionOf);
     this.view = view;
+    this.deepSky.settled = false; // until it has looked at the new view
     this.syncVisited();
     if (opts.instant) {
       this.trip = null;
@@ -196,12 +204,13 @@ export class Engine {
   focus(t: TargetRef, distance?: number): void {
     const d = distance ?? (t.kind === 'body' ? kmToAu(shownRadius(BODY[t.id], this.options.enlarge)) * 5 : this.minDistance(t) * 4);
     const cur = this.view.mode === 'orbit' ? this.view : null;
+    if (t.kind === 'point' && t.arrive) return this.go({ mode: 'orbit', target: t, ...t.arrive, fov: 50 });
     this.go({ mode: 'orbit', target: t, yaw: cur?.yaw ?? 0.6, pitch: cur?.pitch ?? 0.25, dist: d, fov: 50, pole: cur?.pole, lockSun: t.kind === 'body' && t.id !== 'sun' });
   }
   private syncVisited(): void {
     const v = this.view;
     this.systems.star = null;
-    if (v.mode === 'orbit' && v.target.kind === 'point') {
+    if (v.mode === 'orbit' && v.target.kind === 'point' && !v.target.arrive) {
       const name = v.target.name;
       const i = this.starIndex(name);
       if (i >= 0) this.systems.star = { pos: v.target.pos, radiusKm: starRadiusKm(this.catalog.absMag[i]!, this.catalog.bv[i]!), kelvin: bvToKelvin(this.catalog.bv[i]!) };
@@ -360,7 +369,10 @@ export class Engine {
       const north = f.site.site.kind === 'body' && f.site.site.spinAt === undefined;
       if (north) for (const [t, d] of [['N', s.north], ['S', scale(s.north, -1)], ['E', s.east], ['W', scale(s.east, -1)]] as const) out.push({ key: `az-${t}`, text: t, dir: d, kind: 'compass', priority: 100, offset: 10 });
     }
-    if (o.armNames && Math.abs(f.eyeGc[2]) > 4) {
+    const pick = (t: TargetRef) => this.onPick?.(t);
+    if (!this.blackHoles.active) out.push(...this.deepSky.labels(f, above, pick));
+    out.push(...this.blackHoles.labels(f, pick));
+    if (o.armNames && Math.abs(f.eyeGc[2]) > 4 && len(f.eyeGc) < 90) {
       for (const a of [...ARMS, LOCAL_ARM]) {
         const phi = a === LOCAL_ARM ? Math.PI + 0.45 : a.name.startsWith('Perseus') ? 2.3 : a.name.startsWith('Norma') ? 2.7 : a.name.startsWith('Sagittarius') ? 3.9 : 4.2;
         const r = armRadius(a.r, phi);
@@ -491,7 +503,7 @@ export class Engine {
       const d = off(sub(starPos(this.catalog, s.index), f.eyePc));
       if (d < score) { score = d; best = this.starTarget(s.index, s.name); }
     }
-    return best;
+    return best ?? this.deepSky.pick(f, off);
   }
   /** Screen position of a world direction, or null if behind. For tests. */
   project(dir: Vec3): { x: number; y: number } | null {
@@ -502,7 +514,7 @@ export class Engine {
   }
   /** Nothing left to load or bake: the picture is final. */
   get settled(): boolean {
-    return !this.trip && this.siteFade >= 1 && this.galaxy.settled && pendingTextures.count === 0;
+    return !this.trip && this.siteFade >= 1 && this.galaxy.settled && this.deepSky.settled && pendingTextures.count === 0;
   }
 }
 export const EXO_TARGET = (id: string): TargetRef => {

@@ -6,7 +6,7 @@ export interface Label {
   text: string;
   /** Direction from the eye; need not be unit length. */
   dir: Vec3;
-  kind: 'body' | 'star' | 'constellation' | 'compass' | 'place' | 'line';
+  kind: 'body' | 'star' | 'constellation' | 'compass' | 'place' | 'line' | 'deep';
   /** Higher wins when two would overlap. */
   priority: number;
   /** Pixels to push the text below the point. */

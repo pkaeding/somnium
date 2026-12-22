@@ -93,8 +93,14 @@ h1 { font: 400 23px/1 var(--serif); margin: 0; }
 .label-compass { color: var(--amber); font-weight: 600; }
 .label-place { color: var(--amber); }
 .label-line { color: #b9a7e0; font-size: 12.5px; }
+.label-deep { color: #9fd6cf; font-size: 12.5px; }
 .ui-hidden .panel:not(#inset) { display: none; }
 
+/* The bar no longer fits in the middle without covering the menu. */
+@media (min-width: 901px) and (max-width: 1290px) {
+  #timebar { left: 244px; transform: none; max-width: calc(100% - 260px); overflow-x: auto; gap: 10px; }
+  #timebar .rate { width: 110px; }
+}
 @media (max-width: 900px) {
   #menu { width: auto; right: auto; }
   #menu header { padding: 8px 12px; gap: 14px; }

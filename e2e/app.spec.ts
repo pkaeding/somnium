@@ -128,6 +128,9 @@ test('search flies to a star, a planet from the ground, and a constellation', as
   await sky.settle();
   await expect(sky.label('Orion')).toBeVisible();
   await expect(page.locator('#toast')).toContainText('January');
+  await page.locator('#search').fill('ring neb');
+  await page.locator('#search').press('Enter');
+  await expect(page.locator('#info-name')).toHaveText('Ring Nebula');
   await page.locator('#search').fill('qqqq');
   await expect(page.locator('#hits')).toContainText('Nothing by that name');
 });
@@ -159,4 +162,16 @@ test('nothing in the sky shows through a planet', async ({ sky, page }) => {
     return page.screenshot({ clip: { x: at.x - 90, y: at.y - 90, width: 180, height: 180 }, style: '#labels { visibility: hidden }' });
   };
   expect((await face(true)).equals(await face(false))).toBe(true);
+});
+
+test('panels stay clear of each other at every desktop width', async ({ sky, page }) => {
+  await sky.open();
+  for (const width of [910, 1024, 1280, 1600]) {
+    await page.setViewportSize({ width, height: 700 });
+    await sky.frames(2);
+    const [menu, bar, card] = await Promise.all(['#menu', '#timebar', '#card'].map(async (q) => (await page.locator(q).boundingBox())!));
+    expect(menu!.x + menu!.width, `menu at ${width}`).toBeLessThanOrEqual(bar!.x);
+    expect(bar!.x + bar!.width, `bar at ${width}`).toBeLessThanOrEqual(width);
+    expect(card!.y + card!.height, `card at ${width}`).toBeLessThanOrEqual(bar!.y);
+  }
 });

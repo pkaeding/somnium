@@ -2,6 +2,7 @@ import { find, type Findable } from '../core/find';
 import { magFrom, starDistPc, UNKNOWN_DISTANCE_PC } from '../core/stars';
 import { formatDistance, AU_PER_PC } from '../core/units';
 import { BODIES } from '../data/bodies';
+import { DEEP_SKY, deepTarget } from '../data/deepsky';
 import { SCENES } from '../scenes';
 import type { App } from './app';
 import { el } from './controls';
@@ -15,6 +16,7 @@ function entries(app: App): Entry[] {
   return [
     ...SCENES.map((s) => ({ name: s.title, alt: s.question, kind: 'question', rank: 50, go: () => app.load(s.id) })),
     ...BODIES.map((b) => ({ name: b.name, kind: kinds[b.kind], rank: 0, go: () => app.visit({ kind: 'body', id: b.id }) })),
+    ...DEEP_SKY.map((o) => ({ name: o.name, kind: o.kind, rank: 5, go: () => app.visit(deepTarget(o)) })),
     ...meta.constellations.map((c, k) => ({ name: c.name, alt: c.english, kind: 'constellation', rank: 10, go: () => app.showConstellation(k) })),
     ...meta.named.filter((s) => starDistPc(catalog, s.index) < UNKNOWN_DISTANCE_PC).map((s) => ({
       name: s.name, kind: `${formatDistance(starDistPc(catalog, s.index) * AU_PER_PC)}`,

@@ -424,7 +424,7 @@ export const starDrift: SceneDef = {
   answer: [
     'Yes, all of them, at many kilometres a second. They are so far away that you would not notice in a lifetime, but over tens of thousands of years the constellations come apart.',
     'In the Big Dipper, five of the seven stars travel together: they were born in the same cluster. The two at the ends, Alkaid and Dubhe, are going another way, so the Dipper will slowly bend out of shape. Orion hardly changes, because most of its bright stars are many times farther away.',
-    'The movement comes from measured speeds and directions, carried on in straight lines. That is a good approximation over a mere 100,000 years, though speeds toward or away from us are less certain for some stars. Dim stars without a measured motion are left out while the slider is off zero.',
+    'The movement comes from measured speeds and directions, carried on in straight lines. That is a good approximation over a mere 100,000 years, though speeds toward or away from us are less certain for some stars. Dim stars without a measured motion, and nebulae and clusters, are left out while the slider is off zero.',
   ],
   setup(app) {
     running = false;

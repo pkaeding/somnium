@@ -33,13 +33,15 @@ export interface Options {
   shadows: boolean;
   meteors: boolean;
   armNames: boolean;
+  /** Nebulae, clusters, other galaxies and black holes. */
+  deepSky: boolean;
 }
 export const DEFAULT_OPTIONS: Options = {
   stars: true, limitMag: 6.5, galaxy: true, dust: true,
   constellations: false, constellationNames: false, starNames: false, bodyNames: true,
   orbits: true, only: null, enlarge: 1, moonScale: 1, tilt: 1,
   eclipticPlane: false, eclipticLine: false, equatorLine: false, galacticLine: false,
-  atmosphere: true, ground: true, shadows: false, meteors: false, armNames: false,
+  atmosphere: true, ground: true, shadows: false, meteors: false, armNames: false, deepSky: true,
 };
 
 export type Quality = 'low' | 'medium' | 'high';
