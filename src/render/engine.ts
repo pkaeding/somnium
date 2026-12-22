@@ -24,6 +24,7 @@ import { DEFAULT_OPTIONS, type Frame, type Layer, type Options, type Quality } f
 import { GalaxyLayer } from './galaxy';
 import { LabelLayer, type Label } from './labels';
 import { LineLayer } from './lines';
+import { LineupLayer } from './lineup';
 import { GuideLayer, hasSky, MeteorLayer, SurfaceLayer } from './sky';
 import { ConstellationLayer, StarLayer } from './stars';
 
@@ -50,6 +51,7 @@ export class Engine {
   readonly guides = new GuideLayer();
   readonly surface = new SurfaceLayer();
   readonly lines = new LineLayer();
+  readonly lineup: LineupLayer;
   readonly shadows = new ShadowLayer();
   readonly stream: StreamLayer;
   readonly meteors = new MeteorLayer();
@@ -100,6 +102,7 @@ export class Engine {
     this.stream = this.layer(new StreamLayer(quality));
     this.neighbourhood = this.layer(new NeighbourhoodLayer(catalog, meta.nakedEye));
     for (const l of [this.orbits, this.guides, this.lines, this.shadows, this.meteors, this.surface]) this.layer(l);
+    this.lineup = this.layer(new LineupLayer(quality));
     this.deepSky = this.layer(new DeepSkyLayer(this.renderer, catalog, quality));
     this.blackHoles = this.layer(new BlackHoleLayer(this.galaxy, quality));
     this.labels = new LabelLayer(labelRoot);

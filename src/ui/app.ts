@@ -158,6 +158,7 @@ export class App {
     e.invalidate();
     e.stream.visible = false;
     e.neighbourhood.visible = false;
+    e.lineup.visible = false;
     e.neighbourhood.shellPc = 0;
     e.meteors.rate = 0;
     e.orbits.highlight = null;
