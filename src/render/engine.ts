@@ -39,6 +39,7 @@ import { AirViewLayer } from './airview';
 import { DinosLayer } from './dinos';
 import { MotesLayer } from './motes';
 import { RainbowLayer } from './rainbow';
+import { LensLayer } from './lens';
 import { SeeingLayer } from './seeing';
 import { SundialLayer } from './sundial';
 import { EndingLayer } from './ending';
@@ -116,6 +117,7 @@ export class Engine {
   readonly seeing: SeeingLayer;
   readonly dinos: DinosLayer;
   readonly rainbow: RainbowLayer;
+  readonly lens: LensLayer;
   readonly sundial: SundialLayer;
   readonly darkNight: DarkNightLayer;
   readonly whatIf: WhatIfLayer;
@@ -190,6 +192,7 @@ export class Engine {
     this.seeing = this.layer(new SeeingLayer());
     this.dinos = this.layer(new DinosLayer());
     this.rainbow = this.layer(new RainbowLayer());
+    this.lens = this.layer(new LensLayer());
     this.sundial = this.layer(new SundialLayer());
     this.darkNight = this.layer(new DarkNightLayer());
     this.whatIf = this.layer(new WhatIfLayer(quality));

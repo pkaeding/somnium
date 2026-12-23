@@ -236,6 +236,7 @@ export class App {
     e.seeing.visible = false;
     e.dinos.show = 'none';
     e.rainbow.mode = 'none';
+    e.lens.visible = false;
     e.stars.twinkle = 0;
     e.darkNight.visible = false;
     Object.assign(e.whatIf, { swap: null, rings: false, another: false });

@@ -99,6 +99,10 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Where do you park a space telescope? | `where-to-park-a-telescope` | Webb's loop to scale, and a rock let go at each of the five places |
 | How is a star born? | `how-stars-are-born` | A cloud falls in and breaks into stars, or is too warm to; then the Eagle Nebula |
 | How do you find a planet nobody has seen? | `finding-a-hidden-planet` | Hunt for Neptune by its pull on Uranus, then weigh the case for Planet Nine |
+| Why do astronauts float? | `why-astronauts-float` | Newton's cannon to scale: land, go round, or leave; then an aeroplane that falls on purpose |
+| Why are some stars red and others blue? | `why-stars-have-colours` | Heat a star and watch its light shift, then see it in Orion |
+| Can gravity bend light? | `light-bent-into-rings` | Slide a galaxy behind a heavy one: a ring, two pictures, or four; then the same from the side |
+| Has anything come here from another star? | `visitors-from-other-stars` | The three known visitors, on their measured paths and real dates |
 | What are the lighthouses of the sky? | `pulsars` | A spinning star whose beams may or may not cross Earth; hear five of them at true speed; the fourteen-pulsar map on the Voyager record |
 | How will it all end? | `the-end` | One slider from today to a 1 with 106 zeros: the last stars, dead embers, black holes shrinking away, the dark |
 | How did people cross oceans by the stars? | `star-sailing` | Sail from Tahiti to Hawaiʻi: the pole star, the Southern Cross, the star overhead, and the 32 houses of the star compass |
