@@ -9,7 +9,7 @@ Working notes so a fresh context can pick up. Newest state first.
 ## Done
 - Q1-Q15 scenes, all with unit + e2e tests. 477 unit tests (6 s), 101 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
 - Your birthday sky (`core/birthday.ts`, `scenes/birthday.ts`). The date is never stored or put in the address. A copied link does carry it, and says so (`linkNote`). New control type: `date`.
-- If the sky were different (`core/whatif.ts`, `render/whatif.ts`, `scenes/whatif.ts`). `makeRings` and `placeRings` in `render/bodies.ts` now serve Saturn and anything else.
+- If the sky were different (`core/whatif.ts`, `render/whatif.ts`, `scenes/whatif.ts`). `makeRings` and `placeRings` in `render/bodies.ts` now serve Saturn and anything else, and average the ringlets that share a pixel.
 - The oldest light (`core/seeds.ts`, `render/web.ts`, `scenes/oldest.ts`). The sky is NASA’s measured map (`scripts/sky/oldest.py`). The growing web moves points by first-order theory in the vertex shader, so any age is instant.
 - The lengthening day (`core/daylength.ts`, `render/stage.ts`, `scenes/daylength.ts`). `StageLayer` sets out any planets as a diagram: give it `balls`. A scene with `perView: true` gets its controls built afresh for each view.
 - The list of scenes is in seven folding sections, one open at a time, set by `SECTIONS` in `scenes/index.ts`. Every scene must be in exactly one.

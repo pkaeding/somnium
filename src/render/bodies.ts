@@ -302,11 +302,16 @@ export function makeRings(): THREE.Mesh<THREE.RingGeometry, THREE.ShaderMaterial
       varying vec2 vAt; varying vec3 vPos; uniform sampler2D uMap; uniform vec3 uSun, uN; uniform vec4 uC;
       void main() {
         #include <logdepthbuf_fragment>
-        // Measured here, not between corners: up close the straight edges of the triangles would show.
-        float vR = length(vAt);
-        if (vR > ${outer.toFixed(5)}) discard;
-        vec4 t = texture2D(uMap, vec2((vR - ${inner.toFixed(5)}) / ${(outer - inner).toFixed(5)}, 0.5));
-        vec3 l = normalize(uSun - vPos), q = uC.xyz - vPos;
+          // Many fine ringlets can share a pixel, so average across it. That softens the two edges as well.
+          float vR = length(vAt), wide = fwidth(vR);
+          vec4 t = vec4(0.0);
+          for (int i = 0; i < 9; i++) {
+            float x = (vR + (float(i) - 4.0) / 9.0 * wide - ${inner.toFixed(5)}) / ${(outer - inner).toFixed(5)};
+            if (x > 0.0 && x < 1.0) { vec4 c = textureLod(uMap, vec2(x, 0.5), 0.0); t += vec4(c.rgb * c.a, c.a); }
+          }
+          if (t.a <= 0.0) discard;
+          t = vec4(t.rgb / t.a, t.a / 9.0);
+          vec3 l = normalize(uSun - vPos), q = uC.xyz - vPos;
         float along = dot(q, l), miss = length(q - l * along);
         float shade = along > 0.0 ? smoothstep(uC.w * 0.985, uC.w * 1.01, miss) : 1.0;
         bool lit = dot(uN, l) * dot(uN, -vPos) > 0.0;
