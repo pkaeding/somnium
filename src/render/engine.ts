@@ -33,6 +33,7 @@ import { RipplesLayer } from './ripples';
 import { StageLayer } from './stage';
 import { PulsarLayer } from './pulsar';
 import { OceansLayer } from './oceans';
+import { RockLayer } from './rock';
 import { SundialLayer } from './sundial';
 import { EndingLayer } from './ending';
 import { DarkNightLayer } from './darknight';
@@ -102,6 +103,7 @@ export class Engine {
   readonly ending: EndingLayer;
   readonly pulsar: PulsarLayer;
   readonly oceans: OceansLayer;
+  readonly rock: RockLayer;
   readonly sundial: SundialLayer;
   readonly darkNight: DarkNightLayer;
   readonly whatIf: WhatIfLayer;
@@ -169,6 +171,7 @@ export class Engine {
     this.ending = this.layer(new EndingLayer(quality));
     this.pulsar = this.layer(new PulsarLayer());
     this.oceans = this.layer(new OceansLayer(quality));
+    this.rock = this.layer(new RockLayer(quality));
     this.sundial = this.layer(new SundialLayer());
     this.darkNight = this.layer(new DarkNightLayer());
     this.whatIf = this.layer(new WhatIfLayer(quality));
@@ -344,6 +347,7 @@ export class Engine {
   private drawInset(dt: number): void {
     const { x, y, w, h } = this.insetRect();
     const o = { ...this.options, enlarge: 1, moonScale: 1, tilt: 1, ...this.inset!.options };
+    this.ephemeris(); // the scene may have moved the clock since the main view was drawn
     const pose = viewPose(this.inset!.view, this.clock.ms, (t) => (t.kind === 'body' ? this.truePos.get(t.id)! : this.positionOf(t)));
     const f = this.buildFrame(this.inset!.view, pose, o, w, h, dt, false);
     this.renderer.setViewport(x, y, w, h);

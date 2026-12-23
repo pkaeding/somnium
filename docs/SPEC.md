@@ -79,6 +79,10 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Why do a sundial and a clock disagree? | `sundial` | A working dial for your city, the three reasons it differs from the clock, the Sun's figure of eight, and a pattern to print |
 | What is under the ice of Europa and Enceladus? | `ocean-moons` | Cut both moons open, send a probe to the sea floor, and ride with Cassini through the spray |
 | How do you photograph a black hole? | `earth-telescope` | Link dishes across the turning Earth and watch the picture come into focus from its pieces |
+| What would it be like to live on Mars? | `mars-life` | Follow a day in Gale crater, two odd moons, and a year of 669 Martian days |
+| How many other civilisations might be out there? | `how-many-neighbours` | Set your own guesses in Drake's sum and see the galaxy fill or empty |
+| How do you get to the Moon? | `to-the-moon` | Ride with Apollo 11 there and back, then aim a shot of your own |
+| Why are planets round, and asteroids lumpy? | `round-worlds` | Grow a rock until it turns into a ball, look at real worlds, then spin one until it bulges |
 | What are the lighthouses of the sky? | `pulsars` | A spinning star whose beams may or may not cross Earth; hear five of them at true speed; the fourteen-pulsar map on the Voyager record |
 | How will it all end? | `the-end` | One slider from today to a 1 with 106 zeros: the last stars, dead embers, black holes shrinking away, the dark |
 | How did people cross oceans by the stars? | `star-sailing` | Sail from Tahiti to Hawaiʻi: the pole star, the Southern Cross, the star overhead, and the 32 houses of the star compass |
