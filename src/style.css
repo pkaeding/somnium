@@ -11,6 +11,7 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
 #app { position: fixed; inset: 0; font: 15px/1.5 var(--sans); color: var(--ink); }
 #sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 #sky:active { cursor: grabbing; }
+#sky:focus-visible { outline-offset: -3px; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 1px solid var(--rule); border-radius: 4px; padding: 5px 11px; }
 button:hover { border-color: var(--ink); }
@@ -18,6 +19,8 @@ button:hover { border-color: var(--ink); }
 input[type='range'] { accent-color: var(--amber); width: 100%; margin: 0; }
 input[type='checkbox'] { accent-color: var(--amber); width: 16px; height: 16px; margin: 0; }
 select, input[type='datetime-local'], input[type='date'] { background: #151726; border: 1px solid var(--rule); border-radius: 4px; padding: 4px 8px; }
+/* Read aloud, not shown. */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .panel { position: absolute; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
 
 #menu { left: 16px; top: 16px; width: 212px; max-height: calc(100% - 32px); display: flex; flex-direction: column; }
@@ -63,7 +66,8 @@ h1 small { display: block; margin-top: 5px; font: italic 400 13px/1.2 var(--seri
 #card-body { padding: 18px 20px 20px; }
 #card h2, #fatal h2 { font: 400 25px/1.2 var(--serif); margin: 0 26px 14px 0; text-wrap: balance; }
 #card-close { position: absolute; right: 10px; top: 12px; border: 0; padding: 2px 8px; color: var(--dim); }
-#card-close::before { content: '–'; font-size: 20px; line-height: 1; }
+#card-close { font-size: 20px; line-height: 1; }
+#question:focus { outline: none; }
 #lead { margin: 0 0 14px; }
 #answer p { margin: 0 0 11px; color: #d6d0c4; }
 #answer { border-top: 1px solid var(--rule); padding-top: 14px; }
@@ -79,13 +83,12 @@ h1 small { display: block; margin-top: 5px; font: italic 400 13px/1.2 var(--seri
 .ctl-slider output { font-variant-numeric: tabular-nums; }
 .ctl-toggle { display: flex; align-items: center; gap: 9px; }
 .ctl-toggle label { color: var(--ink); }
-.ctl-choice { display: grid; gap: 4px; }
+.ctl-choice { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .ctl-read dd { margin: 0; font-variant-numeric: tabular-nums; }
 #next { width: 100%; margin-top: 6px; padding: 9px; border-color: var(--amber); }
 .card-hidden #card { width: auto; }
 .card-hidden #card-body { display: none; }
-.card-hidden #card-close { position: static; color: var(--ink); padding: 8px 14px; }
-.card-hidden #card-close::before { content: 'Explain'; font-size: 14px; }
+.card-hidden #card-close { position: static; color: var(--ink); padding: 8px 14px; font-size: 14px; }
 
 #timebar { left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: end; gap: 14px; padding: 10px 14px; font-size: 13.5px; max-width: calc(100% - 32px); }
 #timebar label { display: grid; gap: 3px; }
@@ -127,7 +130,7 @@ h1 small { display: block; margin-top: 5px; font: italic 400 13px/1.2 var(--seri
   #timebar { left: 244px; transform: none; max-width: calc(100% - 260px); overflow-x: auto; gap: 10px; }
   #timebar .rate { width: 110px; }
 }
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-height: 500px) and (min-width: 600px) {
   #menu { width: auto; right: auto; }
   #menu header { padding: 8px 12px; gap: 14px; }
   #menu-toggle { display: block; }
@@ -140,8 +143,35 @@ h1 small { display: block; margin-top: 5px; font: italic 400 13px/1.2 var(--seri
   .card-hidden #card { left: auto; }
   #info { left: 8px; top: 72px; }
   #timebar { left: 8px; right: 8px; bottom: 8px; transform: none; max-width: none; overflow-x: auto; }
-  #scale-badge { left: 16px; top: 76px; transform: none; }
+  #scale-badge { left: 8px; top: 84px; transform: none; max-width: calc(60% - 24px); }
+  /* A chart needs its share too. */
+  #app:has(#chart:not([hidden])) #card { max-height: 36%; }
   #timebar .rate { min-width: 110px; }
   #timebar > * { flex: none; }
+}
+/* A phone held sideways: text on the right, sky on the left. Engine.sideways has the same limits. */
+@media (max-height: 500px) and (min-width: 600px) {
+  #menu { left: 8px; top: 8px; max-height: calc(100% - 16px); }
+  .menu-open #menu { width: 300px; }
+  #card, #app:has(#chart:not([hidden])) #card { left: auto; top: 8px; right: 8px; bottom: 8px; width: 44%; max-height: none; }
+  .card-hidden #card { width: auto; bottom: auto; }
+  #timebar { left: 8px; right: calc(44% + 16px); padding: 6px 10px; }
+  .card-hidden #timebar { right: 8px; }
+  #scale-badge { left: 8px; top: 78px; max-width: calc(56% - 24px); }
+  #info { max-width: calc(56% - 24px); }
+}
+/* Fingers need more room than a mouse. */
+@media (pointer: coarse) {
+  button, select, input[type='datetime-local'], input[type='date'], #search { min-height: 40px; }
+  .label { min-height: 0; }
+  #questions button, #questions summary { min-height: 42px; }
+  input[type='range'] { height: 32px; }
+  input[type='checkbox'] { width: 22px; height: 22px; flex: none; }
+  .ctl-toggle label { padding: 9px 0; }
+  .row { gap: 8px; }
+  #card-close, #info-close { min-width: 44px; }
+  #hits li { padding: 10px 9px; }
+  /* Below 16 px, phones zoom the page when a box is tapped. */
+  #search, select, input[type='datetime-local'], input[type='date'] { font-size: 16px; }
 }
 @media (prefers-reduced-motion: no-preference) { .panel { transition: border-color 0.2s; } }

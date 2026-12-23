@@ -65,8 +65,8 @@ export class App {
     for (const [t, kind] of [['input', '[type=range]'], ['change', 'input, select'], ['click', 'button']] as const) {
       this.$('#controls').addEventListener(t, (e) => { if ((e.target as HTMLElement).matches(kind)) this.refresh(); });
     }
-    this.$('#card-close').addEventListener('click', () => root.classList.toggle('card-hidden'));
-    this.$('#menu-toggle').addEventListener('click', () => root.classList.toggle('menu-open'));
+    this.$('#card-close').addEventListener('click', () => this.fold('card-hidden'));
+    this.$('#menu-toggle').addEventListener('click', () => this.fold('menu-open'));
     const credits = this.$('#credits') as HTMLDialogElement;
     this.$('#credits-open').addEventListener('click', () => {
       credits.showModal();
@@ -77,6 +77,19 @@ export class App {
     credits.addEventListener('click', (e) => { if (e.target === credits) credits.close(); });
     this.$('#info-close').addEventListener('click', () => { this.picked = null; this.updateInfo(); });
   }
+  /** Open or shut a panel, and tell screen readers which it is. */
+  private fold(name: 'card-hidden' | 'menu-open', on?: boolean): void {
+    this.root.classList.toggle(name, on);
+    const hidden = this.root.classList.contains('card-hidden'), close = this.$('#card-close');
+    close.textContent = hidden ? 'Explain' : '–';
+    close.setAttribute('aria-label', hidden ? 'Explain' : 'Hide the explanation');
+    close.setAttribute('aria-expanded', String(!hidden));
+    this.$('#menu-toggle').setAttribute('aria-expanded', String(this.root.classList.contains('menu-open')));
+  }
+  /** For screen readers only. */
+  private say(text: string): void { this.$('#said').textContent = text; }
+  /** Open a scene someone chose, and start them at its question. */
+  private choose(id: string): void { this.load(id); this.$('#question').focus({ preventScroll: true }); }
   $(sel: string): HTMLElement { return this.root.querySelector(sel) as HTMLElement; }
 
   // ---- used by scenes ----
@@ -147,6 +160,7 @@ export class App {
     if (!v) return;
     this.viewId = v.id;
     v.go(this, instant);
+    if (this.engine.calm && this.engine.clock.rate > 60) this.engine.clock.playing = false;
     if (this.scene!.perView) this.buildControls(this.scene!);
     this.refresh();
   }
@@ -211,12 +225,16 @@ export class App {
     e.ripples.pair = null;
     e.stage.balls = [];
     e.web.visible = false;
+    e.ending.visible = false;
+    e.pulsar.visible = false;
+    e.darkNight.visible = false;
     Object.assign(e.whatIf, { swap: null, rings: false, another: false });
     hush();
     e.blackHoles.falling = false;
     e.blackHoles.turn = 0;
     e.maxDist = MAX_DIST;
     e.surface.hills = 1;
+    e.surface.sea = false;
     e.neighbourhood.shellPc = 0;
     e.meteors.rate = 0;
     e.orbits.highlight = null;
@@ -234,7 +252,10 @@ export class App {
     this.buildCard(s);
     this.showView(opts.view ?? s.views[0]!.id, opts.instant);
     this.updateInfo();
-    this.root.classList.remove('card-hidden', 'menu-open');
+    this.fold('card-hidden', false);
+    this.fold('menu-open', false);
+    this.$('#card').scrollTop = 0;
+    this.say(`${s.question} ${s.answer[0]}`);
     for (const b of this.root.querySelectorAll<HTMLElement>('#questions button')) {
       b.setAttribute('aria-current', String(b.dataset.scene === s.id));
       if (b.dataset.scene !== s.id) continue;
@@ -264,7 +285,7 @@ export class App {
         const b = el('button', { type: 'button' }, s.title);
         b.dataset.scene = s.id;
         b.title = s.question;
-        b.addEventListener('click', () => this.load(s.id));
+        b.addEventListener('click', () => this.choose(s.id));
         return el('li', {}, b);
       });
       // Sharing a name means that opening one section closes the others.
@@ -290,10 +311,13 @@ export class App {
     const next = SCENES[(i + 1) % SCENES.length]!;
     const nb = this.$('#next') as HTMLButtonElement;
     nb.textContent = `Next: ${next.title}`;
-    nb.onclick = () => this.load(next.id);
+    nb.onclick = () => this.choose(next.id);
   }
   private buildControls(s: SceneDef): void {
-    const bound = s.controls(this).map(bindControl);
+    const all = s.controls(this);
+    // Nothing sets off by itself for someone who asked for less movement.
+    if (this.engine.calm) for (const c of all) if (c.type === 'toggle' && c.id === 'run' && c.get()) c.set(false);
+    const bound = all.map(bindControl);
     this.$('#controls').replaceChildren(...bound.map((b) => b.node));
     this.refreshers = bound.map((b) => b.refresh);
   }
@@ -334,6 +358,7 @@ export class App {
     this.refresh();
   }
   toast(msg: string): void {
+    this.say(msg);
     const t = this.$('#toast');
     t.textContent = msg;
     t.hidden = false;
@@ -348,7 +373,11 @@ export class App {
       '+': () => this.engine.zoom(-0.25), '=': () => this.engine.zoom(-0.25), '-': () => this.engine.zoom(0.25),
       h: () => this.root.classList.toggle('ui-hidden'),
     };
-    if (e.key === ' ' && (e.target as HTMLElement).matches('button')) return;
+    const on = e.target as HTMLElement;
+    if (e.key === ' ' && on.matches('button, summary, a')) return;
+    // In the panels, arrows scroll.
+    if (e.key.startsWith('Arrow') && on.closest('#card, #menu')) return;
+    if (e.key === 'Escape' && this.root.classList.contains('menu-open')) { this.fold('menu-open', false); this.$('#menu-toggle').focus(); return; }
     const f = act[e.key];
     if (f) { e.preventDefault(); f(); }
   }
@@ -366,7 +395,7 @@ export class App {
   clearSpan(): [number, number] {
     const { width: w } = this.engine;
     const box = (s: string) => { const r = this.$(s).getBoundingClientRect(); return r.width ? r : null; };
-    return w > 900 && !this.root.classList.contains('ui-hidden') ? [box('#menu')?.right ?? 0, box('#card')?.left ?? w] : [0, w];
+    return !this.root.classList.contains('ui-hidden') && (this.engine.roomy || this.engine.sideways) ? [this.engine.roomy ? box('#menu')?.right ?? 0 : 0, box('#card')?.left ?? w] : [0, w];
   }
 
   // ---- a drawing beside the sky ----
@@ -389,10 +418,12 @@ export class App {
     const box = (s: string) => { const r = this.$(s).getBoundingClientRect(); return r.width ? r : null; };
     const { lift, height: want } = this.chartLook;
     const fig = this.$('#chart');
-    const left = w > 900 ? (box('#menu')?.right ?? 0) + 14 : 8;
-    const right = w > 900 ? (box('#card')?.left ?? w) - 14 : w - 8;
-    const bottom = (w > 900 ? box('#timebar')?.top : (box('#card') ?? box('#timebar'))?.top) ?? h;
-    const height = Math.min(want, (bottom - 70) * (!lift ? 0.94 : w > 900 ? 0.5 : 0.62));
+    const roomy = this.engine.roomy, beside = roomy || this.engine.sideways;
+    const left = roomy ? (box('#menu')?.right ?? 0) + 14 : 8;
+    const right = beside ? (box('#card')?.left ?? w) - (roomy ? 14 : 8) : w - 8;
+    const bottom = (beside ? box('#timebar')?.top : (box('#card') ?? box('#timebar'))?.top) ?? h;
+    const top = roomy ? 70 : (box('#menu')?.bottom ?? 0) + 22;
+    const height = Math.min(want, (bottom - top) * (!lift ? (roomy ? 0.94 : 1) : 0.5));
     const key = [left, right, bottom, height, w, h].map(Math.round).join();
     if (key === this.chartDrawn) return;
     this.chartDrawn = key;
@@ -413,7 +444,7 @@ export class App {
     const { width: w, height: h, centre } = this.engine;
     const [x, y] = [(1 - Math.abs(centre.x)) * w, (1 - Math.abs(centre.y)) * h];
     const [menu, card] = ['#menu', '#card'].map((s) => this.$(s).getBoundingClientRect());
-    const free = w > 900 && card!.width > 0 ? card!.left - menu!.right : w;
+    const [from, to] = this.clearSpan(), free = card!.width > 0 && menu!.width > 0 ? to - from : w;
     return Math.max(120, Math.min(x, y, free) * 0.94);
   }
   /** Keep the window over the middle of the picture. True if its size changed. */
@@ -439,7 +470,7 @@ export class App {
     const card = shown('#card-body');
     const menu = shown('#questions');
     if (this.root.classList.contains('ui-hidden')) this.engine.centre = { x: 0, y: 0 };
-    else if (w > 900) this.engine.centre = { x: ((menu?.right ?? 0) + (card?.left ?? w)) / w - 1, y: 0.06 };
+    else if (this.engine.roomy || this.engine.sideways) this.engine.centre = { x: ((this.engine.roomy ? menu?.right ?? 0 : 0) + (card?.left ?? w)) / w - 1, y: 0.06 };
     else this.engine.centre = { x: 0, y: card ? 1 - card.top / h : 0.06 };
     this.placeChart();
     // The subject goes in what is left above it.
@@ -476,7 +507,7 @@ export class App {
     const on = this.engine.inset !== null && !this.engine.travelling;
     ins.hidden = !on;
     // The inset sits under the list of questions, which has to make room.
-    this.$('#menu').style.maxHeight = this.engine.inset && this.engine.width > 900 ? `${this.engine.height - this.engine.insetRect().h - 60}px` : '';
+    this.$('#menu').style.maxHeight = this.engine.inset && this.engine.roomy ? `${this.engine.height - this.engine.insetRect().h - 60}px` : '';
     if (on) {
       const r = this.engine.insetRect();
       Object.assign(ins.style, { left: `${r.x}px`, bottom: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px` });

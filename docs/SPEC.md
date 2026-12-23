@@ -74,6 +74,10 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | How do we know what stars are made of? | `starlight` | Measured light of ten stars split into colours, next to the lines of seven substances; hot to cool; sliding toward red when moving away |
 | What would I see through a telescope? | `telescope` | Ten targets through eyes, binoculars and two telescopes, at true field of view; the middle at life size; as eye or camera; where and when to look |
 | What are the northern lights? | `aurora` | Under the curtains in Tromsø; the ring from space; what your own city would need; as a camera or as eyes see it |
+| Why is the night sky dark? | `dark-night` | See farther step by step through an endless, ageless universe until the sky is all star; then the real sky, and how far short it falls |
+| What are the lighthouses of the sky? | `pulsars` | A spinning star whose beams may or may not cross Earth; hear five of them at true speed; the fourteen-pulsar map on the Voyager record |
+| How will it all end? | `the-end` | One slider from today to a 1 with 106 zeros: the last stars, dead embers, black holes shrinking away, the dark |
+| How did people cross oceans by the stars? | `star-sailing` | Sail from Tahiti to Hawaiʻi: the pole star, the Southern Cross, the star overhead, and the 32 houses of the star compass |
 | What is the farthest thing we can see? | `oldest-light` | NASA’s map of the first light with a contrast slider; follow that light to us; watch its blotches grow into the web of galaxies |
 | What if another planet hung in place of the Moon? | `what-if` | Stand in your city under Jupiter, Saturn, a nearer Moon, a second moon, or rings like Saturn’s |
 | What was the sky doing on the day you were born? | `birthday` | Pick a date: that evening’s sky, the star whose light left then, how far you have travelled, your age on other planets |

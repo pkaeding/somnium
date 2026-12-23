@@ -14,9 +14,15 @@ export function bindControl(c: Control): { node: HTMLElement; refresh(): void } 
   switch (c.type) {
     case 'slider': {
       const input = el('input', { type: 'range', id, min: String(c.min), max: String(c.max), step: String(c.step) });
-      const out = el('output', { for: id });
+      // Read out with the slider, so not announced by itself as it runs.
+      const out = el('output', { for: id, 'aria-live': 'off' });
       let held = false;
-      const show = () => { out.textContent = c.format ? c.format(Number(input.value)) : input.value; };
+      const show = () => {
+        const t = c.format ? c.format(Number(input.value)) : input.value;
+        if (out.textContent === t) return;
+        out.textContent = t;
+        input.setAttribute('aria-valuetext', t);
+      };
       input.addEventListener('pointerdown', () => { held = true; });
       for (const ev of ['pointerup', 'pointercancel', 'blur']) input.addEventListener(ev, () => { held = false; });
       input.addEventListener('input', () => { c.set(Number(input.value)); show(); });
@@ -51,7 +57,8 @@ export function bindControl(c: Control): { node: HTMLElement; refresh(): void } 
         b.addEventListener('click', a.run);
         return b;
       }));
-      return { node: el('div', { class: 'ctl' }, ...(c.label ? [el('span', { class: 'lab' }, c.label)] : []), row), refresh() {} };
+      if (c.label) { row.setAttribute('role', 'group'); row.setAttribute('aria-labelledby', `${id}-label`); }
+      return { node: el('div', { class: 'ctl' }, ...(c.label ? [el('span', { class: 'lab', id: `${id}-label` }, c.label)] : []), row), refresh() {} };
     }
     case 'readout': {
       const v = el('dd', { id });

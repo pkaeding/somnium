@@ -29,6 +29,8 @@ export class SurfaceLayer implements Layer {
   readonly object = new THREE.Group();
   /** Height of the hills on the horizon; 1 is the usual. */
   hills = 1;
+  /** Standing at sea: dark water instead of land. */
+  sea = false;
   private readonly air;
   private readonly ground;
   constructor() {
@@ -83,7 +85,7 @@ export class SurfaceLayer implements Layer {
     let ground: GroundLook;
     if (s.site.kind === 'body') {
       air = AIR[s.site.body];
-      ground = GROUND[s.site.body] ?? { color: [0.2, 0.18, 0.16], rough: 0.05 };
+      ground = this.sea ? { color: [0.03, 0.055, 0.09], rough: 0 } : GROUND[s.site.body] ?? { color: [0.2, 0.18, 0.16], rough: 0.05 };
     } else {
       const c = exoSystem(s.site.system).sky;
       air = { zenith: [c[0] * 0.6, c[1] * 0.6, c[2] * 0.7], horizon: c, dusk: [c[0] * 1.6, c[1], c[2] * 0.7], amount: 1 };

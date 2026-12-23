@@ -49,7 +49,7 @@ function sunPatch(app: App) {
 function chart(app: App): void {
   const v = app.viewId;
   if (v === 'moon') app.chart({ title: 'Both views, laid over the same stars', alt: 'The Moon as seen from Berlin and from Cape Town at the same moment, against the same stars. The two discs are more than a degree apart', height: 230, lift: true, draw: (c) => drawPatch(c, moonPatch(app)) });
-  else if (v === 'sun') app.chart({ title: `Venus crossing the Sun, 3 June 1769. Orange: ${VARDO.name}. Blue: ${TAHITI.name}`, alt: 'The path of Venus across the Sun in 1769 from Norway and from Tahiti: two nearly parallel lines a small gap apart', height: 230, lift: true, draw: (c) => drawPatch(c, sunPatch(app)) });
+  else if (v === 'sun') app.chart({ title: 'Venus crossing, 1769. Orange: Norway. Blue: Tahiti', alt: 'The path of Venus across the Sun in 1769 from Norway and from Tahiti: two nearly parallel lines a small gap apart', height: 230, lift: true, draw: (c) => drawPatch(c, sunPatch(app)) });
   else if (v === 'light') app.chart({ title: 'Jupiter’s distance, and Io’s lateness', alt: 'Graph over 400 days. As Earth moves away from Jupiter, the eclipses of its moon Io fall up to 16 minutes behind, then catch up again', height: 210, lift: true,
     draw: (c) => drawRecord(c, { from: 0, to: 400, cursor: Math.max(0, Math.min(400, (app.engine.clock.ms - start) / DAY)), ticks: [0, 100, 200, 300, 400], tick: (t) => (t ? `${t} days` : 'nearest'), rows: [
       { name: 'Distance to Jupiter', color: '#8fc7ff', value: (t) => jupiterGap(start + t * DAY) * KM_PER_AU, say: million }, { name: 'Io’s eclipses run late by', color: ONE, value: (t) => late(start + t * DAY, start), say: (m) => `${m.toFixed(1)} minutes` }] }) });

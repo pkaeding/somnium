@@ -31,6 +31,9 @@ import { HuntLayer } from './hunt';
 import { LineupLayer } from './lineup';
 import { RipplesLayer } from './ripples';
 import { StageLayer } from './stage';
+import { PulsarLayer } from './pulsar';
+import { EndingLayer } from './ending';
+import { DarkNightLayer } from './darknight';
 import { WebLayer } from './web';
 import { WhatIfLayer } from './whatif';
 import { CometLayer } from './comet';
@@ -83,6 +86,8 @@ export class Engine {
   readonly made = new MadeLayer();
   readonly marks = new MarkLayer();
   readonly collision = new CollisionLayer();
+  /** Someone has asked their computer for less movement: go straight to places instead of flying. */
+  readonly calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /** How far out the camera may go, AU. */
   maxDist = MAX_DIST;
   readonly skyline = new SkylineLayer();
@@ -92,6 +97,9 @@ export class Engine {
   readonly ripples: RipplesLayer;
   readonly stage: StageLayer;
   readonly web: WebLayer;
+  readonly ending: EndingLayer;
+  readonly pulsar: PulsarLayer;
+  readonly darkNight: DarkNightLayer;
   readonly whatIf: WhatIfLayer;
   readonly life: LifeLayer;
   readonly satellites: SatelliteLayer;
@@ -154,6 +162,9 @@ export class Engine {
     this.ripples = this.layer(new RipplesLayer());
     this.stage = this.layer(new StageLayer(quality));
     this.web = this.layer(new WebLayer(quality));
+    this.ending = this.layer(new EndingLayer(quality));
+    this.pulsar = this.layer(new PulsarLayer());
+    this.darkNight = this.layer(new DarkNightLayer());
     this.whatIf = this.layer(new WhatIfLayer(quality));
     this.life = this.layer(new LifeLayer(quality));
     this.satellites = this.layer(new SatelliteLayer());
@@ -181,6 +192,10 @@ export class Engine {
     this.renderer.setSize(p.clientWidth, p.clientHeight, false);
   }
   get width(): number { return this.canvas.parentElement!.clientWidth; }
+  /** A phone held sideways: the text goes beside the sky, not below it. The style sheet uses the same limits. */
+  get sideways(): boolean { return this.height <= 500 && this.width >= 600; }
+  /** Room for the menu, the sky and the text side by side. */
+  get roomy(): boolean { return this.width > 900 && !this.sideways; }
   get height(): number { return this.canvas.parentElement!.clientHeight; }
 
   start(): void {
@@ -251,7 +266,7 @@ export class Engine {
     this.view = view;
     this.deepSky.settled = false; // until it has looked at the new view
     this.syncVisited();
-    if (opts.instant) {
+    if (opts.instant || this.calm) {
       this.trip = null;
       this.siteFade = 1;
       return;
@@ -314,8 +329,9 @@ export class Engine {
   }
   /** Where the inset sits, in CSS pixels from the bottom left. The UI frames the same rectangle. */
   insetRect(): { x: number; y: number; w: number; h: number } {
-    // Bottom left, under the list of questions, clear of the subject. Top right on narrow screens.
-    if (this.width <= 900) { const s = Math.round(Math.min(150, this.width * 0.4)); return { x: this.width - s - 8, y: this.height - s - 44, w: s, h: s }; }
+    // Bottom left, under the list of questions, clear of the subject. Top right on narrow screens, below the menu and its own caption.
+    if (this.sideways) return { x: 8, y: 92, w: 110, h: 110 };
+    if (this.width <= 900) { const s = Math.round(Math.min(150, this.width * 0.4)); return { x: this.width - s - 8, y: this.height - s - 112, w: s, h: s }; }
     const s = Math.round(Math.max(170, Math.min(300, this.height - 590)));
     return { x: 16, y: 16, w: s, h: s };
   }

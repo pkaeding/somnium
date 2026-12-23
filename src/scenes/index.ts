@@ -13,6 +13,10 @@ import { madeOf } from './made';
 import { collision } from './collision';
 import { radio } from './radio';
 import { cultures } from './cultures';
+import { darkNight } from './darknight';
+import { sailing } from './sailing';
+import { ending } from './ending';
+import { pulsars } from './pulsars';
 import { dayLength } from './daylength';
 import { dream } from './dream';
 import { fallIn } from './fall';
@@ -43,9 +47,9 @@ export const SECTIONS: readonly { name: string; scenes: readonly SceneDef[] }[] 
   { name: 'The solar system', scenes: [solarSystem, orbitalPlanes, sizes, retrograde, skyMars, skyPluto, comets, sling, voyager] },
   { name: 'Sun, Moon and Earth', scenes: [solarEclipse, lunarEclipse, moonPhases, moonFace, moonrise, dream, origin, tides, dayLength, seasons] },
   { name: 'The night sky', scenes: [nightSky, birthday, seasonsSky, visibleStars, milkyWayBand, perseids, aurora, satellites, cultures, poleStarScene, starDrift, whatIf] },
-  { name: 'Stars and black holes', scenes: [neighbourhood, life, skyExoplanet, hunt, fallIn, ripples] },
-  { name: 'Galaxies and beyond', scenes: [grandTour, localGroup, collision, lightTime, expansion, oldest] },
+  { name: 'Stars and black holes', scenes: [neighbourhood, life, skyExoplanet, hunt, pulsars, fallIn, ripples] },
+  { name: 'Galaxies and beyond', scenes: [grandTour, localGroup, collision, lightTime, expansion, darkNight, oldest, ending] },
   { name: 'How we know', scenes: [ladder, parallax, starlight, skylight, telescope] },
-  { name: 'Space and life on Earth', scenes: [chicxulub, asteroids, iceAges, coldSnap, solarStorms, stardust, madeOf, radio] },
+  { name: 'Space and life on Earth', scenes: [sailing, chicxulub, asteroids, iceAges, coldSnap, solarStorms, stardust, madeOf, radio] },
 ];
 export const SCENES: readonly SceneDef[] = SECTIONS.flatMap((s) => s.scenes);

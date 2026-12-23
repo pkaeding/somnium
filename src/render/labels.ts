@@ -15,7 +15,7 @@ export interface Label {
 }
 interface Slot { el: HTMLElement; key: string; onPick?: () => void }
 
-/** DOM labels over the canvas: crisp, selectable by keyboard, and readable by tests. */
+/** DOM labels over the canvas: crisp, clickable, and readable by tests. */
 export class LabelLayer {
   private readonly slots: Slot[] = [];
   private readonly v = new THREE.Vector3();
@@ -58,7 +58,9 @@ export class LabelLayer {
     let s = this.slots[i];
     if (!s) {
       const el = document.createElement('button');
+      // Not reachable by keyboard: they come and go as the sky moves. "Fly to" finds the same things.
       el.tabIndex = -1;
+      el.addEventListener('mousedown', (e) => e.preventDefault());
       s = { el, key: '' };
       const slot = s;
       el.addEventListener('click', () => slot.onPick?.());
