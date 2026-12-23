@@ -7,6 +7,8 @@ import { ORDER, skyMaterial, STAR_LOOK, STAR_SPRITE, v3 } from './util';
 /** Catalogue stars. Brightness is worked out from the viewer's real position, so any vantage point is right. */
 export class StarLayer implements Layer {
   readonly object: THREE.Points<THREE.BufferGeometry, THREE.ShaderMaterial>;
+  /** Flicker from moving air: 0 is none, 1 is an ordinary night. */
+  twinkle = 0;
 
   constructor(private readonly cat: StarCatalog, quality: Quality) {
     // Sorted brightest first, so a prefix is a sensible reduced set.
@@ -21,8 +23,9 @@ export class StarLayer implements Layer {
     for (let i = 0; i < n; i++) color.set(kelvinToRgb(bvToKelvin(cat.bv[i]!)), i * 3);
     g.setAttribute('color', new THREE.BufferAttribute(color, 3));
     this.object = new THREE.Points(g, skyMaterial({
-      uniforms: { uEye: { value: new THREE.Vector3() }, uLimit: { value: 6.5 }, uScale: { value: 1 }, uAway: { value: 0 }, uHide: { value: new THREE.Vector4(0, 0, 0, 0) }, uYears: { value: 0 } },
+      uniforms: { uEye: { value: new THREE.Vector3() }, uLimit: { value: 6.5 }, uScale: { value: 1 }, uAway: { value: 0 }, uHide: { value: new THREE.Vector4(0, 0, 0, 0) }, uYears: { value: 0 }, uTwinkle: { value: 0 }, uT: { value: 0 }, uUp: { value: new THREE.Vector3(0, 1, 0) } },
       vertexShader: /* glsl */ `
+        uniform float uTwinkle, uT; uniform vec3 uUp;
         attribute float absMag; attribute vec3 color, vel;
         uniform vec3 uEye; uniform vec4 uHide; uniform float uLimit, uScale, uAway, uYears;
         varying vec4 vColor; varying float vSize;
@@ -37,6 +40,12 @@ export class StarLayer implements Layer {
           if (unknown) look.y *= 1.0 - uAway;
           if (d < 0.004 || distance(pos, uHide.xyz) < uHide.w) look.y = 0.0; // drawn as a sphere instead
           vSize = look.x; vColor = vec4(mix(vec3(1.0), color, 0.8), look.y);
+          if (uTwinkle > 0.0) {
+            // Each colour takes its own way through the air, so low stars flash red and blue.
+            float up = max(dot(rel / d, uUp), 0.03), deep = min(0.5, 0.13 * pow(1.0 / up, 1.4)) * uTwinkle, own = fract(absMag * 37.7 + position.x * 9.1) * 40.0; vec3 wave = vec3(0.0);
+            for (int k = 0; k < 5; k++) { float w = 11.0 * pow(1.47, float(k)); wave += sin(uT * w + own * float(k + 1) + vec3(0.0, 0.5, 1.0) * 2.2 * smoothstep(0.7, 0.1, up) + 4.0 * sin(uT * 0.7 + own + float(k))) / 2.2; }
+            vec3 g = exp(deep * wave); float mean = dot(g, vec3(0.333)); vColor.rgb *= mix(vec3(1.0), g / mean, 0.8); vColor.a *= min(1.6, mean); vSize = look.x *= clamp(pow(mean, 0.4), 0.6, 1.5);
+          }
           gl_PointSize = look.x;
           gl_Position = look.y <= 0.0 ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * vec4(mat3(viewMatrix) * (rel / d), 1.0);
         }`,
@@ -66,6 +75,9 @@ export class StarLayer implements Layer {
     u.uLimit!.value = f.limitMag;
     u.uScale!.value = f.pixelRatio;
     u.uYears!.value = this.cat.years;
+    u.uTwinkle!.value = f.site ? this.twinkle : 0;
+    u.uT!.value = f.t % 1000;
+    if (f.site) (u.uUp!.value as THREE.Vector3).set(...f.site.state.up);
     // Fainter stars have no velocity on file. Leave them out rather than show them standing still.
     this.object.geometry.setDrawRange(0, this.cat.years === 0 ? Infinity : this.cat.velocity.length / 3);
     // Stars with no measured distance would hang in front of you forever; let them go as you leave.

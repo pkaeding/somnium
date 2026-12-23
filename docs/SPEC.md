@@ -87,6 +87,10 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Could we push an asteroid out of the way? | `move-an-asteroid` | Choose the rock, the craft and the warning, and see whether it misses. Includes the DART test |
 | How did a small telescope move the Earth? | `galileo` | Look through Galileo's glass on his own nights, with his own words, then compare two schemes for Venus |
 | Where does space begin? | `edge-of-space` | Climb from the ground to the Space Station, see the air cut through, and throw something into orbit |
+| How do you weigh a planet? | `weigh-a-planet` | Slide a guess until a ring keeps step with a moon; then the Sun, then the black hole at the middle of the galaxy |
+| What is dark matter? | `dark-matter` | A galaxy flies apart without it; see the halo, and two clusters after a crash |
+| Why do stars twinkle? | `why-stars-twinkle` | Sirius low and high, and a star in a telescope with and without the air's blur |
+| What did the night sky look like to the dinosaurs? | `dinosaur-sky` | Other stars over a herd, and the Sun's way round the galaxy |
 | What are the lighthouses of the sky? | `pulsars` | A spinning star whose beams may or may not cross Earth; hear five of them at true speed; the fourteen-pulsar map on the Voyager record |
 | How will it all end? | `the-end` | One slider from today to a 1 with 106 zeros: the last stars, dead embers, black holes shrinking away, the dark |
 | How did people cross oceans by the stars? | `star-sailing` | Sail from Tahiti to Hawaiʻi: the pole star, the Southern Cross, the star overhead, and the 32 houses of the star compass |

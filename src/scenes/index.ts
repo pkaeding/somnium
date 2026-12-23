@@ -1,3 +1,7 @@
+import { weighing } from './weigh';
+import { darkMatter } from './darkmatter';
+import { twinkle } from './twinkle';
+import { dinoSky } from './dinosky';
 import { asteroids } from './asteroids';
 import { solarStorms } from './storms';
 import { birthday } from './birthday';
@@ -58,11 +62,11 @@ import type { SceneDef } from './types';
 export const SECTIONS: readonly { name: string; scenes: readonly SceneDef[] }[] = [
   { name: 'The solar system', scenes: [solarSystem, orbitalPlanes, sizes, grapefruit, roundness, retrograde, skyMars, skyPluto, comets, oceans] },
   { name: 'Sun, Moon and Earth', scenes: [sunNow, solarEclipse, lunarEclipse, moonPhases, moonFace, moonrise, dream, origin, tides, dayLength, sundial, seasons] },
-  { name: 'The night sky', scenes: [nightSky, birthday, seasonsSky, visibleStars, milkyWayBand, perseids, aurora, satellites, cultures, poleStarScene, starDrift, whatIf] },
-  { name: 'Stars and black holes', scenes: [neighbourhood, life, skyExoplanet, hunt, neighbours, pulsars, fallIn, ripples] },
-  { name: 'Galaxies and beyond', scenes: [grandTour, localGroup, collision, lightTime, expansion, darkNight, oldest, ending] },
-  { name: 'How we know', scenes: [ladder, parallax, starlight, skylight, galileo, telescope, earthscope] },
+  { name: 'The night sky', scenes: [nightSky, birthday, seasonsSky, visibleStars, milkyWayBand, perseids, aurora, satellites, cultures, poleStarScene, twinkle, whatIf] },
+  { name: 'Stars and black holes', scenes: [neighbourhood, starDrift, life, skyExoplanet, hunt, neighbours, pulsars, fallIn, ripples] },
+  { name: 'Galaxies and beyond', scenes: [grandTour, darkMatter, localGroup, collision, lightTime, expansion, darkNight, oldest, ending] },
+  { name: 'How we know', scenes: [ladder, parallax, weighing, starlight, skylight, galileo, telescope, earthscope] },
   { name: 'Journeys', scenes: [edge, apollo, marsLife, sling, voyager] },
-  { name: 'Space and life on Earth', scenes: [sailing, chicxulub, asteroids, deflect, iceAges, coldSnap, solarStorms, stardust, madeOf, radio] },
+  { name: 'Space and life on Earth', scenes: [sailing, dinoSky, chicxulub, asteroids, deflect, iceAges, coldSnap, solarStorms, stardust, madeOf, radio] },
 ];
 export const SCENES: readonly SceneDef[] = SECTIONS.flatMap((s) => s.scenes);

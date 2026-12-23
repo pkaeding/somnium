@@ -232,6 +232,10 @@ export class App {
     e.rock.looks = [];
     e.sunFace.visible = false;
     e.airView.mode = 'none';
+    e.motes.sets = [];
+    e.seeing.visible = false;
+    e.dinos.show = 'none';
+    e.stars.twinkle = 0;
     e.darkNight.visible = false;
     Object.assign(e.whatIf, { swap: null, rings: false, another: false });
     hush();
