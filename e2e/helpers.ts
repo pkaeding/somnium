@@ -46,10 +46,10 @@ export class Sky {
   read(id: string) { return this.page.locator(`#ctl-${id}`); }
   label(text: string) { return this.page.locator('.label:not([hidden])', { hasText: new RegExp(`^${text}$`) }); }
   ms(): Promise<number> { return this.page.evaluate(() => window.__somnium.engine.clock.ms); }
-  /** Share of canvas pixels that are not black, from a real screenshot without panels or labels. */
-  async litShare(): Promise<number> {
+  /** Share of canvas pixels that are not black, from a real screenshot without panels or labels. Kept at `path` if given. */
+  async litShare(path?: string): Promise<number> {
     const style = '.panel, #labels { visibility: hidden !important; }';
-    const png = (await this.page.locator('#sky').screenshot({ style })).toString('base64');
+    const png = (await this.page.locator('#sky').screenshot({ style, path })).toString('base64');
     return this.page.evaluate(async (b64) => {
       const img = new Image();
       img.src = `data:image/png;base64,${b64}`;

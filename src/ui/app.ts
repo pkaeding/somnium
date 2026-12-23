@@ -135,7 +135,7 @@ export class App {
     const url = `${location.origin}${location.pathname}${location.search}#${q}`;
     try {
       await navigator.clipboard.writeText(url);
-      this.toast('Link to this view copied.');
+      this.toast(this.scene!.linkNote ?? 'Link to this view copied.');
     } catch {
       history.replaceState(null, '', `#${q}`);
       this.toast('The browser blocked copying, so the link is in the address bar instead.');
@@ -147,6 +147,7 @@ export class App {
     if (!v) return;
     this.viewId = v.id;
     v.go(this, instant);
+    if (this.scene!.perView) this.buildControls(this.scene!);
     this.refresh();
   }
   formatDate(ms = this.engine.clock.ms): string {
@@ -208,6 +209,9 @@ export class App {
     e.collision.visible = false;
     e.hunt.world = null;
     e.ripples.pair = null;
+    e.stage.balls = [];
+    e.web.visible = false;
+    Object.assign(e.whatIf, { swap: null, rings: false, another: false });
     hush();
     e.blackHoles.falling = false;
     e.blackHoles.turn = 0;
@@ -281,14 +285,17 @@ export class App {
       b.addEventListener('click', () => this.showView(v.id));
       return b;
     }));
-    const bound = s.controls(this).map(bindControl);
-    this.$('#controls').replaceChildren(...bound.map((b) => b.node));
-    this.refreshers = bound.map((b) => b.refresh);
+    this.buildControls(s);
     const i = SCENES.indexOf(s);
     const next = SCENES[(i + 1) % SCENES.length]!;
     const nb = this.$('#next') as HTMLButtonElement;
     nb.textContent = `Next: ${next.title}`;
     nb.onclick = () => this.load(next.id);
+  }
+  private buildControls(s: SceneDef): void {
+    const bound = s.controls(this).map(bindControl);
+    this.$('#controls').replaceChildren(...bound.map((b) => b.node));
+    this.refreshers = bound.map((b) => b.refresh);
   }
 
   // ---- time bar ----

@@ -7,7 +7,11 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 460 unit tests (6 s), 97 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 477 unit tests (6 s), 101 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Your birthday sky (`core/birthday.ts`, `scenes/birthday.ts`). The date is never stored or put in the address. A copied link does carry it, and says so (`linkNote`). New control type: `date`.
+- If the sky were different (`core/whatif.ts`, `render/whatif.ts`, `scenes/whatif.ts`). `makeRings` and `placeRings` in `render/bodies.ts` now serve Saturn and anything else.
+- The oldest light (`core/seeds.ts`, `render/web.ts`, `scenes/oldest.ts`). The sky is NASA’s measured map (`scripts/sky/oldest.py`). The growing web moves points by first-order theory in the vertex shader, so any age is instant.
+- The lengthening day (`core/daylength.ts`, `render/stage.ts`, `scenes/daylength.ts`). `StageLayer` sets out any planets as a diagram: give it `balls`. A scene with `perView: true` gets its controls built afresh for each view.
 - The list of scenes is in seven folding sections, one open at a time, set by `SECTIONS` in `scenes/index.ts`. Every scene must be in exactly one.
 - Ripples in space (`core/ripples.ts`, `render/ripples.ts`, `ui/play.ts`, `scenes/ripples.ts`). The approach is the standard first-order inspiral, then the merged hole’s own note. The Earth view shows and plays the real 2015 recording. Sound only ever starts from a click.
 - Stealing speed (`core/sling.ts`, `scenes/sling.ts`). Aim past Jupiter from Voyager 2’s real approach. Jupiter alone pulls during the pass and the Sun alone afterwards; Voyager’s own aim then reaches Saturn within 0.05 AU, which the tests check.

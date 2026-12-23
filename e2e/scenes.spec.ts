@@ -13,8 +13,7 @@ for (let part = 0; part < PARTS; part++) test(`every view of every scene draws s
   for (const { s, v } of all.filter((_, i) => i % PARTS === part)) {
     await sky.load(s.id, v);
     await expect(page.locator('#question')).not.toBeEmpty();
-    expect(await sky.litShare(), `${s.id}:${v}`).toBeGreaterThan(0.0001);
-    await page.screenshot({ path: `screenshots/${s.id}--${v}.png` });
+    expect(await sky.litShare(`screenshots/${s.id}--${v}.png`), `${s.id}:${v}`).toBeGreaterThan(0.0001);
   }
 });
 

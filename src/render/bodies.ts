@@ -283,6 +283,52 @@ export function shownRadius(b: BodyInfo, enlarge: number): number {
 /** Moons are hidden when planets are drawn hugely bigger than life; there is no honest place to put them. */
 export const moonsHidden = (enlarge: number): boolean => enlarge > 100;
 
+/** Saturn's rings, or the same around anything else. */
+export function makeRings(): THREE.Mesh<THREE.RingGeometry, THREE.ShaderMaterial> {
+  const [inner, outer] = [RING_IN, RING_OUT];
+  const m = new THREE.Mesh(new THREE.RingGeometry(inner * 0.998, outer * 1.002, 160, 1), new THREE.ShaderMaterial({
+    transparent: true, side: THREE.DoubleSide, depthWrite: false,
+    uniforms: { uMap: { value: texture('2k_saturn_ring_alpha.png') }, uSun: { value: new THREE.Vector3() }, uC: { value: new THREE.Vector4() }, uN: { value: new THREE.Vector3() } },
+    vertexShader: /* glsl */ `
+      #include <common>
+      #include <logdepthbuf_pars_vertex>
+      varying vec2 vAt; varying vec3 vPos;
+      void main() { vAt = position.xy; vec4 w = modelMatrix * vec4(position, 1.0); vPos = w.xyz; gl_Position = projectionMatrix * viewMatrix * w;
+      #include <logdepthbuf_vertex>
+      }`,
+    fragmentShader: /* glsl */ `
+      #include <common>
+      #include <logdepthbuf_pars_fragment>
+      varying vec2 vAt; varying vec3 vPos; uniform sampler2D uMap; uniform vec3 uSun, uN; uniform vec4 uC;
+      void main() {
+        #include <logdepthbuf_fragment>
+        // Measured here, not between corners: up close the straight edges of the triangles would show.
+        float vR = length(vAt);
+        if (vR > ${outer.toFixed(5)}) discard;
+        vec4 t = texture2D(uMap, vec2((vR - ${inner.toFixed(5)}) / ${(outer - inner).toFixed(5)}, 0.5));
+        vec3 l = normalize(uSun - vPos), q = uC.xyz - vPos;
+        float along = dot(q, l), miss = length(q - l * along);
+        float shade = along > 0.0 ? smoothstep(uC.w * 0.985, uC.w * 1.01, miss) : 1.0;
+        bool lit = dot(uN, l) * dot(uN, -vPos) > 0.0;
+        gl_FragColor = vec4(t.rgb * (0.04 + shade * (lit ? 1.0 : 0.35)), t.a);
+        #include <colorspace_fragment>
+      }`,
+  }));
+  m.frustumCulled = false;
+  m.renderOrder = ORDER.transparent;
+  m.matrixAutoUpdate = false;
+  return m;
+}
+/** Set rings round a ball of radius `r` km at `at`, in its equator, lit from `sun` and shadowed by the ball. */
+export function placeRings(m: ReturnType<typeof makeRings>, s: Spin, at: THREE.Vector3, r: number, sun: THREE.Vector3): void {
+  m.matrix.makeBasis(v3(s.prime), v3(cross(s.pole, s.prime)), v3(s.pole)).scale(new THREE.Vector3(r, r, r)).setPosition(at);
+  m.matrixWorldNeedsUpdate = true;
+  const u = m.material.uniforms;
+  (u.uSun!.value as THREE.Vector3).copy(sun);
+  (u.uC!.value as THREE.Vector4).set(at.x, at.y, at.z, r);
+  (u.uN!.value as THREE.Vector3).copy(v3(s.pole));
+}
+
 export class BodyLayer implements Layer {
   readonly object = new THREE.Group();
   readonly globes = new Map<BodyId, THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>>();
@@ -300,41 +346,8 @@ export class BodyLayer implements Layer {
       this.globes.set(b.id, m);
       this.object.add(m);
     });
-    this.ring = this.makeRing();
+    this.ring = makeRings();
     this.object.add(this.ring, this.glare, this.dots.object);
-  }
-
-  private makeRing(): THREE.Mesh<THREE.RingGeometry, THREE.ShaderMaterial> {
-    const [inner, outer] = [RING_IN, RING_OUT];
-    const m = new THREE.Mesh(new THREE.RingGeometry(inner, outer, 160, 1), new THREE.ShaderMaterial({
-      transparent: true, side: THREE.DoubleSide, depthWrite: false,
-      uniforms: { uMap: { value: texture('2k_saturn_ring_alpha.png') }, uSun: { value: new THREE.Vector3() }, uC: { value: new THREE.Vector4() }, uN: { value: new THREE.Vector3() } },
-      vertexShader: /* glsl */ `
-        #include <common>
-        #include <logdepthbuf_pars_vertex>
-        varying float vR; varying vec3 vPos;
-        void main() { vR = length(position.xy); vec4 w = modelMatrix * vec4(position, 1.0); vPos = w.xyz; gl_Position = projectionMatrix * viewMatrix * w;
-        #include <logdepthbuf_vertex>
-        }`,
-      fragmentShader: /* glsl */ `
-        #include <common>
-        #include <logdepthbuf_pars_fragment>
-        varying float vR; varying vec3 vPos; uniform sampler2D uMap; uniform vec3 uSun, uN; uniform vec4 uC;
-        void main() {
-          #include <logdepthbuf_fragment>
-          vec4 t = texture2D(uMap, vec2((vR - ${inner.toFixed(5)}) / ${(outer - inner).toFixed(5)}, 0.5));
-          vec3 l = normalize(uSun - vPos), q = uC.xyz - vPos;
-          float along = dot(q, l), miss = length(q - l * along);
-          float shade = along > 0.0 ? smoothstep(uC.w * 0.985, uC.w * 1.01, miss) : 1.0;
-          bool lit = dot(uN, l) * dot(uN, -vPos) > 0.0;
-          gl_FragColor = vec4(t.rgb * (0.04 + shade * (lit ? 1.0 : 0.35)), t.a);
-          #include <colorspace_fragment>
-        }`,
-    }));
-    m.frustumCulled = false;
-    m.renderOrder = ORDER.transparent;
-    m.matrixAutoUpdate = false;
-    return m;
   }
 
   update(f: Frame): void {
@@ -398,12 +411,7 @@ export class BodyLayer implements Layer {
     if (this.ring.visible) {
       const s = f.spin.get('saturn')!;
       const rp = toRender(f.pos.get('saturn')!, f.eye);
-      this.ring.matrix.makeBasis(v3(s.prime), v3(cross(s.pole, s.prime)), v3(s.pole)).scale(new THREE.Vector3(satR, satR, satR)).setPosition(rp);
-      this.ring.matrixWorldNeedsUpdate = true;
-      const u = this.ring.material.uniforms;
-      (u.uSun!.value as THREE.Vector3).copy(sun);
-      (u.uC!.value as THREE.Vector4).set(rp.x, rp.y, rp.z, satR);
-      (u.uN!.value as THREE.Vector3).copy(v3(s.pole));
+      placeRings(this.ring, s, rp, satR, sun);
       const su = sat.material.uniforms;
       (su.uRing!.value as THREE.Vector4).set(...s.pole, satR);
       (su.uRingAt!.value as THREE.Vector3).copy(rp);

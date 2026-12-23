@@ -38,6 +38,13 @@ export function bindControl(c: Control): { node: HTMLElement; refresh(): void } 
       refresh();
       return { node: el('div', { class: 'ctl ctl-choice' }, el('label', { for: id }, c.label), s), refresh };
     }
+    case 'date': {
+      const input = el('input', { type: 'date', id, min: c.min, max: c.max });
+      input.addEventListener('change', () => { if (input.value) c.set(input.value); });
+      const refresh = () => { if (document.activeElement !== input) input.value = c.get(); };
+      refresh();
+      return { node: el('div', { class: 'ctl ctl-choice' }, el('label', { for: id }, c.label), input), refresh };
+    }
     case 'buttons': {
       const row = el('div', { class: 'row' }, ...c.actions.map((a) => {
         const b = el('button', { type: 'button', id: `${id}-${a.id}` }, a.label);

@@ -1,16 +1,19 @@
 import { asteroids } from './asteroids';
 import { solarStorms } from './storms';
+import { birthday } from './birthday';
 import { chicxulub } from './chicxulub';
 import { coldSnap, iceAges } from './iceage';
 import { comets } from './comets';
 import { localGroup } from './localgroup';
 import { skylight } from './skylight';
+import { oldest } from './oldest';
 import { origin } from './origin';
 import { stardust } from './stardust';
 import { madeOf } from './made';
 import { collision } from './collision';
 import { radio } from './radio';
 import { cultures } from './cultures';
+import { dayLength } from './daylength';
 import { dream } from './dream';
 import { fallIn } from './fall';
 import { hunt } from './hunt';
@@ -32,15 +35,16 @@ import { nightSky, perseids, seasonsSky, skyExoplanet, skyMars, skyPluto } from 
 import { lunarEclipse, moonFace, orbitalPlanes, solarEclipse, solarSystem } from './solar';
 import { sizes } from './sizes';
 import { tides } from './tides';
+import { whatIf } from './whatif';
 import type { SceneDef } from './types';
 
 /** The list, section by section. "Next" follows the same order. */
 export const SECTIONS: readonly { name: string; scenes: readonly SceneDef[] }[] = [
   { name: 'The solar system', scenes: [solarSystem, orbitalPlanes, sizes, retrograde, skyMars, skyPluto, comets, sling, voyager] },
-  { name: 'Sun, Moon and Earth', scenes: [solarEclipse, lunarEclipse, moonPhases, moonFace, moonrise, dream, origin, tides, seasons] },
-  { name: 'The night sky', scenes: [nightSky, seasonsSky, visibleStars, milkyWayBand, perseids, aurora, satellites, cultures, poleStarScene, starDrift] },
+  { name: 'Sun, Moon and Earth', scenes: [solarEclipse, lunarEclipse, moonPhases, moonFace, moonrise, dream, origin, tides, dayLength, seasons] },
+  { name: 'The night sky', scenes: [nightSky, birthday, seasonsSky, visibleStars, milkyWayBand, perseids, aurora, satellites, cultures, poleStarScene, starDrift, whatIf] },
   { name: 'Stars and black holes', scenes: [neighbourhood, life, skyExoplanet, hunt, fallIn, ripples] },
-  { name: 'Galaxies and beyond', scenes: [grandTour, localGroup, collision, lightTime, expansion] },
+  { name: 'Galaxies and beyond', scenes: [grandTour, localGroup, collision, lightTime, expansion, oldest] },
   { name: 'How we know', scenes: [ladder, parallax, starlight, skylight, telescope] },
   { name: 'Space and life on Earth', scenes: [chicxulub, asteroids, iceAges, coldSnap, solarStorms, stardust, madeOf, radio] },
 ];

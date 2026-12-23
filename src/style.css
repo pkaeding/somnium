@@ -17,7 +17,7 @@ button:hover { border-color: var(--ink); }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 input[type='range'] { accent-color: var(--amber); width: 100%; margin: 0; }
 input[type='checkbox'] { accent-color: var(--amber); width: 16px; height: 16px; margin: 0; }
-select, input[type='datetime-local'] { background: #151726; border: 1px solid var(--rule); border-radius: 4px; padding: 4px 8px; }
+select, input[type='datetime-local'], input[type='date'] { background: #151726; border: 1px solid var(--rule); border-radius: 4px; padding: 4px 8px; }
 .panel { position: absolute; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
 
 #menu { left: 16px; top: 16px; width: 212px; max-height: calc(100% - 32px); display: flex; flex-direction: column; }
