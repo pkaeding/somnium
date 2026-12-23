@@ -7,7 +7,7 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 570 unit tests (6 s), 125 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 601 unit tests (6 s), 133 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
 - How big is a light-year? (`core/grapefruit.ts`, `scenes/grapefruit.ts`). One scale for sizes and distances; one metre of the model is 1e6 km on the stage. The map view uses the city in the time bar.
 - Shadows and sundials (`core/sundial.ts`, `render/sundial.ts`, `scenes/sundial.ts`). The shadow is worked out, not rendered. Cities now have a time zone (`tz`). The paper pattern is an SVG made in the page. Within 15° of the equator the dial has a raised edge, and there is no pattern.
 - Oceans under the ice (`core/oceans.ts`, `render/oceans.ts`, `scenes/oceans.ts`). South is up on Enceladus so that the spray rises.
@@ -24,6 +24,10 @@ Working notes so a fresh context can pick up. Newest state first.
 - Dark matter (`core/darkmatter.ts`, `render/motes.ts`, `scenes/darkmatter.ts`). A model galaxy fitted to measured speeds; each star is moved by the pull.
 - Why stars twinkle (`core/seeing.ts`, `render/seeing.ts`, `scenes/twinkle.ts`). Star images worked out from wrinkled air by Fourier transform.
 - The dinosaurs' night sky (`core/dinosky.ts`, `render/dinos.ts`, `scenes/dinosky.ts`). Invented stars, real ages, day length and Moon distance.
+- Measuring the Earth (`core/eratosthenes.ts`, `scenes/eratosthenes.ts`). The flat rival is fitted to two sticks, then fails on the third.
+- The moon that erupts (`core/io.ts`, `scenes/io.ts`). The 1:2:4 beat is tested against the real positions of the moons.
+- How fast are you moving? (`core/moving.ts`, `scenes/moving.ts`). Real directions; the coils are squeezed along their length.
+- Where planets came from (`core/accrete.ts`, `scenes/accrete.ts`). A toy model with rules of thumb; same roll, same planets.
 - Spinning stars (`core/pulsars.ts`, `render/pulsar.ts`, `scenes/pulsars.ts`). Sounds are made from each star’s measured beat. The Voyager map uses the engraved numbers.
 - How it all ends (`core/ending.ts`, `render/ending.ts`, `scenes/ending.ts`). The slider gives each chapter equal room; `logAt` and `placeOf` convert.
 - Sailing by the stars (`core/sailing.ts`, `scenes/sailing.ts`). `engine.surface.sea` gives dark water in place of land.

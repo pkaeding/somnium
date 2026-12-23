@@ -13,7 +13,7 @@ export const STAGE_AT = LINEUP_AT;
 export const STAGE_KM = BODY.earth.radiusKm;
 export const onStage = (p: Vec3): Vec3 => add(STAGE_AT, scale(p, kmToAu(STAGE_KM)));
 /** A ball at a place on the stage. Lengths in Earth radii. */
-export interface Ball { id: BodyId; pos: Vec3; r: number; spin: Spin; /** Where its light comes from. */ sun: Vec3; ambient?: number }
+export interface Ball { id: BodyId; pos: Vec3; r: number; spin: Spin; /** Where its light comes from. */ sun: Vec3; ambient?: number; /** Pulled out along x by this much, and in the other ways to match. */ long?: number }
 
 /** Planets, moons and a Sun set out as a diagram, wherever a scene wants them. */
 export class StageLayer implements Layer {
@@ -36,6 +36,7 @@ export class StageLayer implements Layer {
       m.visible = true;
       const r = b.r * STAGE_KM;
       spinMatrix(b.spin, m.matrix).scale(new THREE.Vector3(r, r, r)).setPosition(toRender(onStage(b.pos), f.eye));
+      if (b.long) { const at = toRender(onStage(b.pos), f.eye), k = 1 / Math.sqrt(b.long); m.matrix.setPosition(0, 0, 0).premultiply(new THREE.Matrix4().makeScale(b.long, k, k)).setPosition(at); }
       m.matrixWorldNeedsUpdate = true;
       const u = m.material.uniforms;
       if (u.uTime) u.uTime.value = f.t;

@@ -1,3 +1,11 @@
+import { rainbow } from './rainbow';
+import { lagrange } from './lagrange';
+import { starBirth } from './starbirth';
+import { hidden } from './hidden';
+import { measureEarth } from './eratosthenes';
+import { io } from './io';
+import { moving } from './moving';
+import { planetBirth } from './accrete';
 import { weighing } from './weigh';
 import { darkMatter } from './darkmatter';
 import { twinkle } from './twinkle';
@@ -60,13 +68,13 @@ import type { SceneDef } from './types';
 
 /** The list, section by section. "Next" follows the same order. */
 export const SECTIONS: readonly { name: string; scenes: readonly SceneDef[] }[] = [
-  { name: 'The solar system', scenes: [solarSystem, orbitalPlanes, sizes, grapefruit, roundness, retrograde, skyMars, skyPluto, comets, oceans] },
+  { name: 'The solar system', scenes: [solarSystem, orbitalPlanes, sizes, grapefruit, roundness, retrograde, skyMars, skyPluto, comets, oceans, io, planetBirth] },
   { name: 'Sun, Moon and Earth', scenes: [sunNow, solarEclipse, lunarEclipse, moonPhases, moonFace, moonrise, dream, origin, tides, dayLength, sundial, seasons] },
   { name: 'The night sky', scenes: [nightSky, birthday, seasonsSky, visibleStars, milkyWayBand, perseids, aurora, satellites, cultures, poleStarScene, twinkle, whatIf] },
-  { name: 'Stars and black holes', scenes: [neighbourhood, starDrift, life, skyExoplanet, hunt, neighbours, pulsars, fallIn, ripples] },
+  { name: 'Stars and black holes', scenes: [neighbourhood, starDrift, starBirth, life, skyExoplanet, hunt, neighbours, pulsars, fallIn, ripples] },
   { name: 'Galaxies and beyond', scenes: [grandTour, darkMatter, localGroup, collision, lightTime, expansion, darkNight, oldest, ending] },
-  { name: 'How we know', scenes: [ladder, parallax, weighing, starlight, skylight, galileo, telescope, earthscope] },
-  { name: 'Journeys', scenes: [edge, apollo, marsLife, sling, voyager] },
-  { name: 'Space and life on Earth', scenes: [sailing, dinoSky, chicxulub, asteroids, deflect, iceAges, coldSnap, solarStorms, stardust, madeOf, radio] },
+  { name: 'How we know', scenes: [ladder, measureEarth, parallax, weighing, hidden, starlight, skylight, galileo, telescope, earthscope] },
+  { name: 'Journeys', scenes: [moving, lagrange, edge, apollo, marsLife, sling, voyager] },
+  { name: 'Space and life on Earth', scenes: [sailing, rainbow, dinoSky, chicxulub, asteroids, deflect, iceAges, coldSnap, solarStorms, stardust, madeOf, radio] },
 ];
 export const SCENES: readonly SceneDef[] = SECTIONS.flatMap((s) => s.scenes);

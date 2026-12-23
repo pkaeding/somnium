@@ -4,7 +4,7 @@ import { STAGE_AT, STAGE_KM } from './stage';
 import { ORDER, skyMaterial, toRender } from './util';
 
 /** A crowd of dots on the stage, all of one kind. `at` holds x, y, z for each in stage units; change it in place to move them. */
-export interface Motes { at: Float32Array; color: string; /** Pixels across, on a screen 700 pixels high (or wide, if that is less). */ px: number; alpha: number }
+export interface Motes { at: Float32Array; color: string; /** Pixels across, on a screen 700 pixels high (or wide, if that is less). */ px: number; alpha: number; /** Draw only the first so many. */ count?: number }
 type Crowd = THREE.Points<THREE.BufferGeometry, THREE.ShaderMaterial>;
 
 /** Thousands of glowing dots that a scene moves about. */
@@ -33,6 +33,7 @@ export class MotesLayer implements Layer {
       if (c && c.geometry.getAttribute('position').array !== s.at) { this.drop(i, false); c = undefined; }
       if (!c) { c = this.crowds[i] = this.crowd(s.at); this.object.add(c); }
       c.geometry.getAttribute('position').needsUpdate = true;
+      c.geometry.setDrawRange(0, s.count ?? Infinity);
       const u = c.material.uniforms;
       (u.uFrom!.value as THREE.Vector3).copy(from);
       (u.uColor!.value as THREE.Color).set(s.color);

@@ -18,6 +18,7 @@ test('A light-year: walk past the planets, then see the model round your own cit
   await sky.slide('years', 9);
   await expect(sky.read('reach')).toContainText('passed Sirius');
   await page.locator('#place').selectOption({ label: 'Tokyo' });
+  await sky.frames(3); // The flight starts on the next frame. Before that everything still looks settled.
   await sky.settle();
   await expect(sky.label('The Sun, in Tokyo')).toBeVisible();
 });

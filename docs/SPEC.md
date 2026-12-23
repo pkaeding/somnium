@@ -91,6 +91,14 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | What is dark matter? | `dark-matter` | A galaxy flies apart without it; see the halo, and two clusters after a crash |
 | Why do stars twinkle? | `why-stars-twinkle` | Sirius low and high, and a star in a telescope with and without the air's blur |
 | What did the night sky look like to the dinosaurs? | `dinosaur-sky` | Other stars over a herd, and the Sun's way round the galaxy |
+| How can you measure the Earth with a stick? | `measure-the-earth` | Two shadows give the size; a third rules out a flat Earth; then use your own |
+| Why is Io covered in volcanoes? | `why-io-erupts` | Three moons in a 1:2:4 beat, and Io stretched and heated each lap |
+| How fast are you moving right now? | `how-fast-are-you-moving` | Against the Earth's middle, the Sun, the galaxy and the oldest light |
+| Where did the planets come from? | `where-planets-came-from` | Grow planets from a disc, roll again, and compare with ours |
+| What makes a rainbow? | `rainbow` | Lower the Sun to raise the bow, send light through a drop, and see the ring that ice makes |
+| Where do you park a space telescope? | `where-to-park-a-telescope` | Webb's loop to scale, and a rock let go at each of the five places |
+| How is a star born? | `how-stars-are-born` | A cloud falls in and breaks into stars, or is too warm to; then the Eagle Nebula |
+| How do you find a planet nobody has seen? | `finding-a-hidden-planet` | Hunt for Neptune by its pull on Uranus, then weigh the case for Planet Nine |
 | What are the lighthouses of the sky? | `pulsars` | A spinning star whose beams may or may not cross Earth; hear five of them at true speed; the fourteen-pulsar map on the Voyager record |
 | How will it all end? | `the-end` | One slider from today to a 1 with 106 zeros: the last stars, dead embers, black holes shrinking away, the dark |
 | How did people cross oceans by the stars? | `star-sailing` | Sail from Tahiti to Hawaiʻi: the pole star, the Southern Cross, the star overhead, and the 32 houses of the star compass |
