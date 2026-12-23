@@ -17,6 +17,10 @@ import { darkNight } from './darknight';
 import { sailing } from './sailing';
 import { ending } from './ending';
 import { pulsars } from './pulsars';
+import { grapefruit } from './grapefruit';
+import { sundial } from './sundial';
+import { oceans } from './oceans';
+import { earthscope } from './earthscope';
 import { dayLength } from './daylength';
 import { dream } from './dream';
 import { fallIn } from './fall';
@@ -44,12 +48,12 @@ import type { SceneDef } from './types';
 
 /** The list, section by section. "Next" follows the same order. */
 export const SECTIONS: readonly { name: string; scenes: readonly SceneDef[] }[] = [
-  { name: 'The solar system', scenes: [solarSystem, orbitalPlanes, sizes, retrograde, skyMars, skyPluto, comets, sling, voyager] },
-  { name: 'Sun, Moon and Earth', scenes: [solarEclipse, lunarEclipse, moonPhases, moonFace, moonrise, dream, origin, tides, dayLength, seasons] },
+  { name: 'The solar system', scenes: [solarSystem, orbitalPlanes, sizes, grapefruit, retrograde, skyMars, skyPluto, comets, oceans, sling, voyager] },
+  { name: 'Sun, Moon and Earth', scenes: [solarEclipse, lunarEclipse, moonPhases, moonFace, moonrise, dream, origin, tides, dayLength, sundial, seasons] },
   { name: 'The night sky', scenes: [nightSky, birthday, seasonsSky, visibleStars, milkyWayBand, perseids, aurora, satellites, cultures, poleStarScene, starDrift, whatIf] },
   { name: 'Stars and black holes', scenes: [neighbourhood, life, skyExoplanet, hunt, pulsars, fallIn, ripples] },
   { name: 'Galaxies and beyond', scenes: [grandTour, localGroup, collision, lightTime, expansion, darkNight, oldest, ending] },
-  { name: 'How we know', scenes: [ladder, parallax, starlight, skylight, telescope] },
+  { name: 'How we know', scenes: [ladder, parallax, starlight, skylight, telescope, earthscope] },
   { name: 'Space and life on Earth', scenes: [sailing, chicxulub, asteroids, iceAges, coldSnap, solarStorms, stardust, madeOf, radio] },
 ];
 export const SCENES: readonly SceneDef[] = SECTIONS.flatMap((s) => s.scenes);

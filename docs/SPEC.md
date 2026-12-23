@@ -75,6 +75,10 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | What would I see through a telescope? | `telescope` | Ten targets through eyes, binoculars and two telescopes, at true field of view; the middle at life size; as eye or camera; where and when to look |
 | What are the northern lights? | `aurora` | Under the curtains in Tromsø; the ring from space; what your own city would need; as a camera or as eyes see it |
 | Why is the night sky dark? | `dark-night` | See farther step by step through an endless, ageless universe until the sky is all star; then the real sky, and how far short it falls |
+| If the Sun were a grapefruit, how far is the next star? | `light-year` | Walk past planets the size of seeds, then see the model on a map round your own city, with light creeping outward |
+| Why do a sundial and a clock disagree? | `sundial` | A working dial for your city, the three reasons it differs from the clock, the Sun's figure of eight, and a pattern to print |
+| What is under the ice of Europa and Enceladus? | `ocean-moons` | Cut both moons open, send a probe to the sea floor, and ride with Cassini through the spray |
+| How do you photograph a black hole? | `earth-telescope` | Link dishes across the turning Earth and watch the picture come into focus from its pieces |
 | What are the lighthouses of the sky? | `pulsars` | A spinning star whose beams may or may not cross Earth; hear five of them at true speed; the fourteen-pulsar map on the Voyager record |
 | How will it all end? | `the-end` | One slider from today to a 1 with 106 zeros: the last stars, dead embers, black holes shrinking away, the dark |
 | How did people cross oceans by the stars? | `star-sailing` | Sail from Tahiti to Hawaiʻi: the pole star, the Southern Cross, the star overhead, and the 32 houses of the star compass |

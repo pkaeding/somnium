@@ -7,7 +7,11 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 494 unit tests (6 s), 109 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 517 unit tests (6 s), 113 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- How big is a light-year? (`core/grapefruit.ts`, `scenes/grapefruit.ts`). One scale for sizes and distances; one metre of the model is 1e6 km on the stage. The map view uses the city in the time bar.
+- Shadows and sundials (`core/sundial.ts`, `render/sundial.ts`, `scenes/sundial.ts`). The shadow is worked out, not rendered. Cities now have a time zone (`tz`). The paper pattern is an SVG made in the page. Within 15° of the equator the dial has a raised edge, and there is no pattern.
+- Oceans under the ice (`core/oceans.ts`, `render/oceans.ts`, `scenes/oceans.ts`). South is up on Enceladus so that the spray rises.
+- An Earth-sized telescope (`core/earthscope.ts`, `scenes/earthscope.ts`). `Imager` really rebuilds the picture from the pieces, a round a frame. The source is a made-up ring of the measured size.
 - Spinning stars (`core/pulsars.ts`, `render/pulsar.ts`, `scenes/pulsars.ts`). Sounds are made from each star’s measured beat. The Voyager map uses the engraved numbers.
 - How it all ends (`core/ending.ts`, `render/ending.ts`, `scenes/ending.ts`). The slider gives each chapter equal room; `logAt` and `placeOf` convert.
 - Sailing by the stars (`core/sailing.ts`, `scenes/sailing.ts`). `engine.surface.sea` gives dark water in place of land.

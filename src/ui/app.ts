@@ -227,6 +227,8 @@ export class App {
     e.web.visible = false;
     e.ending.visible = false;
     e.pulsar.visible = false;
+    Object.assign(e.oceans, { moon: null, cut: true, spray: false });
+    e.sundial.visible = false;
     e.darkNight.visible = false;
     Object.assign(e.whatIf, { swap: null, rings: false, another: false });
     hush();

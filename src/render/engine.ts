@@ -32,6 +32,8 @@ import { LineupLayer } from './lineup';
 import { RipplesLayer } from './ripples';
 import { StageLayer } from './stage';
 import { PulsarLayer } from './pulsar';
+import { OceansLayer } from './oceans';
+import { SundialLayer } from './sundial';
 import { EndingLayer } from './ending';
 import { DarkNightLayer } from './darknight';
 import { WebLayer } from './web';
@@ -99,6 +101,8 @@ export class Engine {
   readonly web: WebLayer;
   readonly ending: EndingLayer;
   readonly pulsar: PulsarLayer;
+  readonly oceans: OceansLayer;
+  readonly sundial: SundialLayer;
   readonly darkNight: DarkNightLayer;
   readonly whatIf: WhatIfLayer;
   readonly life: LifeLayer;
@@ -164,6 +168,8 @@ export class Engine {
     this.web = this.layer(new WebLayer(quality));
     this.ending = this.layer(new EndingLayer(quality));
     this.pulsar = this.layer(new PulsarLayer());
+    this.oceans = this.layer(new OceansLayer(quality));
+    this.sundial = this.layer(new SundialLayer());
     this.darkNight = this.layer(new DarkNightLayer());
     this.whatIf = this.layer(new WhatIfLayer(quality));
     this.life = this.layer(new LifeLayer(quality));
