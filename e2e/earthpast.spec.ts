@@ -54,5 +54,4 @@ test('Earth’s past is put away when another scene opens', async ({ sky, page }
   await sky.load('ice-ages');
   await sky.load('solar-system');
   expect(await page.evaluate(() => window.__somnium.engine.oldEarth.object.visible)).toBe(false);
-  await expect(page.locator('#questions h2')).toHaveText(['More to explore', 'Space and life on Earth']);
 });

@@ -6,6 +6,7 @@ test('deep links, the question list and Next all load scenes', async ({ sky, pag
   await page.locator('#next').click();
   await expect(page.locator('#question')).toContainText('Pluto');
   expect(page.url()).toContain('scene=sky-pluto');
+  await page.locator('#questions summary', { hasText: 'Sun, Moon and Earth' }).click();
   await page.locator('#questions button', { hasText: 'Lunar eclipse' }).click();
   await expect(page.locator('#question')).toContainText('lunar eclipse');
 });

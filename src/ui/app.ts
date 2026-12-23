@@ -9,7 +9,7 @@ import { BODY } from '../data/bodies';
 import { DEFAULT_OPTIONS, type Frame, type Options } from '../render/frame';
 import type { Engine, Inset } from '../render/engine';
 import { MAX_DIST } from '../render/engine';
-import { SCENES } from '../scenes';
+import { SCENES, SECTIONS } from '../scenes';
 import type { SceneDef } from '../scenes/types';
 import { decodeView, encodeView } from '../core/link';
 import { worldToRaDec } from '../core/frames';
@@ -233,7 +233,9 @@ export class App {
     this.root.classList.remove('card-hidden', 'menu-open');
     for (const b of this.root.querySelectorAll<HTMLElement>('#questions button')) {
       b.setAttribute('aria-current', String(b.dataset.scene === s.id));
-      if (b.dataset.scene === s.id) b.scrollIntoView({ block: 'nearest' });
+      if (b.dataset.scene !== s.id) continue;
+      b.closest('details')!.open = true;
+      b.scrollIntoView({ block: 'nearest' });
     }
   }
   fromHash(instant: boolean): void {
@@ -253,15 +255,16 @@ export class App {
 
   private buildList(): void {
     const list = this.$('#questions');
-    let last = '';
-    for (const s of SCENES) {
-      const group = s.q === null ? s.group ?? 'More to explore' : '';
-      if (group !== last) list.append(el('li', {}, el('h2', {}, (last = group))));
-      const b = el('button', { type: 'button' }, s.title);
-      b.dataset.scene = s.id;
-      b.title = s.question;
-      b.addEventListener('click', () => this.load(s.id));
-      list.append(el('li', {}, b));
+    for (const { name, scenes } of SECTIONS) {
+      const items = scenes.map((s) => {
+        const b = el('button', { type: 'button' }, s.title);
+        b.dataset.scene = s.id;
+        b.title = s.question;
+        b.addEventListener('click', () => this.load(s.id));
+        return el('li', {}, b);
+      });
+      // Sharing a name means that opening one section closes the others.
+      list.append(el('details', { name: 'sections' }, el('summary', {}, el('h2', {}, name)), el('ol', {}, ...items)));
     }
   }
   private buildCard(s: SceneDef): void {

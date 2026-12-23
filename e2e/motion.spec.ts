@@ -2,9 +2,12 @@ import { expect, test, type Sky } from './helpers';
 
 const num = async (sky: Sky, id: string) => parseFloat((await sky.read(id).textContent())!.replace(/^\D*/, ''));
 
-test('the extra scenes have their own heading in the list', async ({ sky, page }) => {
+test('the list is in sections, one open at a time, and follows the scene', async ({ sky, page }) => {
   await sky.open();
-  await expect(page.locator('#questions h2')).toHaveText(['More to explore', 'Space and life on Earth']);
+  const open = page.locator('#questions details[open] h2');
+  await expect(open).toHaveText(['The solar system']);
+  await page.locator('#questions summary', { hasText: 'Sun, Moon and Earth' }).click();
+  await expect(open).toHaveText(['Sun, Moon and Earth']);
   await page.locator('#questions button', { hasText: 'Moon phases' }).click();
   await expect(page.locator('#question')).toHaveText('Why does the Moon change shape?');
   // The list makes room for the inset, and keeps the current entry in sight.
@@ -13,6 +16,10 @@ test('the extra scenes have their own heading in the list', async ({ sky, page }
   const [menu, inset, entry] = await Promise.all(['#menu', '#inset', '#questions button[aria-current=true]'].map(async (s) => (await page.locator(s).boundingBox())!));
   expect(menu!.y + menu!.height).toBeLessThan(inset!.y);
   expect(entry!.y + entry!.height).toBeLessThanOrEqual(menu!.y + menu!.height + 1);
+  // Arriving some other way opens the right section too.
+  await sky.load('ripples');
+  await expect(open).toHaveText(['Stars and black holes']);
+  await expect(page.locator('#questions button[aria-current=true]')).toBeInViewport();
 });
 
 test('Moon phases: the slider runs from new to full, and a half moon is far from the shadow', async ({ sky, page }) => {

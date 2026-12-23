@@ -74,7 +74,7 @@ const bright = (pc: number): string => {
 };
 
 export const stardust: SceneDef = {
-  id: 'stardust', q: null, group: 'Space and life on Earth', title: 'Exploded stars', question: 'Has an exploding star ever touched Earth?',
+  id: 'stardust', q: null, title: 'Exploded stars', question: 'Has an exploding star ever touched Earth?',
   answer: [
     'Yes, more than once. There is iron on the floor of the Pacific that was made in stars and thrown out when they exploded. It is a special kind, iron-60, that fades away in a few million years, so none is left from when Earth formed. What we find must have arrived since.',
     'It lies in layers about 2 to 3 million and 6 to 7 million years old. The stars were probably 150 to 500 light-years away: close enough to dust us, too far to do us clear harm.',

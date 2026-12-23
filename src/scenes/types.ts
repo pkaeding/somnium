@@ -11,10 +11,8 @@ export type Control =
 
 export interface SceneDef {
   id: string;
-  /** Position in the spec's question list, or null for extras. */
+  /** Position in the spec's question list, or null for extras. The list's own order is in index.ts. */
   q: number | null;
-  /** Heading in the list for an extra, if not the usual one. */
-  group?: string;
   /** Short name for the list. */
   title: string;
   question: string;

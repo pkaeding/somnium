@@ -35,7 +35,7 @@ const happening = (t: number): string =>
   t < 3.2e8 ? 'Light returns, but the cold lingers' : 'The sky clears. Warm centuries follow, from the gases let out of the rock. Three in four species are gone';
 
 export const chicxulub: SceneDef = {
-  id: 'chicxulub', q: null, group: 'Space and life on Earth', title: 'The day the dinosaurs died', question: 'What did the asteroid do to Earth?',
+  id: 'chicxulub', q: null, title: 'The day the dinosaurs died', question: 'What did the asteroid do to Earth?',
   answer: [
     'It ended a world in an afternoon. About 66 million years ago an asteroid some 10 to 15 km wide hit the shallow sea where Mexico’s Yucatán coast is now. It dug a crater about 180 km across in minutes.',
     'The blast alone did not kill the dinosaurs. The dark did. The rock there was rich in sulphur, and the haze that rose from it, with dust and soot, shut out the Sun round the whole planet. Computer models give almost two years too dark for plants to grow, and cooling of up to about 15 degrees.',

@@ -7,7 +7,8 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 458 unit tests (6 s), 97 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 460 unit tests (6 s), 97 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- The list of scenes is in seven folding sections, one open at a time, set by `SECTIONS` in `scenes/index.ts`. Every scene must be in exactly one.
 - Ripples in space (`core/ripples.ts`, `render/ripples.ts`, `ui/play.ts`, `scenes/ripples.ts`). The approach is the standard first-order inspiral, then the merged hole’s own note. The Earth view shows and plays the real 2015 recording. Sound only ever starts from a click.
 - Stealing speed (`core/sling.ts`, `scenes/sling.ts`). Aim past Jupiter from Voyager 2’s real approach. Jupiter alone pulls during the pass and the Sun alone afterwards; Voyager’s own aim then reaches Saturn within 0.05 AU, which the tests check.
 - Finding hidden worlds (`core/hunt.ts`, `render/hunt.ts`, `ui/readings.ts`, `scenes/hunt.ts`). Dips and wobbles from real sizes, masses and orbits; “found” follows Kepler’s rule of three crossings and 7.1 times the noise. The noise is simulated and the page says so.
@@ -40,7 +41,7 @@ Working notes so a fresh context can pick up. Newest state first.
 - Size line-up scene (`core/lineup.ts`, `render/lineup.ts`, `scenes/sizes.ts`).
 - Search box (`core/find.ts`, `ui/search.ts`) and exact-view links (`core/link.ts`).
 - 26 deep-sky objects, two black holes with real light bending, 15-stop tour (`data/deepsky.ts`, `render/deepsky.ts`, `render/blackhole.ts`).
-- Motion scenes under "More to explore": Moon phases, seasons, retrograde, pole star, star drift, light time (`src/scenes/motion.ts`, `src/render/lines.ts`).
+- Motion scenes: Moon phases, seasons, retrograde, pole star, star drift, light time (`src/scenes/motion.ts`, `src/render/lines.ts`).
 - Contact-sheet review of every view at 1280x800 and a phone check.
 
 ## Known limits

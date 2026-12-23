@@ -68,7 +68,7 @@ const bars = (app: App): void => app.chart({ title: 'Who made what', alt: 'Bars 
   draw: (c) => drawShares(c, ELEMENTS.map((e, i) => ({ name: e.name, shares: e.shares, lit: only < 0 || i === only })), SOURCES.map((s) => s.color), SOURCES.map((s) => (s.id === 'rare' ? 'Neutron stars, rare blasts' : s.name))) });
 
 export const madeOf: SceneDef = {
-  id: 'made-of', q: null, group: 'Space and life on Earth', title: 'What you are made of', question: 'Are we really made of stardust?',
+  id: 'made-of', q: null, title: 'What you are made of', question: 'Are we really made of stardust?',
   answer: [
     'Yes, all but the hydrogen. By weight, about nine tenths of you was made inside stars or as they exploded, and most of that in heavy stars that lived fast and blew up.',
     'The hydrogen is older still. It has been here since the first minutes of the universe. It is so light that it is only a tenth of your weight, but count atoms instead and it is most of you.',

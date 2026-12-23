@@ -29,7 +29,7 @@ const bombs = (m: number): string => { const b = energyJ({ km: m / 1000, speed: 
 const rocks = (app: App) => app.engine.asteroids;
 
 export const asteroids: SceneDef = {
-  id: 'asteroids', q: null, group: 'Space and life on Earth', title: 'Asteroids near us', question: 'Could an asteroid hit us again?',
+  id: 'asteroids', q: null, title: 'Asteroids near us', question: 'Could an asteroid hit us again?',
   answer: [
     'Yes, one day. But nothing big is known to be on its way. Every dot here is a real asteroid roughly a kilometre wide or more whose path comes near ours. Orange ones cross Earth’s distance from the Sun.',
     'Crossing is not hitting. Space is huge and Earth is tiny, and most of these paths pass above or below ours. The dots are drawn enormously too big, and the background stars are left out so that every dot is an asteroid.',

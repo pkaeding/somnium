@@ -44,7 +44,7 @@ const near = (showLetters: boolean) => (a: App, instant: boolean): void => {
 const text = (n: number): string => (n < 100 ? String(Math.round(n)) : Number(n.toPrecision(2)).toLocaleString('en-US'));
 
 export const radio: SceneDef = {
-  id: 'radio', q: null, group: 'Space and life on Earth', title: 'Is anybody out there?', question: 'Could anyone out there hear us?',
+  id: 'radio', q: null, title: 'Is anybody out there?', question: 'Could anyone out there hear us?',
   answer: [
     'Only our nearest neighbours, and only if they listen very hard. Television and radar began to leak into space in the 1930s. The oldest of those signals has now gone about 90 light-years and passed more than 6,000 stars.',
     'That sounds a lot. In the galaxy it is a speck: only one star in about 30 million has been reached.',

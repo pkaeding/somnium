@@ -34,9 +34,14 @@ import { sizes } from './sizes';
 import { tides } from './tides';
 import type { SceneDef } from './types';
 
-export const SCENES: readonly SceneDef[] = [
-  solarSystem, orbitalPlanes, solarEclipse, lunarEclipse, moonFace, seasonsSky, nightSky, perseids,
-  skyMars, skyPluto, skyExoplanet, visibleStars, neighbourhood, milkyWayBand, grandTour,
-  dream, moonPhases, moonrise, origin, seasons, retrograde, poleStarScene, cultures, starlight, skylight, telescope, comets, aurora, satellites, tides, starDrift, ladder, parallax, lightTime, life, hunt, fallIn, ripples, sling, voyager, sizes, localGroup, collision, expansion,
-  chicxulub, asteroids, iceAges, coldSnap, solarStorms, stardust, madeOf, radio,
+/** The list, section by section. "Next" follows the same order. */
+export const SECTIONS: readonly { name: string; scenes: readonly SceneDef[] }[] = [
+  { name: 'The solar system', scenes: [solarSystem, orbitalPlanes, sizes, retrograde, skyMars, skyPluto, comets, sling, voyager] },
+  { name: 'Sun, Moon and Earth', scenes: [solarEclipse, lunarEclipse, moonPhases, moonFace, moonrise, dream, origin, tides, seasons] },
+  { name: 'The night sky', scenes: [nightSky, seasonsSky, visibleStars, milkyWayBand, perseids, aurora, satellites, cultures, poleStarScene, starDrift] },
+  { name: 'Stars and black holes', scenes: [neighbourhood, life, skyExoplanet, hunt, fallIn, ripples] },
+  { name: 'Galaxies and beyond', scenes: [grandTour, localGroup, collision, lightTime, expansion] },
+  { name: 'How we know', scenes: [ladder, parallax, starlight, skylight, telescope] },
+  { name: 'Space and life on Earth', scenes: [chicxulub, asteroids, iceAges, coldSnap, solarStorms, stardust, madeOf, radio] },
 ];
+export const SCENES: readonly SceneDef[] = SECTIONS.flatMap((s) => s.scenes);

@@ -55,7 +55,7 @@ const record = (app: App): void => {
 const redraw = (app: App, key: string, draw: (a: App) => void): void => { if (data && key !== drawn) { drawn = key; draw(app); } };
 
 export const iceAges: SceneDef = {
-  id: 'ice-ages', q: null, group: 'Space and life on Earth', title: 'The ice ages', question: 'Why do ice ages come and go?',
+  id: 'ice-ages', q: null, title: 'The ice ages', question: 'Why do ice ages come and go?',
   answer: [
     'Because Earth’s path and lean keep changing, very slowly, as the Moon and the other planets tug on us. The orbit goes from nearly round to slightly oval. The axis nods between about 22 and 24.5 degrees, and wobbles like a top.',
     'None of this changes the year’s total sunlight much. It changes where and when the light falls. What matters most is summer in the far north, where there is land for ice to sit on. If summers are too weak to melt last winter’s snow, it piles up year on year, for thousands of years.',
@@ -124,7 +124,7 @@ const when = (y: number): string =>
   y > WARM ? 'The Younger Dryas: back into the cold, for some 1,200 years' : y > 11300 ? 'It ends in a rush, warming by around 10 degrees in a lifetime or less' : 'The steady warm times that all of farming and history belong to';
 
 export const coldSnap: SceneDef = {
-  id: 'younger-dryas', q: null, group: 'Space and life on Earth', title: 'The last cold snap', question: 'Did a comet bring back the ice age?',
+  id: 'younger-dryas', q: null, title: 'The last cold snap', question: 'Did a comet bring back the ice age?',
   answer: [
     'Probably not, though the idea is famous. As the last ice age was ending, some 12,900 years ago, the warming suddenly went into reverse round the North Atlantic. The cold lasted about 1,200 years and ended even faster than it began. It is named the Younger Dryas, after an Arctic flower whose leaves turn up in mud from that time.',
     'Most researchers think the cause was here on Earth: meltwater upsetting the ocean’s currents. A small group argues that pieces of a comet struck or burst in the air. Pick each idea below to see the case for it and against it.',

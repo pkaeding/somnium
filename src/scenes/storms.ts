@@ -49,7 +49,7 @@ const record = (app: App): void => app.chart({ title: 'Stormy years', alt: 'Grap
   ] }) });
 
 export const solarStorms: SceneDef = {
-  id: 'solar-storms', q: null, group: 'Space and life on Earth', title: 'Storms from the Sun', question: 'Could a solar storm switch off the lights?',
+  id: 'solar-storms', q: null, title: 'Storms from the Sun', question: 'Could a solar storm switch off the lights?',
   answer: [
     'It has happened. In March 1989 a solar storm blacked out the Canadian province of Quebec within two minutes, and it took hours to bring the power back.',
     'Now and then the Sun hurls out a billion tonnes or more of its own gas, threaded with magnetism. If the cloud comes our way it shakes Earth’s magnetic field, and that drives electric currents through the ground and into long power lines.',

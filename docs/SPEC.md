@@ -45,7 +45,7 @@ science behind it, and an e2e test that the scene loads and its control works.
 | Q14 | What part of the galaxy is the cloudy stripe? | `milky-way-band` | Dust on/off, fly from the ground to outside the disc |
 | Q15 | What else is cool to see? | `grand-tour` | Stops at real places across the galaxy |
 
-### More to explore: how things move
+### Beyond the first questions: how things move
 Extra scenes, listed under their own heading (`q: null`), held to the same criteria.
 
 | Question | Scene id | The thing you can play with |
