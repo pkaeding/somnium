@@ -83,6 +83,10 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | How many other civilisations might be out there? | `how-many-neighbours` | Set your own guesses in Drake's sum and see the galaxy fill or empty |
 | How do you get to the Moon? | `to-the-moon` | Ride with Apollo 11 there and back, then aim a shot of your own |
 | Why are planets round, and asteroids lumpy? | `round-worlds` | Grow a rock until it turns into a ball, look at real worlds, then spin one until it bulges |
+| What is the Sun doing right now? | `sun-now` | Watch spots come and go through 25 cycles, switch to ultraviolet, then cut the Sun open |
+| Could we push an asteroid out of the way? | `move-an-asteroid` | Choose the rock, the craft and the warning, and see whether it misses. Includes the DART test |
+| How did a small telescope move the Earth? | `galileo` | Look through Galileo's glass on his own nights, with his own words, then compare two schemes for Venus |
+| Where does space begin? | `edge-of-space` | Climb from the ground to the Space Station, see the air cut through, and throw something into orbit |
 | What are the lighthouses of the sky? | `pulsars` | A spinning star whose beams may or may not cross Earth; hear five of them at true speed; the fourteen-pulsar map on the Voyager record |
 | How will it all end? | `the-end` | One slider from today to a 1 with 106 zeros: the last stars, dead embers, black holes shrinking away, the dark |
 | How did people cross oceans by the stars? | `star-sailing` | Sail from Tahiti to Hawaiʻi: the pole star, the Southern Cross, the star overhead, and the 32 houses of the star compass |

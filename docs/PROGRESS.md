@@ -7,7 +7,7 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 537 unit tests (6 s), 117 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 555 unit tests (6 s), 121 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
 - How big is a light-year? (`core/grapefruit.ts`, `scenes/grapefruit.ts`). One scale for sizes and distances; one metre of the model is 1e6 km on the stage. The map view uses the city in the time bar.
 - Shadows and sundials (`core/sundial.ts`, `render/sundial.ts`, `scenes/sundial.ts`). The shadow is worked out, not rendered. Cities now have a time zone (`tz`). The paper pattern is an SVG made in the page. Within 15° of the equator the dial has a raised edge, and there is no pattern.
 - Oceans under the ice (`core/oceans.ts`, `render/oceans.ts`, `scenes/oceans.ts`). South is up on Enceladus so that the spray rises.
@@ -16,6 +16,10 @@ Working notes so a fresh context can pick up. Newest state first.
 - How many neighbours (`core/drake.ts`, `scenes/drake.ts`). Four sliders, dots on the galaxy, and a ring at the even-chance distance of the nearest.
 - To the Moon (`core/apollo.ts`, `scenes/apollo.ts`). `leg` shoots backwards or forwards from low Moon orbit until it meets the Earth at the logged time and height. `shoot` is the visitor's own shot. New menu section, Journeys.
 - Why worlds are round (`core/roundness.ts`, `render/rock.ts`, `scenes/roundness.ts`). `RockLayer` draws one world from lump to ball; squash is Maclaurin's.
+- The Sun now (`core/suncycle.ts`, `render/sunface.ts`, `scenes/sunnow.ts`). Real highs and lows of 25 cycles; invented spots, the same ones each time. The cutaway is worked out per pixel.
+- Moving an asteroid (`core/deflect.ts`, `scenes/deflect.ts`). Two real Kepler paths compared, then a flyby bent by Earth. `RockLayer` now draws several rocks.
+- What Galileo saw (`core/galileo.ts`, `scenes/galileo.ts`). A test checks the moons against his notes, night by night.
+- Where space begins (`core/edge.ts`, `render/airview.ts`, `scenes/edge.ts`). Standard atmosphere, one-bounce scattering for the climb, and a side view to scale.
 - Spinning stars (`core/pulsars.ts`, `render/pulsar.ts`, `scenes/pulsars.ts`). Sounds are made from each star’s measured beat. The Voyager map uses the engraved numbers.
 - How it all ends (`core/ending.ts`, `render/ending.ts`, `scenes/ending.ts`). The slider gives each chapter equal room; `logAt` and `placeOf` convert.
 - Sailing by the stars (`core/sailing.ts`, `scenes/sailing.ts`). `engine.surface.sea` gives dark water in place of land.

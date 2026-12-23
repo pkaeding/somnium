@@ -4,13 +4,13 @@ import type { Frame, Layer, Quality } from './frame';
 import { STAGE_AT, STAGE_KM } from './stage';
 import { NOISE, ORDER, toRender } from './util';
 
-export interface RockLook { /** Half-lengths of the axes, stage units; the middle one is the axis it spins on. */ axes: Vec3; /** Share of the radius by which it is out of true. */ lump: number; seed: number; color: string; /** Faint stripes that show it turning. */ stripes?: boolean; /** Angle turned, radians. */ turn: number }
+export interface RockLook { /** Half-lengths of the axes, stage units; the middle one is the axis it spins on. */ axes: Vec3; /** Share of the radius by which it is out of true. */ lump: number; seed: number; color: string; /** Faint stripes that show it turning. */ stripes?: boolean; /** Angle turned, radians. */ turn: number; /** Where on the stage, and how much bigger than one unit. */ at?: Vec3; size?: number }
 /** One world on the stage, from a lump to a ball. */
 export class RockLayer implements Layer {
   readonly object = new THREE.Group();
-  look: RockLook | null = null;
+  looks: RockLook[] = [];
   sun: Vec3 = [0.6, 0.45, 0.7];
-  private mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null = null;
+  private readonly meshes: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>[] = [];
   constructor(private readonly quality: Quality) {}
   private build() {
     const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, { low: 40, medium: 64, high: 110 }[this.quality]), new THREE.ShaderMaterial({
@@ -36,7 +36,7 @@ export class RockLayer implements Layer {
         void main() {
           vec3 n = normalize(position), t = normalize(cross(n, abs(n.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0))), b = cross(n, t), p = shape(n);
           const float e = 0.012;
-          vN = mat3(modelMatrix) * normalize(cross(shape(normalize(n + t * e)) - p, shape(normalize(n + b * e)) - p)); if (dot(vN, mat3(modelMatrix) * n) < 0.0) vN = -vN;
+          vN = normalize(mat3(modelMatrix) * normalize(cross(shape(normalize(n + t * e)) - p, shape(normalize(n + b * e)) - p))); if (dot(vN, mat3(modelMatrix) * n) < 0.0) vN = -vN;
           vP = n; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
           #include <logdepthbuf_vertex>
         }`,
@@ -60,10 +60,15 @@ export class RockLayer implements Layer {
     return m;
   }
   update(f: Frame): void {
-    this.object.visible = this.look !== null;
-    if (!this.look) return;
-    const m = (this.mesh ??= this.build()), u = m.material.uniforms, l = this.look;
-    this.object.position.copy(toRender(STAGE_AT, f.eye)); this.object.scale.setScalar(STAGE_KM); m.rotation.y = l.turn;
+    this.object.visible = this.looks.length > 0;
+    if (!this.object.visible) return;
+    this.object.position.copy(toRender(STAGE_AT, f.eye)); this.object.scale.setScalar(STAGE_KM);
+    this.meshes.forEach((m, i) => { m.visible = i < this.looks.length; });
+    this.looks.forEach((l, i) => this.place((this.meshes[i] ??= this.build()), l));
+  }
+  private place(m: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>, l: RockLook): void {
+    const u = m.material.uniforms;
+    m.rotation.y = l.turn; m.position.set(...(l.at ?? [0, 0, 0] as Vec3)); m.scale.setScalar(l.size ?? 1);
     (u.uAxes!.value as THREE.Vector3).set(...l.axes); (u.uColor!.value as THREE.Color).set(l.color); (u.uSun!.value as THREE.Vector3).set(...this.sun).normalize();
     u.uLump!.value = l.lump; u.uSeed!.value = l.seed; u.uStripes!.value = l.stripes ? 1 : 0;
   }

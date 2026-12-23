@@ -229,7 +229,9 @@ export class App {
     e.pulsar.visible = false;
     Object.assign(e.oceans, { moon: null, cut: true, spray: false });
     e.sundial.visible = false;
-    e.rock.look = null;
+    e.rock.looks = [];
+    e.sunFace.visible = false;
+    e.airView.mode = 'none';
     e.darkNight.visible = false;
     Object.assign(e.whatIf, { swap: null, rings: false, another: false });
     hush();

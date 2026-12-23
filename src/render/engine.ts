@@ -34,6 +34,8 @@ import { StageLayer } from './stage';
 import { PulsarLayer } from './pulsar';
 import { OceansLayer } from './oceans';
 import { RockLayer } from './rock';
+import { SunFaceLayer } from './sunface';
+import { AirViewLayer } from './airview';
 import { SundialLayer } from './sundial';
 import { EndingLayer } from './ending';
 import { DarkNightLayer } from './darknight';
@@ -104,6 +106,8 @@ export class Engine {
   readonly pulsar: PulsarLayer;
   readonly oceans: OceansLayer;
   readonly rock: RockLayer;
+  readonly sunFace: SunFaceLayer;
+  readonly airView: AirViewLayer;
   readonly sundial: SundialLayer;
   readonly darkNight: DarkNightLayer;
   readonly whatIf: WhatIfLayer;
@@ -172,6 +176,8 @@ export class Engine {
     this.pulsar = this.layer(new PulsarLayer());
     this.oceans = this.layer(new OceansLayer(quality));
     this.rock = this.layer(new RockLayer(quality));
+    this.sunFace = this.layer(new SunFaceLayer());
+    this.airView = this.layer(new AirViewLayer(quality));
     this.sundial = this.layer(new SundialLayer());
     this.darkNight = this.layer(new DarkNightLayer());
     this.whatIf = this.layer(new WhatIfLayer(quality));

@@ -44,7 +44,7 @@ function jump(r: number, d: number): string {
 function put(app: App): void {
   const e = app.engine, photo = view === 'real' && isBodyId(world.id) && world.id !== 'phobos';
   e.stage.balls = photo ? [{ id: world.id as 'earth', pos: [0, 0, 0], r: 1, spin: { pole: [0, 1, 0], prime: [Math.cos(turn), 0, -Math.sin(turn)] }, sun: [600, 450, 700] }] : [];
-  e.rock.look = photo ? null : { axes: scale(axes(), fit()), lump: lump(), seed: view === 'real' ? WORLDS.indexOf(world) * 3.7 + 1.2 : 4.4, color: view === 'spin' ? BALLS[ball.id]! : COLORS[view === 'real' ? world.stuff : stuff.id], stripes: view === 'spin', turn };
+  e.rock.looks = photo ? [] : [{ axes: scale(axes(), fit()), lump: lump(), seed: view === 'real' ? WORLDS.indexOf(world) * 3.7 + 1.2 : 4.4, color: view === 'spin' ? BALLS[ball.id]! : COLORS[view === 'real' ? world.stuff : stuff.id], stripes: view === 'spin', turn }];
 }
 function chart(app: App): void {
   if (view !== 'grow' || app.engine.sideways) { app.chart(null); return; }
