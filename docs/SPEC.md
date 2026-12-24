@@ -133,6 +133,8 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | How big is the universe? | `how-big-is-the-universe` | Step back from the Earth to the edge of sight, in rings of the right size |
 | What happened in the first few minutes? | `first-three-minutes` | Protons and neutrons in a box, cooling into hydrogen and the first helium |
 | What is the universe made of? | `what-the-universe-is-made-of` | 3,000 dots shared out between atoms, dark matter, light and dark energy, at any age |
+| Are galaxies scattered evenly through space? | `the-cosmic-web` | A box of 32,768 lumps drawn by gravity into threads, knots and voids; and a thin slice of it |
+| What shape is space? | `what-shape-is-space` | Bend a sheet like a ball or a saddle, and watch a triangle's corners and two beams of light |
 | Where does the solar system end? | `where-the-solar-system-ends` | Step out past the Kuiper belt, the Sun's wind and Sedna to the Oort cloud |
 | Does our galaxy eat other galaxies? | `galaxy-that-eats-galaxies` | A small galaxy pulled into a stream of stars over five billion years, worked out star by star |
 | How big can a star get? | `how-big-can-stars-get` | A row of real stars to scale, from the Earth to one that would swallow Jupiter |

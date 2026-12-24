@@ -19,4 +19,5 @@ export const NICKNAMES: Readonly<Record<string, string>> = {
   'mars-seas': 'mars ocean water lakes rivers oceanus borealis hellas',
   'kinds-of-galaxies': 'hubble tuning fork elliptical spiral barred lenticular irregular shapes', 'what-the-universe-is-made-of': 'dark energy dark matter percent composition lambda', 'first-three-minutes': 'big bang nucleosynthesis helium hydrogen beginning', 'how-big-is-the-universe': 'observable universe size powers of ten scale laniakea',
   'where-the-solar-system-ends': 'edge oort cloud kuiper belt heliopause heliosphere sedna voyager', 'galaxy-that-eats-galaxies': 'sagittarius dwarf stream tidal cannibalism gaia enceladus sausage merger',
+  'the-cosmic-web': 'filament void supercluster large scale structure dark matter simulation', 'what-shape-is-space': 'flat curved curvature geometry topology triangle finite infinite',
 };

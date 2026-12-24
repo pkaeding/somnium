@@ -333,6 +333,14 @@ export const RAW: Readonly<Record<string, Raw>> = {
     words: ['Look-back time: how long ago the light that you see now set out.', 'Light-second and light-minute: how far light goes in that time. The Moon is 1.3 light-seconds away.', 'Light cone: everything whose light can have reached you by now.', 'Ole Rømer: the astronomer who first showed, in 1676, that light takes time.'],
     links: ['Speed of light', 'Light-year', 'Ole Rømer', 'Light cone'],
   },
+  'the-cosmic-web': {
+    words: ['Cosmic web: the pattern of threads, knots and gaps that matter makes across space.', 'Filament: a long thread of galaxies, gas and dark matter.', 'Void: a huge region with very few galaxies.', 'Galaxy cluster: hundreds or thousands of galaxies held together, where threads meet.', 'Supercluster: a group of clusters. Ours has been named Laniakea.', 'Dark matter halo: a clump of dark matter in which galaxies form.', 'N-body simulation: working out how many things move under each other’s pull.'],
+    links: ['Galaxy filament', 'Void (astronomy)', 'Laniakea Supercluster', 'N-body simulation'],
+  },
+  'what-shape-is-space': {
+    words: ['Curvature: how far space departs from the flat rules of school geometry.', 'Geodesic: the straightest possible line on a curved surface, or through curved space.', 'Euclidean geometry: the geometry of flat space, set down by Euclid.', 'Critical density: just the amount of matter and energy that makes space flat.', 'Topology: how space joins up, whatever its curve.', 'Cosmic microwave background: the oldest light, whose blotches were used as the ruler.'],
+    links: ['Shape of the universe', 'Curved space', 'Non-Euclidean geometry', 'Cosmic microwave background'],
+  },
   'galaxy-that-eats-galaxies': {
     words: ['Sagittarius Dwarf Spheroidal Galaxy: the small galaxy that ours is pulling apart.', 'Tidal stream: a trail of stars torn from a small galaxy or a star cluster.', 'Tidal force: the difference in pull between the near side and the far side of a thing.', 'Gaia-Enceladus, or the Gaia Sausage: a galaxy that ours swallowed about ten billion years ago.', 'Galactic halo: the huge, thin ball of old stars and dark matter round our galaxy’s disc.', 'Dwarf galaxy: a small one, with up to a few billion stars.'],
     links: ['Sagittarius Dwarf Spheroidal Galaxy', 'Stellar streams = https://en.wikipedia.org/wiki/Stellar_kinematics#Stellar_streams', 'Gaia Sausage', 'ESA: Gaia = https://www.cosmos.esa.int/web/gaia'],

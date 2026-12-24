@@ -7,7 +7,7 @@ Working notes so a fresh context can pick up. Newest state first.
 - User said: go wild until told to stop. Do not stop to ask.
 
 ## Done
-- Q1-Q15 scenes, all with unit + e2e tests. 729 unit tests (6 s), 180 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
+- Q1-Q15 scenes, all with unit + e2e tests. 741 unit tests (6 s), 182 browser tests (about 8 min; `?res=0.5` draws the sky at half resolution, `open('', true)` for tests that measure pixels).
 - How big is a light-year? (`core/grapefruit.ts`, `scenes/grapefruit.ts`). One scale for sizes and distances; one metre of the model is 1e6 km on the stage. The map view uses the city in the time bar.
 - Shadows and sundials (`core/sundial.ts`, `render/sundial.ts`, `scenes/sundial.ts`). The shadow is worked out, not rendered. Cities now have a time zone (`tz`). The paper pattern is an SVG made in the page. Within 15° of the equator the dial has a raised edge, and there is no pattern.
 - Oceans under the ice (`core/oceans.ts`, `render/oceans.ts`, `scenes/oceans.ts`). South is up on Enceladus so that the spray rises.
@@ -92,3 +92,4 @@ Working notes so a fresh context can pick up. Newest state first.
 - The lost seas of Mars (`core/marssea.ts`, `render/marssea.ts`, `scenes/marssea.ts`, `scripts/build-mars.mjs`): a 106 KB height picture, loaded only for this scene. "Galaxies and beyond" is now two sections, "Galaxies" and "The whole universe", with six scenes each, so there is room again.
 - Four scenes on galaxies and the universe (`core/kinds.ts`, `core/scales.ts`, `core/minutes.ts`, `core/recipe.ts`, same-named scenes). "Galaxies" has 7 scenes and "The whole universe" 9.
 - The solar system's edge (`core/fringe.ts`) and the galaxy that eats (`core/feast.ts`, 2,600 stars followed for five billion years when the scene opens). "The solar system" is now full.
+- The cosmic web (`core/web.ts`, a small particle-mesh simulation run when the scene first opens) and the shape of space (`core/bend.ts`, exact geometry on curved sheets). Places left: 4 in "Galaxies", 1 in "The whole universe". Paused here at the user's request.

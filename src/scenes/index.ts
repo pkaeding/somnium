@@ -1,3 +1,5 @@
+import { shapeOfSpace } from './shape';
+import { cosmicWeb } from './web';
 import { feastScene } from './feast';
 import { fringe } from './fringe';
 import { kinds } from './kinds';
@@ -116,7 +118,7 @@ export const SECTIONS: readonly { name: string; scenes: readonly SceneDef[] }[] 
   { name: 'Stars', scenes: [neighbourhood, starDrift, starColours, sorted, burning, starBirth, life, guest, wink, skyExoplanet, hunt, neighbours] },
   { name: 'Black holes and extremes', scenes: [giants, squeeze, fallIn, heart, pulsars, magnet, ripples, goldsmith, bang, rain, lens, quasar] },
   { name: 'Galaxies', scenes: [grandTour, deepfield, kinds, arms, darkMatter, localGroup, feastScene, collision] },
-  { name: 'The whole universe', scenes: [scales, lightTime, expansion, darkNight, minutes, oldest, recipe, oneyear, ending] },
+  { name: 'The whole universe', scenes: [scales, lightTime, expansion, darkNight, minutes, oldest, cosmicWeb, shapeOfSpace, recipe, oneyear, ending] },
   { name: 'How we know', scenes: [ladder, measureEarth, parallax, weighing, hidden, ghosts, cepheid, starlight, skylight, galileo, telescope, earthscope] },
   { name: 'Journeys', scenes: [moving, rocket, floating, steer, lagrange, edge, apollo, marsLife, sling, voyager, voyage, visitors] },
   { name: 'Space and life on Earth', scenes: [sailing, rainbow, dinoSky, chicxulub, asteroids, deflect, iceAges, coldSnap, solarStorms, stardust, madeOf, radio] },
