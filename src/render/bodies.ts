@@ -15,14 +15,38 @@ import { NOISE, ORDER, STAR_LOOK, STAR_SPRITE, toRender, v3 } from './util';
 
 const loader = new THREE.TextureLoader();
 export const pendingTextures = { count: 0 };
-function texture(file: string): THREE.Texture {
+/** Pictures asked for so far, each fetched once however many globes wear it. */
+const photos = new Map<string, Promise<THREE.Texture | null>>();
+function photo(file: string): Promise<THREE.Texture | null> {
+  let p = photos.get(file);
+  if (p) return p;
   pendingTextures.count++;
-  const done = () => { pendingTextures.count--; };
-  const t = loader.load(`${import.meta.env.BASE_URL}textures/${file}`, done, undefined, done);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = THREE.RepeatWrapping;
-  t.anisotropy = 4;
+  p = loader.loadAsync(`${import.meta.env.BASE_URL}textures/${file}`).then((t) => {
+    t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4;
+    return t;
+  }, () => null).finally(() => { pendingTextures.count--; });
+  photos.set(file, p);
+  return p;
+}
+/** One plain dot of colour, worn until the picture arrives. */
+function plain(color: string, alpha = 1): THREE.Texture {
+  const c = new THREE.Color(color).getRGB({ r: 0, g: 0, b: 0 }, THREE.SRGBColorSpace);
+  const t = new THREE.DataTexture(new Uint8Array([c.r, c.g, c.b, alpha].map((v) => Math.round(v * 255))), 1, 1);
+  t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true;
   return t;
+}
+/** Fetch these pictures the first time that the ball is on screen and more than a speck. They are most of the site's weight. */
+function whenSeen(m: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>, files: Record<string, string | undefined>, reach = 1): void {
+  const at = new THREE.Vector3();
+  m.onBeforeRender = (_r, _s, camera) => {
+    const r = m.matrixWorld.getMaxScaleOnAxis() * reach, e = camera.projectionMatrix.elements;
+    at.setFromMatrixPosition(m.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
+    const d = at.length(), size = d > r * 1.01 ? (e[5]! * r) / Math.sqrt(d * d - r * r) : 9;
+    if (size < 0.02) return; // a few pixels: its plain colour will do
+    if (size < 1) { if (at.z > 0) return; at.applyMatrix4(camera.projectionMatrix); if (Math.abs(at.x) > 1.2 + size || Math.abs(at.y) > 1.2 + size) return; }
+    m.onBeforeRender = () => {};
+    for (const [name, file] of Object.entries(files)) if (file) void photo(file).then((t) => { if (t) { m.material.uniforms[name]!.value = t; m.material.uniformsNeedUpdate = true; } });
+  };
 }
 
 /** Orientation matrix for a globe whose texture has longitude 0 at the centre. */
@@ -123,16 +147,17 @@ export function makeGlobe(look: GlobeLook, q: Quality): THREE.Mesh<THREE.BufferG
       uSun: { value: new THREE.Vector3() }, uSunR: { value: BODY.sun.radiusKm }, uLight: { value: new THREE.Vector3(1, 1, 1) },
       uColor: { value: new THREE.Color(look.color) }, uAir: { value: new THREE.Vector3(...(look.air ?? [0, 0, 0])) },
       uAmbient: { value: 0.012 }, uSeed: { value: look.seed ?? 0 },
-      uMap: { value: look.texture ? texture(look.texture) : null },
-      uNight: { value: look.earth ? texture('2k_earth_nightmap.jpg') : null },
-      uClouds: { value: look.earth ? texture('2k_earth_clouds.jpg') : null },
-      ...(look.rings ? { uRing: { value: new THREE.Vector4() }, uRingAt: { value: new THREE.Vector3() }, uRingMap: { value: texture('2k_saturn_ring_alpha.png') } } : {}),
+      uMap: { value: look.texture ? plain(look.color) : null },
+      uNight: { value: look.earth ? plain('#000000') : null },
+      uClouds: { value: look.earth ? plain('#000000') : null },
+      ...(look.rings ? { uRing: { value: new THREE.Vector4() }, uRingAt: { value: new THREE.Vector3() }, uRingMap: { value: plain('#000000', 0) } } : {}),
       uOcc: { value: Array.from({ length: MAX_OCC }, () => new THREE.Vector4()) },
       uOccGlow: { value: Array.from({ length: MAX_OCC }, () => new THREE.Vector3()) },
     },
     vertexShader: SURFACE_VERT, fragmentShader: SURFACE_FRAG,
   });
   const m = new THREE.Mesh(sphereGeometry(q), mat);
+  whenSeen(m, { uMap: look.texture, uNight: look.earth ? '2k_earth_nightmap.jpg' : undefined, uClouds: look.earth ? '2k_earth_clouds.jpg' : undefined, uRingMap: look.rings ? '2k_saturn_ring_alpha.png' : undefined });
   m.frustumCulled = false;
   m.renderOrder = ORDER.bodies;
   m.matrixAutoUpdate = false;
@@ -143,7 +168,7 @@ export function makeGlobe(look: GlobeLook, q: Quality): THREE.Mesh<THREE.BufferG
 export function makeStarBall(color: THREE.Color, q: Quality, map?: string): THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> {
   const m = new THREE.Mesh(sphereGeometry(q), new THREE.ShaderMaterial({
     transparent: true, blending: THREE.NoBlending, // see makeGlobe
-    uniforms: { uColor: { value: color }, uTime: { value: 0 }, uMap: { value: map ? texture(map) : null } },
+    uniforms: { uColor: { value: color }, uTime: { value: 0 }, uMap: { value: map ? plain('#ffb45a') : null } },
     defines: map ? { TEXTURED: '' } : {},
     vertexShader: SURFACE_VERT,
     fragmentShader: /* glsl */ `
@@ -164,6 +189,7 @@ export function makeStarBall(color: THREE.Color, q: Quality, map?: string): THRE
         #include <colorspace_fragment>
       }`,
   }));
+  if (map) whenSeen(m, { uMap: map });
   m.frustumCulled = false;
   m.renderOrder = ORDER.bodies;
   m.matrixAutoUpdate = false;
@@ -288,7 +314,7 @@ export function makeRings(): THREE.Mesh<THREE.RingGeometry, THREE.ShaderMaterial
   const [inner, outer] = [RING_IN, RING_OUT];
   const m = new THREE.Mesh(new THREE.RingGeometry(inner * 0.998, outer * 1.002, 160, 1), new THREE.ShaderMaterial({
     transparent: true, side: THREE.DoubleSide, depthWrite: false,
-    uniforms: { uMap: { value: texture('2k_saturn_ring_alpha.png') }, uSun: { value: new THREE.Vector3() }, uC: { value: new THREE.Vector4() }, uN: { value: new THREE.Vector3() } },
+    uniforms: { uMap: { value: plain('#000000', 0) }, uSun: { value: new THREE.Vector3() }, uC: { value: new THREE.Vector4() }, uN: { value: new THREE.Vector3() } },
     vertexShader: /* glsl */ `
       #include <common>
       #include <logdepthbuf_pars_vertex>
@@ -319,6 +345,7 @@ export function makeRings(): THREE.Mesh<THREE.RingGeometry, THREE.ShaderMaterial
         #include <colorspace_fragment>
       }`,
   }));
+  whenSeen(m, { uMap: '2k_saturn_ring_alpha.png' }, RING_OUT);
   m.frustumCulled = false;
   m.renderOrder = ORDER.transparent;
   m.matrixAutoUpdate = false;
