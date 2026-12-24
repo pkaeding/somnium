@@ -24,9 +24,10 @@ export class StageLayer implements Layer {
   update(f: Frame): void {
     this.object.visible = this.balls.length > 0;
     for (const m of this.made.values()) m.visible = false;
+    let tints = 0;
     for (const b of this.balls) {
       const info = BODY[b.id];
-      const key = b.tint ? 'tinted' : b.id;
+      const key = b.tint ? `tinted${tints++}` : b.id;
       let m = this.made.get(key);
       if (!m) {
         m = b.tint ? makeStarBall(new THREE.Color(), this.quality) : b.id === 'sun' ? makeStarBall(new THREE.Color(1, 0.95, 0.86), this.quality, info.texture)
