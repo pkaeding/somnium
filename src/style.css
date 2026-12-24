@@ -153,6 +153,9 @@ h1 small { display: block; margin-top: 5px; font: italic 400 13px/1.2 var(--seri
 @media (max-height: 500px) and (min-width: 600px) {
   #menu { left: 8px; top: 8px; max-height: calc(100% - 16px); }
   .menu-open #menu { width: 300px; }
+  /* With a graph below, the picture needs the top of the screen: the name makes way, but is still read aloud. */
+  #menu-toggle { order: -1; }
+  .lifted:not(.menu-open) #menu h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #card, #app:has(#chart:not([hidden])) #card { left: auto; top: 8px; right: 8px; bottom: 8px; width: 44%; max-height: none; }
   .card-hidden #card { width: auto; bottom: auto; }
   #timebar { left: 8px; right: calc(44% + 16px); padding: 6px 10px; }

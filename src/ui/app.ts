@@ -417,6 +417,7 @@ export class App {
     this.chartLook = look;
     this.chartDrawn = '';
     this.$('#chart').hidden = !look;
+    this.root.classList.toggle('lifted', !!look?.lift);
     if (!look) return;
     this.$('#chart-title').textContent = look.title;
     this.$('#chart canvas').setAttribute('aria-label', look.alt);
