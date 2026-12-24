@@ -216,6 +216,7 @@ export class App {
     e.impact.visible = false;
     e.skylight.visible = false;
     e.oldEarth.era = null;
+    e.marsSea.on = false;
     e.asteroids.show = 'none';
     e.storm.visible = false;
     e.bubble.visible = false;

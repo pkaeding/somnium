@@ -1,3 +1,4 @@
+import { marsSea } from './marssea';
 import { bang } from './bang';
 import { giants } from './giants';
 import { magnet } from './magnet';
@@ -103,12 +104,13 @@ import type { SceneDef } from './types';
 /** The list, section by section. "Next" follows the same order. */
 export const SECTIONS: readonly { name: string; scenes: readonly SceneDef[] }[] = [
   { name: 'The solar system', scenes: [solarSystem, orbitalPlanes, sizes, grapefruit, retrograde, comets, planetBirth, planethood, tipped, meet, calendar] },
-  { name: 'Other worlds', scenes: [mercury, saturnRings, jupiterStorms, venusHeat, wet, titan, oceans, io, roundness, skyMars, skyPluto] },
+  { name: 'Other worlds', scenes: [mercury, saturnRings, jupiterStorms, venusHeat, wet, titan, oceans, io, roundness, marsSea, skyMars, skyPluto] },
   { name: 'Sun, Moon and Earth', scenes: [sunNow, solarEclipse, lunarEclipse, moonPhases, moonFace, moonrise, dream, origin, tides, dayLength, sundial, seasons] },
   { name: 'The night sky', scenes: [nightSky, birthday, seasonsSky, visibleStars, milkyWayBand, perseids, aurora, satellites, cultures, poleStarScene, twinkle, whatIf] },
   { name: 'Stars', scenes: [neighbourhood, starDrift, starColours, sorted, burning, starBirth, life, guest, wink, skyExoplanet, hunt, neighbours] },
   { name: 'Black holes and extremes', scenes: [giants, squeeze, fallIn, heart, pulsars, magnet, ripples, goldsmith, bang, rain, lens, quasar] },
-  { name: 'Galaxies and beyond', scenes: [grandTour, oneyear, deepfield, arms, darkMatter, localGroup, collision, lightTime, expansion, darkNight, oldest, ending] },
+  { name: 'Galaxies', scenes: [grandTour, deepfield, arms, darkMatter, localGroup, collision] },
+  { name: 'The whole universe', scenes: [lightTime, expansion, darkNight, oldest, oneyear, ending] },
   { name: 'How we know', scenes: [ladder, measureEarth, parallax, weighing, hidden, ghosts, cepheid, starlight, skylight, galileo, telescope, earthscope] },
   { name: 'Journeys', scenes: [moving, rocket, floating, steer, lagrange, edge, apollo, marsLife, sling, voyager, voyage, visitors] },
   { name: 'Space and life on Earth', scenes: [sailing, rainbow, dinoSky, chicxulub, asteroids, deflect, iceAges, coldSnap, solarStorms, stardust, madeOf, radio] },

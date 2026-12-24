@@ -16,4 +16,5 @@ export const NICKNAMES: Readonly<Record<string, string>> = {
   'middle-of-the-galaxy': 'sagittarius a* sgr supermassive black hole centre center s2 ghez genzel', 'why-the-sun-shines': 'fusion nuclear hydrogen helium proton core energy', 'how-many-galaxies': 'hubble deep field ultra count trillion', 'where-gold-comes-from': 'kilonova neutron star merger platinum ring jewellery heavy elements',
   'pattern-in-the-stars': 'hr hertzsprung russell diagram main sequence', 'guest-star-of-1054': 'crab nebula supernova sn 1054 taurus m1', 'all-of-time-in-a-year': 'cosmic calendar carl sagan timeline evolution history',
   'how-big-can-stars-get': 'largest star supergiant betelgeuse uy scuti stephenson size', 'strongest-magnet': 'magnetar magnetism neutron star starquake', 'brightest-explosion': 'gamma ray burst grb hypernova boat jet', 'rain-from-space': 'cosmic rays muon air shower radiation particle',
+  'mars-seas': 'mars ocean water lakes rivers oceanus borealis hellas',
 };

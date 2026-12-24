@@ -17,7 +17,7 @@ const loader = new THREE.TextureLoader();
 export const pendingTextures = { count: 0 };
 /** Pictures asked for so far, each fetched once however many globes wear it. */
 const photos = new Map<string, Promise<THREE.Texture | null>>();
-function photo(file: string): Promise<THREE.Texture | null> {
+export function photo(file: string): Promise<THREE.Texture | null> {
   let p = photos.get(file);
   if (p) return p;
   pendingTextures.count++;
@@ -29,7 +29,7 @@ function photo(file: string): Promise<THREE.Texture | null> {
   return p;
 }
 /** One plain dot of colour, worn until the picture arrives. */
-function plain(color: string, alpha = 1): THREE.Texture {
+export function plain(color: string, alpha = 1): THREE.Texture {
   const c = new THREE.Color(color).getRGB({ r: 0, g: 0, b: 0 }, THREE.SRGBColorSpace);
   const t = new THREE.DataTexture(new Uint8Array([c.r, c.g, c.b, alpha].map((v) => Math.round(v * 255))), 1, 1);
   t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true;

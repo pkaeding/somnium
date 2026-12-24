@@ -54,6 +54,7 @@ import { MadeLayer } from './made';
 import { MarkLayer } from './marks';
 import { CollisionLayer } from './collision';
 import { AsteroidLayer } from './asteroids';
+import { MarsSeaLayer } from './marssea';
 import { OldEarthLayer } from './oldearth';
 import { SkylightLayer } from './skylight';
 import { ImpactLayer } from './impact';
@@ -90,6 +91,7 @@ export class Engine {
   readonly impact = new ImpactLayer();
   readonly skylight = new SkylightLayer();
   readonly oldEarth: OldEarthLayer;
+  readonly marsSea: MarsSeaLayer;
   readonly asteroids = new AsteroidLayer();
   readonly storm = new StormLayer();
   readonly bubble = new BubbleLayer();
@@ -173,9 +175,10 @@ export class Engine {
     this.constellations = this.layer(new ConstellationLayer(catalog, meta));
     this.bodies = this.layer(new BodyLayer(quality));
     this.oldEarth = new OldEarthLayer(quality, SITE.then);
+    this.marsSea = new MarsSeaLayer(quality);
     this.stream = this.layer(new StreamLayer(quality));
     this.neighbourhood = this.layer(new NeighbourhoodLayer(catalog, meta.nakedEye));
-    for (const l of [this.orbits, this.guides, this.lines, this.shadows, this.meteors, this.surface, this.skyline, this.localGroup, this.expansion, this.impact, this.skylight, this.oldEarth, this.asteroids, this.storm, this.bubble, this.made, this.marks, this.collision]) this.layer(l);
+    for (const l of [this.orbits, this.guides, this.lines, this.shadows, this.meteors, this.surface, this.skyline, this.localGroup, this.expansion, this.impact, this.skylight, this.oldEarth, this.marsSea, this.asteroids, this.storm, this.bubble, this.made, this.marks, this.collision]) this.layer(l);
     this.comets = this.layer(new CometLayer(quality));
     this.lineup = this.layer(new LineupLayer(quality));
     this.hunt = this.layer(new HuntLayer(quality));

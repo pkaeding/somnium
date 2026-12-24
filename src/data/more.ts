@@ -84,6 +84,10 @@ export const RAW: Readonly<Record<string, Raw>> = {
     words: ['Laplace resonance: the 4:2:1 rhythm of Io, Europa and Ganymede, which keeps Io’s path oval.', 'Tidal heating: the warmth made by Jupiter’s squeezing.', 'Orbital eccentricity: how far a path is from a perfect circle.', 'Loki Patera: Io’s largest volcano, a lake of lava some 200 km across.', 'Galilean moons: Io, Europa, Ganymede and Callisto, the four that Galileo saw in 1610.'],
     links: ['Io (moon)', 'Volcanism on Io', 'Tidal heating', `NASA: Io = ${NASA}/jupiter/jupiter-moons/io/`],
   },
+  'mars-seas': {
+    words: ['Oceanus Borealis: Latin for “northern ocean”, the name given to the lost sea.', 'Deuteronilus shoreline: the edge of the more likely sea, traced from photographs.', 'Martian dichotomy: the split of Mars into low, smooth north and high, cratered south.', 'Hellas Planitia: a crater 2,300 km wide in the south, with the lowest ground on Mars.', 'Atmospheric escape: the slow loss of a planet’s air into space.', 'Heavy water: water with heavier hydrogen in it. It escapes less easily, so the share that is left shows how much has gone.'],
+    links: ['Mars ocean hypothesis', 'Water on Mars', 'Martian dichotomy', 'NASA: more water than the Arctic Ocean = https://www.nasa.gov/news-release/nasa-research-suggests-mars-once-had-more-water-than-earths-arctic-ocean/', 'Berkeley: ancient beaches on Mars = https://news.berkeley.edu/2025/02/24/ancient-beaches-testify-to-long-ago-ocean-on-mars/'],
+  },
   'round-worlds': {
     words: ['Hydrostatic equilibrium: the state of a world whose own weight has pulled it into a ball.', 'Potato radius: the size, about 200 to 300 km, at which lumpy bodies start to become round.', 'Oblate: slightly squashed, like a ball that bulges at its middle because it spins.', 'Equatorial bulge: that extra girth. The Earth’s makes it 43 km wider than it is tall.', 'Olympus Mons: the volcano on Mars that is the tallest on any planet, about 22 km high.'],
     links: ['Hydrostatic equilibrium', 'Equatorial bulge', 'Olympus Mons', 'Lineweaver and Norman: The Potato Radius = https://arxiv.org/abs/1004.1091'],
@@ -292,7 +296,7 @@ export const RAW: Readonly<Record<string, Raw>> = {
     words: ['Quasar: from “quasi-stellar radio source”, something like a star that gives off radio waves.', 'Accretion disc: the flat whirl of hot gas round a black hole.', 'Active galactic nucleus: the general name for a galaxy’s middle that is lit up by a feeding black hole.', 'Relativistic jet: a beam of matter shot out at nearly the speed of light.', 'Redshift: the stretching of light by the growth of space, which showed how far away quasars are.', '3C 273: the first one understood, in Virgo.'],
     links: ['Quasar', '3C 273', 'Accretion disk', 'Active galactic nucleus'],
   },
-  // ---- Galaxies and beyond ----
+  // ---- Galaxies, and the whole universe ----
   'grand-tour': {
     words: ['Nebula: a cloud of gas and dust between the stars.', 'Globular cluster: a ball of up to a million very old stars, held together by its own weight.', 'Open cluster: a loose family of young stars.', 'Supernova remnant: the wreckage of an exploded star, such as the Crab Nebula.', 'Messier catalogue: Charles Messier’s list, from the 1700s, of fuzzy things that aren’t comets. M31 and M42 are numbers in it.'],
     links: ['Messier object', 'Nebula', 'Globular cluster', `NASA: Hubble’s Messier catalogue = ${NASA}/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/`],
