@@ -111,6 +111,10 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | What is passing through you right now? | `ghost-particles` | Neutrinos through the Earth by day and night, and a tank that catches one |
 | What is the brightest thing there is? | `what-is-a-quasar` | Feed a black hole until its own light stops it; then find 3C 273 |
 | How far from a star could we live? | `where-water-stays-wet` | The belt moves out as the Sun ages; then round a red dwarf and a white star |
+| Why is Uranus lying down? | `uranus-on-its-side` | Stand at any latitude as 84 years go by; then knock an upright Uranus over |
+| Where could you fall from the sky and walk away? | `landing-on-titan` | A drop race on three worlds, and wings that work on only one |
+| Why does it take such a big rocket to lift so little? | `why-rockets-are-so-big` | Try for orbit in one piece, then drop stages; the Saturn V, burn by burn |
+| How do we know how far away the galaxies are? | `stars-that-beat` | Set a star's beat to learn its brightness; then find the beat of Hubble's star |
 | What are the lighthouses of the sky? | `pulsars` | A spinning star whose beams may or may not cross Earth; hear five of them at true speed; the fourteen-pulsar map on the Voyager record |
 | How will it all end? | `the-end` | One slider from today to a 1 with 106 zeros: the last stars, dead embers, black holes shrinking away, the dark |
 | How did people cross oceans by the stars? | `star-sailing` | Sail from Tahiti to Hawaiʻi: the pole star, the Southern Cross, the star overhead, and the 32 houses of the star compass |

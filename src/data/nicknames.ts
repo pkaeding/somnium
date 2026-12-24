@@ -10,4 +10,5 @@ export const NICKNAMES: Readonly<Record<string, string>> = {
   'where-to-park-a-telescope': 'james webb jwst lagrange points', 'other-light': 'infrared x-ray radio ultraviolet gamma', 'sun-now': 'sunspots solar cycle flares', 'solar-storms': 'carrington flares cme',
   'hidden-worlds': 'exoplanets transit', 'sky-exoplanet': 'exoplanets', 'pole-star': 'north star polaris precession', 'visitors-from-other-stars': 'oumuamua borisov interstellar', chicxulub: 'extinction meteor impact',
   slingshot: 'gravity assist', 'to-the-moon': 'apollo artemis moon landing', 'moon-face': 'dark side of the moon far side', cultures: 'constellations zodiac astrology myths', 'milky-way-band': 'milky way galaxy', 'how-stars-are-born': 'nebula pillars of creation',
+  'stars-that-beat': 'cepheid cepheids variable star standard candle distance ladder andromeda', 'why-rockets-are-so-big': 'rocket equation saturn v apollo starship fuel launch', 'landing-on-titan': 'huygens cassini dragonfly terminal velocity flying methane lakes', 'uranus-on-its-side': 'axial tilt sideways seasons',
 };
