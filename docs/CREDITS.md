@@ -49,6 +49,10 @@ Deep-sky objects (`src/data/deepsky.ts`) are typed in from published values, che
 - Venus: [Venus](https://en.wikipedia.org/wiki/Venus), [Atmosphere of Venus](https://en.wikipedia.org/wiki/Atmosphere_of_Venus) and [Greenhouse effect](https://en.wikipedia.org/wiki/Greenhouse_effect). Temperatures without air are worked out here.
 - Leap years: [Gregorian calendar](https://en.wikipedia.org/wiki/Gregorian_calendar) and [Tropical year](https://en.wikipedia.org/wiki/Tropical_year).
 - Finding your way: [Deep Space Network](https://en.wikipedia.org/wiki/NASA_Deep_Space_Network), [Star tracker](https://en.wikipedia.org/wiki/Star_tracker) and [Pulsar-based navigation](https://en.wikipedia.org/wiki/Pulsar-based_navigation).
+- Jupiter's storms: [Great Red Spot](https://en.wikipedia.org/wiki/Great_Red_Spot) and [Atmosphere of Jupiter](https://en.wikipedia.org/wiki/Atmosphere_of_Jupiter), December 2026. The wind speeds are rounded by hand from the known pattern.
+- Neutrinos: [Neutrino](https://en.wikipedia.org/wiki/Neutrino), [Super-Kamiokande](https://en.wikipedia.org/wiki/Super-Kamiokande), [IceCube](https://en.wikipedia.org/wiki/IceCube_Neutrino_Observatory) and [SN 1987A](https://en.wikipedia.org/wiki/SN_1987A).
+- Quasars: [Quasar](https://en.wikipedia.org/wiki/Quasar) and [3C 273](https://en.wikipedia.org/wiki/3C_273).
+- Where water stays wet: [Habitable zone](https://en.wikipedia.org/wiki/Habitable_zone); the Sun's brightening after Gough (1981), Solar Physics 74, 21.
 - Spinning stars: the fourteen pulsars of the Voyager map as read by [W. R. Johnston](https://www.johnstonsarchive.net/astro/pulsarmap.html). The fastest pulsar is from [Hessels and others, 2006](https://arxiv.org/abs/astro-ph/0601337).
 - How it all ends: the outline follows [Adams and Laughlin, 1997](https://arxiv.org/abs/astro-ph/9701131).
 - The oldest light: the nine-year map from [NASA’s WMAP spacecraft](https://lambda.gsfc.nasa.gov/product/wmap/dr5/) (WMAP Science Team). Ages and distances use the shares of matter and dark energy measured by the Planck spacecraft in 2018. The farthest galaxy: [MoM-z14](https://www.unige.ch/sciences/astro/cosmicdawn/press-releases/MoMz14).

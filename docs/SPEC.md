@@ -107,6 +107,10 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Why is Venus hotter than Mercury? | `why-venus-is-so-hot` | Take the air off four planets, or move them, and see what is left |
 | Why do we have leap years? | `why-leap-years` | Seasons slide round a dial under three rules; six hours short each lap |
 | How does a spacecraft know where it is? | `how-spacecraft-steer` | Name three stars by their gaps alone; time an echo from the Moon, Mars or Voyager 1 |
+| What is Jupiter's Great Red Spot? | `jupiters-storms` | Specks blown by the measured winds, and a spot that shrinks with the years |
+| What is passing through you right now? | `ghost-particles` | Neutrinos through the Earth by day and night, and a tank that catches one |
+| What is the brightest thing there is? | `what-is-a-quasar` | Feed a black hole until its own light stops it; then find 3C 273 |
+| How far from a star could we live? | `where-water-stays-wet` | The belt moves out as the Sun ages; then round a red dwarf and a white star |
 | What are the lighthouses of the sky? | `pulsars` | A spinning star whose beams may or may not cross Earth; hear five of them at true speed; the fourteen-pulsar map on the Voyager record |
 | How will it all end? | `the-end` | One slider from today to a 1 with 106 zeros: the last stars, dead embers, black holes shrinking away, the dark |
 | How did people cross oceans by the stars? | `star-sailing` | Sail from Tahiti to Hawaiʻi: the pole star, the Southern Cross, the star overhead, and the 32 houses of the star compass |

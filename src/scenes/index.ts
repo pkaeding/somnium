@@ -1,3 +1,7 @@
+import { jupiterStorms } from './jupiter';
+import { ghosts } from './ghosts';
+import { quasar } from './quasar';
+import { wet } from './wet';
 import { saturnRings } from './rings';
 import { venusHeat } from './warmth';
 import { calendar } from './calendar';
@@ -77,12 +81,12 @@ import type { SceneDef } from './types';
 /** The list, section by section. "Next" follows the same order. */
 export const SECTIONS: readonly { name: string; scenes: readonly SceneDef[] }[] = [
   { name: 'The solar system', scenes: [solarSystem, orbitalPlanes, sizes, grapefruit, retrograde, comets, planetBirth, calendar] },
-  { name: 'Other worlds', scenes: [saturnRings, venusHeat, oceans, io, roundness, skyMars, skyPluto] },
+  { name: 'Other worlds', scenes: [saturnRings, jupiterStorms, venusHeat, wet, oceans, io, roundness, skyMars, skyPluto] },
   { name: 'Sun, Moon and Earth', scenes: [sunNow, solarEclipse, lunarEclipse, moonPhases, moonFace, moonrise, dream, origin, tides, dayLength, sundial, seasons] },
   { name: 'The night sky', scenes: [nightSky, birthday, seasonsSky, visibleStars, milkyWayBand, perseids, aurora, satellites, cultures, poleStarScene, twinkle, whatIf] },
   { name: 'Stars and black holes', scenes: [neighbourhood, starDrift, starColours, starBirth, life, skyExoplanet, hunt, neighbours, pulsars, fallIn, ripples] },
-  { name: 'Galaxies and beyond', scenes: [grandTour, darkMatter, lens, localGroup, collision, lightTime, expansion, darkNight, oldest, ending] },
-  { name: 'How we know', scenes: [ladder, measureEarth, parallax, weighing, hidden, starlight, skylight, galileo, telescope, earthscope] },
+  { name: 'Galaxies and beyond', scenes: [grandTour, darkMatter, lens, quasar, localGroup, collision, lightTime, expansion, darkNight, oldest, ending] },
+  { name: 'How we know', scenes: [ladder, measureEarth, parallax, weighing, hidden, ghosts, starlight, skylight, galileo, telescope, earthscope] },
   { name: 'Journeys', scenes: [moving, floating, steer, lagrange, edge, apollo, marsLife, sling, voyager, visitors] },
   { name: 'Space and life on Earth', scenes: [sailing, rainbow, dinoSky, chicxulub, asteroids, deflect, iceAges, coldSnap, solarStorms, stardust, madeOf, radio] },
 ];
