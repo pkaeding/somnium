@@ -207,6 +207,10 @@ export const RAW: Readonly<Record<string, Raw>> = {
     words: ['Black-body radiation: the glow that anything gives off because it is warm.', 'Wien’s law: the hotter a thing is, the bluer its glow.', 'Stefan–Boltzmann law: twice as hot means sixteen times as much light.', 'Spectral class: the letters O, B, A, F, G, K and M that sort stars from hottest to coolest. The Sun is a G star.', 'Kelvin: degrees counted from absolute zero, the coldest that anything can be.'],
     links: ['Stellar classification', 'Black-body radiation', 'Wien’s displacement law = https://en.wikipedia.org/wiki/Wien%27s_displacement_law', 'Color index'],
   },
+  'pattern-in-the-stars': {
+    words: ['Hertzsprung–Russell diagram, or H–R diagram: the chart of true brightness against temperature.', 'Main sequence: the long band of stars that run on hydrogen.', 'Red giant: a swollen star that has used up the hydrogen in its middle.', 'White dwarf: a burnt-out core, hot but tiny.', 'Red dwarf: a small, cool star at the bottom of the main sequence, the commonest kind there is.', 'Turn-off point: the place where a cluster’s stars start to leave the main sequence. It gives the cluster’s age.'],
+    links: ['Hertzsprung–Russell diagram', 'Main sequence', 'Red dwarf', 'The star catalogue used here = https://github.com/astronexus/HYG-Database'],
+  },
   'why-the-sun-shines': {
     words: ['Nuclear fusion: joining small atomic nuclei into bigger ones.', 'Proton–proton chain: the three steps by which the Sun turns hydrogen into helium.', 'Proton and neutron: the two kinds of particle in a nucleus. A lone proton is the nucleus of hydrogen.', 'Deuterium: “heavy hydrogen”, one proton with one neutron.', 'Quantum tunnelling: the trick of the very small that lets protons meet when they shouldn’t have the strength.', 'E = mc²: Einstein’s rule that a little mass is worth a great deal of energy.'],
     links: ['Proton–proton chain', 'Solar core', 'Nuclear fusion', 'Quantum tunnelling'],
@@ -218,6 +222,10 @@ export const RAW: Readonly<Record<string, Raw>> = {
   life: {
     words: ['Main sequence: the long, steady part of a star’s life, when it turns hydrogen into helium.', 'Red giant: a swollen old star, cool outside and very bright.', 'Planetary nebula: the glowing shell of gas that a dying Sun-like star sheds. It has nothing to do with planets.', 'White dwarf: the ember left behind.', 'Core-collapse supernova: the explosion of a heavy star whose middle has fallen in.', 'Neutron star and black hole: what such a star may leave.', 'Hertzsprung–Russell diagram: the chart of brightness against temperature on which astronomers follow a star’s life.'],
     links: ['Stellar evolution', 'Hertzsprung–Russell diagram', 'Supernova', 'Planetary nebula', `NASA: stars = ${NASA}/universe/stars/`],
+  },
+  'guest-star-of-1054': {
+    words: ['SN 1054: the explosion’s proper name, SN for supernova and then the year.', 'Guest star: the old Chinese name for a star that appears where none was, and later goes away.', 'Crab Nebula, or Messier 1: the cloud that it left. It has the first place in Charles Messier’s list.', 'Supernova remnant: the wreckage of any exploded star.', 'Crab Pulsar: the spinning neutron star in the middle.', 'Synchrotron radiation: the bluish glow of electrons whirling in the pulsar’s magnetism.'],
+    links: ['SN 1054', 'Crab Nebula', 'Crab Pulsar', `NASA: the Crab Nebula = ${NASA}/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/`],
   },
   'the-star-that-winks': {
     words: ['Eclipsing binary: two stars whose path we see edge-on, so that each hides the other in turn.', 'Algol: Beta Persei, in the constellation Perseus. It marks the head of the Gorgon Medusa.', 'Light curve: a graph of brightness against time.', 'Primary minimum: the deep dip, when the dim star covers the bright one. The shallow one is the secondary minimum.', 'Algol paradox: the lighter star is the older-looking one. The answer is that it has spilled much of its gas onto its partner.'],
@@ -272,6 +280,10 @@ export const RAW: Readonly<Record<string, Raw>> = {
   'grand-tour': {
     words: ['Nebula: a cloud of gas and dust between the stars.', 'Globular cluster: a ball of up to a million very old stars, held together by its own weight.', 'Open cluster: a loose family of young stars.', 'Supernova remnant: the wreckage of an exploded star, such as the Crab Nebula.', 'Messier catalogue: Charles Messier’s list, from the 1700s, of fuzzy things that aren’t comets. M31 and M42 are numbers in it.'],
     links: ['Messier object', 'Nebula', 'Globular cluster', `NASA: Hubble’s Messier catalogue = ${NASA}/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/`],
+  },
+  'all-of-time-in-a-year': {
+    words: ['Cosmic Calendar: the whole history of the universe squeezed into one year.', 'Carl Sagan: the American astronomer who made it famous, in The Dragons of Eden and on television in Cosmos.', 'Great Oxidation Event: when tiny living things first filled the air with oxygen.', 'Cambrian explosion: when most of the main kinds of animals appear in the rocks, within a short time.', 'Deep time: the huge ages of the Earth and the universe, too long to feel.'],
+    links: ['Cosmic Calendar', 'Timeline of the evolutionary history of life', 'Cambrian explosion', 'Great Oxidation Event'],
   },
   'how-many-galaxies': {
     words: ['Hubble Ultra-Deep Field: the picture taken in 2003 and 2004 of a spot in the constellation Fornax.', 'Hubble Deep Field: the first try, in 1995, in the Great Bear.', 'Observable universe: the part whose light has had time to reach us. There is surely more beyond it.', 'Exposure: how long light is gathered for one picture.', 'Redshift: the stretching of old light by the growth of space. The reddest specks are among the farthest.'],

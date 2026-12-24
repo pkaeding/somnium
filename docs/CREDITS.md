@@ -67,6 +67,9 @@ Deep-sky objects (`src/data/deepsky.ts`) are typed in from published values, che
 - The middle of the Galaxy: paths of the stars from the table in [Sagittarius A* cluster](https://en.wikipedia.org/wiki/Sagittarius_A*_cluster); also [Sagittarius A*](https://en.wikipedia.org/wiki/Sagittarius_A*) and [S2](https://en.wikipedia.org/wiki/S2_(star)), December 2026.
 - Why the Sun shines: [Solar core](https://en.wikipedia.org/wiki/Solar_core) and [Proton–proton chain](https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain).
 - How many galaxies: [Hubble Ultra-Deep Field](https://en.wikipedia.org/wiki/Hubble_Ultra-Deep_Field), [Hubble Deep Field](https://en.wikipedia.org/wiki/Hubble_Deep_Field) and [Galaxy](https://en.wikipedia.org/wiki/Galaxy).
+- The pattern in the stars: [Hertzsprung–Russell diagram](https://en.wikipedia.org/wiki/Hertzsprung%E2%80%93Russell_diagram); the stars are those of the HYG catalogue, listed above.
+- The guest star of 1054: [SN 1054](https://en.wikipedia.org/wiki/SN_1054) and [Crab Nebula](https://en.wikipedia.org/wiki/Crab_Nebula).
+- All of time in one year: [Cosmic Calendar](https://en.wikipedia.org/wiki/Cosmic_Calendar).
 - Where gold comes from: [GW170817](https://en.wikipedia.org/wiki/GW170817), [Kilonova](https://en.wikipedia.org/wiki/Kilonova) and [Gold](https://en.wikipedia.org/wiki/Gold).
 - Spinning stars: the fourteen pulsars of the Voyager map as read by [W. R. Johnston](https://www.johnstonsarchive.net/astro/pulsarmap.html). The fastest pulsar is from [Hessels and others, 2006](https://arxiv.org/abs/astro-ph/0601337).
 - How it all ends: the outline follows [Adams and Laughlin, 1997](https://arxiv.org/abs/astro-ph/9701131).

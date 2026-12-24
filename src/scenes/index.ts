@@ -1,3 +1,6 @@
+import { guest } from './guest';
+import { oneyear } from './oneyear';
+import { sorted } from './sorted';
 import { burning } from './burning';
 import { deepfield } from './deepfield';
 import { goldsmith } from './goldsmith';
@@ -99,9 +102,9 @@ export const SECTIONS: readonly { name: string; scenes: readonly SceneDef[] }[] 
   { name: 'Other worlds', scenes: [mercury, saturnRings, jupiterStorms, venusHeat, wet, titan, oceans, io, roundness, skyMars, skyPluto] },
   { name: 'Sun, Moon and Earth', scenes: [sunNow, solarEclipse, lunarEclipse, moonPhases, moonFace, moonrise, dream, origin, tides, dayLength, sundial, seasons] },
   { name: 'The night sky', scenes: [nightSky, birthday, seasonsSky, visibleStars, milkyWayBand, perseids, aurora, satellites, cultures, poleStarScene, twinkle, whatIf] },
-  { name: 'Stars', scenes: [neighbourhood, starDrift, starColours, burning, starBirth, life, wink, skyExoplanet, hunt, neighbours] },
+  { name: 'Stars', scenes: [neighbourhood, starDrift, starColours, sorted, burning, starBirth, life, guest, wink, skyExoplanet, hunt, neighbours] },
   { name: 'Black holes and extremes', scenes: [squeeze, fallIn, heart, pulsars, ripples, goldsmith, lens, quasar] },
-  { name: 'Galaxies and beyond', scenes: [grandTour, deepfield, arms, darkMatter, localGroup, collision, lightTime, expansion, darkNight, oldest, ending] },
+  { name: 'Galaxies and beyond', scenes: [grandTour, oneyear, deepfield, arms, darkMatter, localGroup, collision, lightTime, expansion, darkNight, oldest, ending] },
   { name: 'How we know', scenes: [ladder, measureEarth, parallax, weighing, hidden, ghosts, cepheid, starlight, skylight, galileo, telescope, earthscope] },
   { name: 'Journeys', scenes: [moving, rocket, floating, steer, lagrange, edge, apollo, marsLife, sling, voyager, voyage, visitors] },
   { name: 'Space and life on Earth', scenes: [sailing, rainbow, dinoSky, chicxulub, asteroids, deflect, iceAges, coldSnap, solarStorms, stardust, madeOf, radio] },

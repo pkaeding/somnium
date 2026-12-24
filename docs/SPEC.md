@@ -125,6 +125,9 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | What is in the middle of our galaxy? | `middle-of-the-galaxy` | Ten stars on their measured paths round Sagittarius A*, each weighing it |
 | What keeps the Sun burning? | `why-the-sun-shines` | Protons that bounce and rarely join, and the three joins step by step |
 | How many galaxies are there? | `how-many-galaxies` | The empty spot that Hubble stared at, and what came out of it |
+| Is there a hidden pattern in the stars? | `pattern-in-the-stars` | Real stars sort themselves into the Hertzsprung–Russell diagram; the nearest ones against the ones we see |
+| Has a star ever shone in broad daylight? | `guest-star-of-1054` | The supernova of July 1054 with the real Moon beside it, and the Crab Nebula growing since |
+| What if all of history were one year? | `all-of-time-in-a-year` | The Cosmic Calendar as a ring: the year, December, the last day, the last minute |
 | Where does gold come from? | `where-gold-comes-from` | The neutron star crash of 2017, and all the gold we have as a cube |
 | What are the lighthouses of the sky? | `pulsars` | A spinning star whose beams may or may not cross Earth; hear five of them at true speed; the fourteen-pulsar map on the Voyager record |
 | How will it all end? | `the-end` | One slider from today to a 1 with 106 zeros: the last stars, dead embers, black holes shrinking away, the dark |
