@@ -35,6 +35,10 @@ export const RAW: Readonly<Record<string, Raw>> = {
     words: ['Solar nebula: the cloud of gas and dust that became the Sun and its planets.', 'Protoplanetary disc: the flat spinning disc round a young star, where planets grow.', 'Accretion: growing by collecting more and more pieces.', 'Planetesimal: a building block of planets, a kilometre or more across.', 'Frost line: the distance from the Sun beyond which it was cold enough for water to freeze. Giant planets began outside it.'],
     links: ['Formation and evolution of the Solar System', 'Nebular hypothesis', 'Protoplanetary disk', 'HL Tauri'],
   },
+  'where-the-solar-system-ends': {
+    words: ['Kuiper belt: the ring of icy worlds beyond Neptune, named after Gerard Kuiper.', 'Heliosphere: the bubble blown by the Sun’s wind.', 'Heliopause: its edge, where the gas between the stars takes over.', 'Oort cloud: the far shell of icy lumps, named after Jan Oort.', 'Trans-Neptunian object: anything that goes round the Sun beyond Neptune.', 'Hill sphere: the space in which one body’s pull can hold on to things, against its neighbours.'],
+    links: ['Oort cloud', 'Kuiper belt', 'Heliosphere', 'Sedna (dwarf planet)', 'NASA: where is Voyager now? = https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/'],
+  },
   'is-pluto-a-planet': {
     words: ['Dwarf planet: a round world that circles the Sun but has not cleared its path. Pluto, Eris, Ceres, Haumea and Makemake are the official five.', 'International Astronomical Union (IAU): the body of astronomers that voted on the meaning of “planet” in 2006.', 'Hydrostatic equilibrium: being heavy enough for gravity to pull you round.', 'Clearing the neighbourhood: having swept up, thrown out or taken control of everything else near your orbit.', 'Trans-Neptunian object: anything that circles the Sun beyond Neptune.'],
     links: ['IAU definition of planet', 'Dwarf planet', 'Eris (dwarf planet)', 'Ceres (dwarf planet)', `NASA: Pluto = ${NASA}/dwarf-planets/pluto/`],
@@ -328,6 +332,10 @@ export const RAW: Readonly<Record<string, Raw>> = {
   'light-time': {
     words: ['Look-back time: how long ago the light that you see now set out.', 'Light-second and light-minute: how far light goes in that time. The Moon is 1.3 light-seconds away.', 'Light cone: everything whose light can have reached you by now.', 'Ole Rømer: the astronomer who first showed, in 1676, that light takes time.'],
     links: ['Speed of light', 'Light-year', 'Ole Rømer', 'Light cone'],
+  },
+  'galaxy-that-eats-galaxies': {
+    words: ['Sagittarius Dwarf Spheroidal Galaxy: the small galaxy that ours is pulling apart.', 'Tidal stream: a trail of stars torn from a small galaxy or a star cluster.', 'Tidal force: the difference in pull between the near side and the far side of a thing.', 'Gaia-Enceladus, or the Gaia Sausage: a galaxy that ours swallowed about ten billion years ago.', 'Galactic halo: the huge, thin ball of old stars and dark matter round our galaxy’s disc.', 'Dwarf galaxy: a small one, with up to a few billion stars.'],
+    links: ['Sagittarius Dwarf Spheroidal Galaxy', 'Stellar streams = https://en.wikipedia.org/wiki/Stellar_kinematics#Stellar_streams', 'Gaia Sausage', 'ESA: Gaia = https://www.cosmos.esa.int/web/gaia'],
   },
   'kinds-of-galaxies': {
     words: ['Hubble sequence, or tuning fork: the chart of galaxy shapes, drawn up by Edwin Hubble in 1926.', 'Elliptical galaxy: a round or oval swarm of mostly old stars.', 'Lenticular galaxy: one shaped like a lens, a disc without arms.', 'Barred spiral: a spiral with a bar of stars across its middle.', 'Irregular galaxy: one with no clear shape.', 'Galaxy merger: two galaxies becoming one.'],

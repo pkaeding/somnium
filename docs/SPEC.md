@@ -133,6 +133,8 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | How big is the universe? | `how-big-is-the-universe` | Step back from the Earth to the edge of sight, in rings of the right size |
 | What happened in the first few minutes? | `first-three-minutes` | Protons and neutrons in a box, cooling into hydrogen and the first helium |
 | What is the universe made of? | `what-the-universe-is-made-of` | 3,000 dots shared out between atoms, dark matter, light and dark energy, at any age |
+| Where does the solar system end? | `where-the-solar-system-ends` | Step out past the Kuiper belt, the Sun's wind and Sedna to the Oort cloud |
+| Does our galaxy eat other galaxies? | `galaxy-that-eats-galaxies` | A small galaxy pulled into a stream of stars over five billion years, worked out star by star |
 | How big can a star get? | `how-big-can-stars-get` | A row of real stars to scale, from the Earth to one that would swallow Jupiter |
 | What is the strongest magnet of all? | `strongest-magnet` | A magnetar, what its field would do to you at each distance, and a starquake |
 | What is the brightest explosion of all? | `brightest-explosion` | A gamma-ray burst from the side and down the beam, and why we miss most of them |

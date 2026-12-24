@@ -67,6 +67,8 @@ Deep-sky objects (`src/data/deepsky.ts`) are typed in from published values, che
 - The middle of the Galaxy: paths of the stars from the table in [Sagittarius A* cluster](https://en.wikipedia.org/wiki/Sagittarius_A*_cluster); also [Sagittarius A*](https://en.wikipedia.org/wiki/Sagittarius_A*) and [S2](https://en.wikipedia.org/wiki/S2_(star)), December 2026.
 - Why the Sun shines: [Solar core](https://en.wikipedia.org/wiki/Solar_core) and [Proton–proton chain](https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain).
 - How many galaxies: [Hubble Ultra-Deep Field](https://en.wikipedia.org/wiki/Hubble_Ultra-Deep_Field), [Hubble Deep Field](https://en.wikipedia.org/wiki/Hubble_Deep_Field) and [Galaxy](https://en.wikipedia.org/wiki/Galaxy).
+- The solar system's edge: [Oort cloud](https://en.wikipedia.org/wiki/Oort_cloud), and Voyager 1's distance from [NASA](https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/).
+- The galaxy that eats: [Sagittarius Dwarf Spheroidal Galaxy](https://en.wikipedia.org/wiki/Sagittarius_Dwarf_Spheroidal_Galaxy) and [Gaia Sausage](https://en.wikipedia.org/wiki/Gaia_Sausage). The simulation is ours.
 - Kinds of galaxy: [Galaxy morphological classification](https://en.wikipedia.org/wiki/Galaxy_morphological_classification).
 - How big is everything: [Observable universe](https://en.wikipedia.org/wiki/Observable_universe), [Laniakea](https://en.wikipedia.org/wiki/Laniakea_Supercluster) and [Oort cloud](https://en.wikipedia.org/wiki/Oort_cloud).
 - The first few minutes: [Big Bang nucleosynthesis](https://en.wikipedia.org/wiki/Big_Bang_nucleosynthesis) and [Chronology of the universe](https://en.wikipedia.org/wiki/Chronology_of_the_universe).

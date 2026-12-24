@@ -18,4 +18,5 @@ export const NICKNAMES: Readonly<Record<string, string>> = {
   'how-big-can-stars-get': 'largest star supergiant betelgeuse uy scuti stephenson size', 'strongest-magnet': 'magnetar magnetism neutron star starquake', 'brightest-explosion': 'gamma ray burst grb hypernova boat jet', 'rain-from-space': 'cosmic rays muon air shower radiation particle',
   'mars-seas': 'mars ocean water lakes rivers oceanus borealis hellas',
   'kinds-of-galaxies': 'hubble tuning fork elliptical spiral barred lenticular irregular shapes', 'what-the-universe-is-made-of': 'dark energy dark matter percent composition lambda', 'first-three-minutes': 'big bang nucleosynthesis helium hydrogen beginning', 'how-big-is-the-universe': 'observable universe size powers of ten scale laniakea',
+  'where-the-solar-system-ends': 'edge oort cloud kuiper belt heliopause heliosphere sedna voyager', 'galaxy-that-eats-galaxies': 'sagittarius dwarf stream tidal cannibalism gaia enceladus sausage merger',
 };

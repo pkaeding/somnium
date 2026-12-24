@@ -1,3 +1,5 @@
+import { feastScene } from './feast';
+import { fringe } from './fringe';
 import { kinds } from './kinds';
 import { minutes } from './minutes';
 import { recipe } from './recipe';
@@ -107,13 +109,13 @@ import type { SceneDef } from './types';
 
 /** The list, section by section. "Next" follows the same order. */
 export const SECTIONS: readonly { name: string; scenes: readonly SceneDef[] }[] = [
-  { name: 'The solar system', scenes: [solarSystem, orbitalPlanes, sizes, grapefruit, retrograde, comets, planetBirth, planethood, tipped, meet, calendar] },
+  { name: 'The solar system', scenes: [solarSystem, orbitalPlanes, sizes, grapefruit, retrograde, comets, planetBirth, planethood, tipped, meet, calendar, fringe] },
   { name: 'Other worlds', scenes: [mercury, saturnRings, jupiterStorms, venusHeat, wet, titan, oceans, io, roundness, marsSea, skyMars, skyPluto] },
   { name: 'Sun, Moon and Earth', scenes: [sunNow, solarEclipse, lunarEclipse, moonPhases, moonFace, moonrise, dream, origin, tides, dayLength, sundial, seasons] },
   { name: 'The night sky', scenes: [nightSky, birthday, seasonsSky, visibleStars, milkyWayBand, perseids, aurora, satellites, cultures, poleStarScene, twinkle, whatIf] },
   { name: 'Stars', scenes: [neighbourhood, starDrift, starColours, sorted, burning, starBirth, life, guest, wink, skyExoplanet, hunt, neighbours] },
   { name: 'Black holes and extremes', scenes: [giants, squeeze, fallIn, heart, pulsars, magnet, ripples, goldsmith, bang, rain, lens, quasar] },
-  { name: 'Galaxies', scenes: [grandTour, deepfield, kinds, arms, darkMatter, localGroup, collision] },
+  { name: 'Galaxies', scenes: [grandTour, deepfield, kinds, arms, darkMatter, localGroup, feastScene, collision] },
   { name: 'The whole universe', scenes: [scales, lightTime, expansion, darkNight, minutes, oldest, recipe, oneyear, ending] },
   { name: 'How we know', scenes: [ladder, measureEarth, parallax, weighing, hidden, ghosts, cepheid, starlight, skylight, galileo, telescope, earthscope] },
   { name: 'Journeys', scenes: [moving, rocket, floating, steer, lagrange, edge, apollo, marsLife, sling, voyager, voyage, visitors] },
