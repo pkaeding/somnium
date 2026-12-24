@@ -32,10 +32,10 @@ test('accessibility checker: every kind of panel, on a big screen and a phone', 
 
 test('keyboard only: open a section, choose a scene, steer the sky, and hear what changed', async ({ sky, page }) => {
   await sky.open();
-  const section = page.locator('#questions summary', { hasText: 'Stars and black holes' });
+  const section = page.locator('#questions summary', { hasText: 'Black holes and extremes' });
   await section.focus();
   await page.keyboard.press('Space');
-  await expect(page.locator('#questions details[open] h2')).toHaveText('Stars and black holes');
+  await expect(page.locator('#questions details[open] h2')).toHaveText('Black holes and extremes');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   await expect(page.locator('#question')).toBeFocused();

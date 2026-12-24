@@ -18,7 +18,7 @@ test('the list is in sections, one open at a time, and follows the scene', async
   expect(entry!.y + entry!.height).toBeLessThanOrEqual(menu!.y + menu!.height + 1);
   // Arriving some other way opens the right section too.
   await sky.load('ripples');
-  await expect(open).toHaveText(['Stars and black holes']);
+  await expect(open).toHaveText(['Black holes and extremes']);
   await expect(page.locator('#questions button[aria-current=true]')).toBeInViewport();
 });
 

@@ -61,6 +61,9 @@ Deep-sky objects (`src/data/deepsky.ts`) are typed in from published values, che
 - The star that winks: [Algol](https://en.wikipedia.org/wiki/Algol).
 - Spiral arms: [Density wave theory](https://en.wikipedia.org/wiki/Density_wave_theory) and [Spiral galaxy](https://en.wikipedia.org/wiki/Spiral_galaxy).
 - Reaching the stars: [Space travel under constant acceleration](https://en.wikipedia.org/wiki/Space_travel_under_constant_acceleration), [Proxima Centauri](https://en.wikipedia.org/wiki/Proxima_Centauri), [Parker Solar Probe](https://en.wikipedia.org/wiki/Parker_Solar_Probe) and [Breakthrough Starshot](https://en.wikipedia.org/wiki/Breakthrough_Starshot).
+- Mercury's Sun: [Mercury](https://en.wikipedia.org/wiki/Mercury_(planet)), December 2026.
+- When planets meet: [Great conjunction](https://en.wikipedia.org/wiki/Great_conjunction) and [Star of Bethlehem](https://en.wikipedia.org/wiki/Star_of_Bethlehem). The meetings themselves are worked out with astronomy-engine.
+- Squeezing the Sun: [Neutron star](https://en.wikipedia.org/wiki/Neutron_star), [White dwarf](https://en.wikipedia.org/wiki/White_dwarf) and [Schwarzschild radius](https://en.wikipedia.org/wiki/Schwarzschild_radius).
 - Spinning stars: the fourteen pulsars of the Voyager map as read by [W. R. Johnston](https://www.johnstonsarchive.net/astro/pulsarmap.html). The fastest pulsar is from [Hessels and others, 2006](https://arxiv.org/abs/astro-ph/0601337).
 - How it all ends: the outline follows [Adams and Laughlin, 1997](https://arxiv.org/abs/astro-ph/9701131).
 - The oldest light: the nine-year map from [NASA’s WMAP spacecraft](https://lambda.gsfc.nasa.gov/product/wmap/dr5/) (WMAP Science Team). Ages and distances use the shares of matter and dark energy measured by the Planck spacecraft in 2018. The farthest galaxy: [MoM-z14](https://www.unige.ch/sciences/astro/cosmicdawn/press-releases/MoMz14).

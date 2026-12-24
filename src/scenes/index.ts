@@ -1,3 +1,6 @@
+import { mercury } from './mercury';
+import { meet } from './meet';
+import { squeeze } from './squeeze';
 import { planethood } from './planethood';
 import { wink } from './wink';
 import { arms } from './arms';
@@ -88,12 +91,13 @@ import type { SceneDef } from './types';
 
 /** The list, section by section. "Next" follows the same order. */
 export const SECTIONS: readonly { name: string; scenes: readonly SceneDef[] }[] = [
-  { name: 'The solar system', scenes: [solarSystem, orbitalPlanes, sizes, grapefruit, retrograde, comets, planetBirth, planethood, tipped, calendar] },
-  { name: 'Other worlds', scenes: [saturnRings, jupiterStorms, venusHeat, wet, titan, oceans, io, roundness, skyMars, skyPluto] },
+  { name: 'The solar system', scenes: [solarSystem, orbitalPlanes, sizes, grapefruit, retrograde, comets, planetBirth, planethood, tipped, meet, calendar] },
+  { name: 'Other worlds', scenes: [mercury, saturnRings, jupiterStorms, venusHeat, wet, titan, oceans, io, roundness, skyMars, skyPluto] },
   { name: 'Sun, Moon and Earth', scenes: [sunNow, solarEclipse, lunarEclipse, moonPhases, moonFace, moonrise, dream, origin, tides, dayLength, sundial, seasons] },
   { name: 'The night sky', scenes: [nightSky, birthday, seasonsSky, visibleStars, milkyWayBand, perseids, aurora, satellites, cultures, poleStarScene, twinkle, whatIf] },
-  { name: 'Stars and black holes', scenes: [neighbourhood, starDrift, starColours, starBirth, life, wink, skyExoplanet, hunt, neighbours, pulsars, fallIn, ripples] },
-  { name: 'Galaxies and beyond', scenes: [grandTour, arms, darkMatter, lens, quasar, localGroup, collision, lightTime, expansion, darkNight, oldest, ending] },
+  { name: 'Stars', scenes: [neighbourhood, starDrift, starColours, starBirth, life, wink, skyExoplanet, hunt, neighbours] },
+  { name: 'Black holes and extremes', scenes: [squeeze, fallIn, pulsars, ripples, lens, quasar] },
+  { name: 'Galaxies and beyond', scenes: [grandTour, arms, darkMatter, localGroup, collision, lightTime, expansion, darkNight, oldest, ending] },
   { name: 'How we know', scenes: [ladder, measureEarth, parallax, weighing, hidden, ghosts, cepheid, starlight, skylight, galileo, telescope, earthscope] },
   { name: 'Journeys', scenes: [moving, rocket, floating, steer, lagrange, edge, apollo, marsLife, sling, voyager, voyage, visitors] },
   { name: 'Space and life on Earth', scenes: [sailing, rainbow, dinoSky, chicxulub, asteroids, deflect, iceAges, coldSnap, solarStorms, stardust, madeOf, radio] },

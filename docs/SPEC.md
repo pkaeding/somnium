@@ -119,6 +119,9 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Why does one star go dim every three days? | `the-star-that-winks` | Algol's two stars circle, and their real sizes draw the dip |
 | What are the arms of a spiral galaxy? | `why-galaxies-have-arms` | Painted arms wind up and vanish; a jam of stars lasts |
 | How far could you travel in one lifetime? | `could-we-reach-the-stars` | Two clocks on a ship that never stops pushing; then a race with real craft |
+| Where does the Sun rise twice? | `mercurys-backwards-sun` | Mercury's three turns in two laps, from above and from the ground |
+| What was the Star of Bethlehem? | `when-planets-meet` | Jupiter and Saturn meet in 7 BC, 1623, 2020 and 2040, in the sky and in space |
+| Could the Sun turn into a black hole? | `squeeze-the-sun` | Squeeze the Sun or the Earth past the two last stops |
 | What are the lighthouses of the sky? | `pulsars` | A spinning star whose beams may or may not cross Earth; hear five of them at true speed; the fourteen-pulsar map on the Voyager record |
 | How will it all end? | `the-end` | One slider from today to a 1 with 106 zeros: the last stars, dead embers, black holes shrinking away, the dark |
 | How did people cross oceans by the stars? | `star-sailing` | Sail from Tahiti to Hawaiʻi: the pole star, the Southern Cross, the star overhead, and the 32 houses of the star compass |
