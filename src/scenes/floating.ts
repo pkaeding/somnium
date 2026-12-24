@@ -38,7 +38,7 @@ export const floating: SceneDef = {
   answer: [
     'Because they are falling. So is their ship, at the same rate, so nothing presses them to the floor. There is plenty of gravity up there: at the Space Station it is still almost nine-tenths as strong as on the ground.',
     'Then why don’t they hit the Earth? Isaac Newton imagined a cannon on a very high mountain. Fire it gently and the ball curves down to the ground. Fire it harder and it lands farther off. Hard enough, and the ground curves away as fast as the ball falls. It falls for ever, and never lands.',
-    'That is all an orbit is: falling, and missing.',
+    'That is all an orbit is: falling, and missing. Engineers call it free fall.',
   ],
   perView: true,
   setup(app) {

@@ -29,8 +29,8 @@ const frame = (a: App, i: boolean) => a.go(orbitView('sun', who.id === 'borisov'
 export const visitors: SceneDef = {
   id: 'visitors-from-other-stars', q: null, title: 'Visitors from other stars', question: 'Has anything come here from another star?',
   answer: [
-    'Yes, three times that we know of. Each was a small thing that had drifted between the stars for perhaps billions of years. It fell past the Sun once, and is now on its way out for good.',
-    'How do we know they aren’t ours? Speed. Things that belong to the Sun go round in closed loops. These came in too fast for the Sun to hold, so their paths are open: in from one side, out at the other.',
+    'Yes, three times that we know of: ʻOumuamua, Borisov and ATLAS. Each was a small thing that had drifted between the stars for perhaps billions of years. It fell past the Sun once, and is now on its way out for good.',
+    'How do we know they aren’t ours? Speed. Things that belong to the Sun go round in closed loops. These came in too fast for the Sun to hold, so their paths are open, or hyperbolic: in from one side, out at the other.',
     'Many more must pass through unseen. The first was found only in 2017, because only now are our telescopes good enough to spot something so small and quick.',
   ],
   perView: true,

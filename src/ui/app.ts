@@ -1,3 +1,4 @@
+import { more } from '../data/more';
 import { hush } from './play';
 import { rateLabel } from '../core/clock';
 import { altAz } from '../core/observer';
@@ -309,6 +310,9 @@ export class App {
     const rest = this.$('#answer');
     rest.hidden = s.answer.length < 2;
     rest.replaceChildren(...s.answer.slice(1).map((p) => el('p', {}, p)));
+    const { words, links } = more(s.id);
+    this.$('#words').replaceChildren(...words.flatMap((w) => [el('dt', {}, w.term), el('dd', {}, w.meaning)]));
+    this.$('#links').replaceChildren(...links.map((l) => el('li', {}, el('a', { href: l.href, target: '_blank', rel: 'noopener' }, l.label), l.wikipedia ? ' (Wikipedia)' : '')));
     const views = this.$('#views');
     views.hidden = s.views.length < 2;
     views.replaceChildren(...s.views.map((v) => {

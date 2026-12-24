@@ -42,8 +42,8 @@ export const rocket: SceneDef = {
   id: 'why-rockets-are-so-big', q: null, title: 'Why rockets are so big', question: 'Why does it take such a big rocket to lift so little?',
   answer: [
     'Because a rocket has to carry its fuel, and then carry more fuel to lift that fuel, and more again to lift that.',
-    'Each bit of extra speed doesn’t add to the weight. It multiplies it. To reach orbit, a rocket on the ground must be nearly all fuel, with a few per cent for the thing you want to send.',
-    'The trick is to throw parts of it away. An empty tank is dead weight, so the rocket drops it and goes on with a smaller one. Try reaching orbit in one piece.',
+    'Each bit of extra speed doesn’t add to the weight. It multiplies it. That rule is the rocket equation, which Konstantin Tsiolkovsky published in 1903. To reach orbit, a rocket on the ground must be nearly all fuel, with a few per cent for the thing you want to send.',
+    'The trick is to throw parts of it away. An empty tank is dead weight, so the rocket drops it and goes on with a smaller one. Each part is called a stage. Try reaching orbit in one piece.',
   ],
   perView: true,
   setup(app) {

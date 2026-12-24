@@ -33,7 +33,7 @@ const reset = () => { thrown = -1; };
 export const tipped: SceneDef = {
   id: 'uranus-on-its-side', q: null, title: 'The planet on its side', question: 'Why is Uranus lying down?',
   answer: [
-    'Most planets spin more or less upright as they go round the Sun. Uranus lies on its side and rolls. Its rings and moons go round its middle, so they are tipped over too.',
+    'Most planets spin more or less upright as they go round the Sun. Uranus lies on its side and rolls, with an axial tilt of 98 degrees. Its rings and moons go round its middle, so they are tipped over too.',
     'That makes for very strange seasons. Each pole gets about 42 years of daylight, and then 42 years of night.',
     'Nobody saw how it happened. The best guess is that something at least as big as the Earth crashed into it when it was young, and knocked it over.',
   ],

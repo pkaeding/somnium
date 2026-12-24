@@ -52,10 +52,10 @@ const graph = (app: App): void => app.chart({ title: 'Distance from the middle, 
 export const fallIn: SceneDef = {
   id: 'black-hole', q: null, title: 'Falling into a black hole', question: 'What would you see if you fell into a black hole?',
   answer: [
-    'Darkness ahead, but never all around. As you fall, the black disc grows and the whole sky bends round it. When you cross the edge, the point of no return, it covers only about an eighth of your whole sky, and nothing marks the moment. You can still see the stars behind you.',
+    'Darkness ahead, but never all around. As you fall, the black disc grows and the whole sky bends round it. When you cross the edge, the point of no return, called the event horizon, it covers only about an eighth of your whole sky, and nothing marks the moment. You can still see the stars behind you.',
     'Inside, the middle is no longer a place ahead of you. It is a time in your future, and no rocket can avoid it any more than it can avoid tomorrow.',
     'Someone watching from afar sees something quite different. You slow down, turn red and fade at the edge, and they never see you cross.',
-    'Size matters. A small black hole would pull you into a string long before the edge. With a giant one you would cross without feeling a thing.',
+    'Size matters. A small black hole would pull you into a string long before the edge, which really is called spaghettification. With a giant one you would cross without feeling a thing.',
   ],
   setup(app) {
     r = TOP; running = true; hole = 1; watch = 0; drawn = '';

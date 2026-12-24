@@ -46,7 +46,7 @@ function open(app: App, id: string): void {
 export const oldest: SceneDef = {
   id: 'oldest-light', q: null, title: 'The oldest light', question: 'What is the farthest thing we can see?',
   answer: [
-    'A glow that fills the whole sky, left over from when the universe was young. Our eyes can’t see it, but a radio dish pointed at any empty patch of sky picks it up.',
+    'A glow that fills the whole sky, left over from when the universe was young. Our eyes can’t see it, but a radio dish pointed at any empty patch of sky picks it up. It is called the cosmic microwave background.',
     'Looking far away is looking back in time, because light takes time to arrive. Look far enough and you reach a time before there were any galaxies or stars, when everything was filled with hot, glowing fog. About 370,000 years after the start the fog cleared, and light could travel freely for the first time. That light is still arriving.',
     'It is a wall we can’t see past, not an edge. The universe goes on beyond it, but nothing that shone earlier got through the fog.',
     'The glow is almost perfectly even. Its faint blotches differ by about one part in 100,000. Yet those tiny differences are where everything came from: slightly crowded places pulled in more, and more, until they became galaxies, stars and us.',

@@ -31,7 +31,7 @@ const whole = (n: number, d = 2) => Number(n.toPrecision(d)).toLocaleString('en-
 export const parallax: SceneDef = {
   id: 'parallax', q: null, title: 'Measuring the stars', question: 'How do we know how far away the stars are?',
   answer: [
-    'By watching them sway. Hold up a thumb and blink one eye, then the other: it jumps against the background. Each year Earth carries us from one side of the Sun to the other, and the nearest stars jump in the same way. The smaller the jump, the farther the star.',
+    'By watching them sway. Hold up a thumb and blink one eye, then the other: it jumps against the background. Each year Earth carries us from one side of the Sun to the other, and the nearest stars jump in the same way. The smaller the jump, the farther the star. The jump is called parallax.',
     'The real sway is so small that nobody managed to measure it until 1838, when Friedrich Bessel caught the star 61 Cygni moving. Long before that, astronomers had looked, seen nothing, and taken it as a sign that Earth stands still. They could not believe the stars were that far away.',
     'Space telescopes now do this for well over a billion stars. For those too far away to sway measurably, astronomers compare how bright certain kinds of star look with how bright they are known to be, checked against nearby ones measured this way.',
     'Here the sway is made thousands of times too big, by the amount shown. Every star in view is treated the same, so the ones that move most really are the nearest.',

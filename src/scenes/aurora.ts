@@ -35,7 +35,7 @@ export const aurora: SceneDef = {
   answer: [
     'Air, glowing because it is being hit. The Sun blows a wind of charged particles, and Earth’s magnetic field catches some of their energy. It sends electrons racing down toward the poles, where they strike the thin air about 100 km up and higher.',
     'Each gas glows in its own colours. Oxygen gives the green, and a deep red much higher up. Nitrogen adds pink and violet along the lower edge on lively nights.',
-    'The lights form a ring round each magnetic pole, all the time, both ends at once. Big outbursts on the Sun make the ring brighter and wider, and then people much farther from the poles can see it. Drag the slider to widen it.',
+    'The proper name is the aurora: borealis in the north, australis in the south. The lights form a ring round each magnetic pole, the auroral oval, all the time, both ends at once. Big outbursts on the Sun make the ring brighter and wider, and then people much farther from the poles can see it. Drag the slider to widen it.',
     'The ring’s place and the heights of the colours are real averages. The shapes of the curtains are made up. By eye the lights are paler than in photographs, because our colour vision is poor in the dark: tick the box to compare.',
   ],
   setup(app) {

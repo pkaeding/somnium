@@ -60,8 +60,8 @@ export const hunt: SceneDef = {
   id: 'hidden-worlds', q: null, title: 'Finding hidden worlds', question: 'How do we find planets we can’t see?',
   answer: [
     'By watching their stars. A planet beside its star is lost in the glare, like a moth beside a searchlight. But it gives itself away in two ways: it can block a little of the light, and it always pulls the star about.',
-    `The dip: if the orbit is lined up with us, the star dims each time the planet crosses. That is how about three in four of the nearly ${(Math.ceil(FOUND.all / 100) * 100).toLocaleString('en-US')} planets we know of were found.`,
-    'The wobble: planet and star circle the balance point between them. The star’s light shifts a little toward blue as it comes our way and toward red as it goes. The first planet of a Sun-like star was found like this in 1995.',
+    `The dip: if the orbit is lined up with us, the star dims each time the planet crosses. That is a transit, and it is how about three in four of the nearly ${(Math.ceil(FOUND.all / 100) * 100).toLocaleString('en-US')} planets we know of were found.`,
+    'The wobble, or radial velocity method: planet and star circle the balance point between them. The star’s light shifts a little toward blue as it comes our way and toward red as it goes. The first planet of a Sun-like star was found like this in 1995.',
     'Both ways favour big planets close to their stars. An Earth hides about one ten-thousandth of its star’s light, once a year, and only if it is lined up. So the lists are full of strange, hot giants, and that says as much about our searching as about what is out there.',
   ],
   setup(app) {

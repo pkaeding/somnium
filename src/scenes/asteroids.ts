@@ -34,7 +34,7 @@ export const asteroids: SceneDef = {
     'Yes, one day. But nothing big is known to be on its way. Every dot here is a real asteroid roughly a kilometre wide or more whose path comes near ours. Orange ones cross Earth’s distance from the Sun.',
     'Crossing is not hitting. Space is huge and Earth is tiny, and most of these paths pass above or below ours. The dots are drawn enormously too big, and the background stars are left out so that every dot is an asteroid.',
     'Nearly all the giants have been found, and none can hit in the next hundred years. The worry is the middling ones, big enough to wreck a city or a country. More than half of those over 140 metres are still unfound.',
-    'We can do something about it, given warning. In 2022 NASA’s DART craft flew into a 160-metre asteroid moon on purpose, and shortened its orbit by 33 minutes.',
+    'We can do something about it, given warning. In 2022 NASA’s DART craft flew into the 160-metre asteroid moon Dimorphos on purpose, and shortened its orbit by 33 minutes.',
   ],
   setup(app) {
     size = Math.log10(140);

@@ -57,7 +57,7 @@ const redraw = (app: App, key: string, draw: (a: App) => void): void => { if (da
 export const iceAges: SceneDef = {
   id: 'ice-ages', q: null, title: 'The ice ages', question: 'Why do ice ages come and go?',
   answer: [
-    'Because Earth’s path and lean keep changing, very slowly, as the Moon and the other planets tug on us. The orbit goes from nearly round to slightly oval. The axis nods between about 22 and 24.5 degrees, and wobbles like a top.',
+    'Because Earth’s path and lean keep changing, very slowly, as the Moon and the other planets tug on us. The orbit goes from nearly round to slightly oval. The axis nods between about 22 and 24.5 degrees, and wobbles like a top. These are the Milankovitch cycles, named after Milutin Milanković, who worked out what they do.',
     'None of this changes the year’s total sunlight much. It changes where and when the light falls. What matters most is summer in the far north, where there is land for ice to sit on. If summers are too weak to melt last winter’s snow, it piles up year on year, for thousands of years.',
     'The sky only sets the beat. Earth makes it loud: white ice throws sunlight back, and cold seas soak up carbon dioxide, so cooling brings more cooling.',
     'Twenty thousand years ago ice up to about 3 km thick lay over Canada and northern Europe. So much water was locked up that the sea stood over 120 metres lower, and people could walk from Siberia to Alaska.',

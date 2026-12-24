@@ -61,9 +61,9 @@ const by = (app: App, o: Record<string, () => string>): string => (o[app.viewId]
 export const ladder: SceneDef = {
   id: 'how-we-know', q: null, title: 'How do we know?', question: 'How did anyone measure the universe without leaving home?',
   answer: [
-    'One step at a time, with each answer used to get the next. It starts with the shadow of a stick and ends with the speed of light, and none of it needed a rocket.',
+    'One step at a time, with each answer used to get the next. Astronomers call it the cosmic distance ladder. It starts with the shadow of a stick and ends with the speed of light, and none of it needed a rocket.',
     'Earth: at noon on midsummer the Sun shone straight down a well in Syene, Egypt, but cast a shadow in Alexandria. Around 240 BCE Eratosthenes saw that the difference showed the curve of the ground between them.',
-    'The Moon and Sun: look at something from two far-apart places and it shifts against what lies behind. If you know how far apart you stood, the shift tells you the distance.',
+    'The Moon and Sun: look at something from two far-apart places and it shifts against what lies behind. If you know how far apart you stood, the shift tells you the distance. The shift is called parallax.',
     'Light: in 1676 Ole Rømer noticed that eclipses of Jupiter’s moon Io ran late when Jupiter was far away. The moon was on time. The light had farther to come.',
     'The next rung, to the stars, is in “Measuring the stars”.',
   ],

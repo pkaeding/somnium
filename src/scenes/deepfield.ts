@@ -27,7 +27,7 @@ export const deepfield: SceneDef = {
   id: 'how-many-galaxies', q: null, title: 'How many galaxies?', question: 'How many galaxies are there?',
   answer: [
     'At least 200 billion within sight, and perhaps ten times that. That’s 25 or more for every person alive, each with its millions or billions of stars.',
-    'We know because somebody stared at nothing. In 2003 and 2004 the Hubble telescope was pointed at a spot of sky that looked empty, a tenth as wide as the Moon, and left to gather light for eleven days.',
+    'We know because somebody stared at nothing. In 2003 and 2004 the Hubble telescope was pointed at a spot of sky that looked empty, a tenth as wide as the Moon, and left to gather light for eleven days. The picture is called the Hubble Ultra-Deep Field.',
     'The spot was not empty. It held about 10,000 galaxies. And there is no reason to think that it’s special: any other spot would do.',
   ],
   perView: true,

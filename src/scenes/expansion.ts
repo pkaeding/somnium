@@ -27,7 +27,7 @@ function open(app: App): void {
 export const expansion: SceneDef = {
   id: 'expansion', q: null, title: 'The expanding universe', question: 'Is the universe really getting bigger?',
   answer: [
-    'Yes. Distant galaxies are all moving away from us, and the farther off they are, the faster they go: twice as far, twice as fast. That is just what you would see if space itself were stretching everywhere at once.',
+    'Yes. Distant galaxies are all moving away from us, and the farther off they are, the faster they go: twice as far, twice as fast. This is the Hubble–Lemaître law. It is just what you would see if space itself were stretching everywhere at once.',
     'It does not mean we are at the centre. Stay with any other galaxy and it looks the same from there. Think of raisins in rising dough: every raisin sees all the others move off, and none is in the middle.',
     'Things held together do not stretch. Gravity wins inside galaxies and clusters, so you, the solar system and the Milky Way are not growing. Andromeda is even coming toward us.',
     'Run it backwards and everything was closer together, hotter and denser. About 13.8 billion years ago it was all packed tightly: the Big Bang. That was not an explosion at one spot. It happened everywhere.',

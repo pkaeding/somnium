@@ -33,7 +33,7 @@ export const jupiterStorms: SceneDef = {
   id: 'jupiters-storms', q: null, title: 'Storms on Jupiter', question: 'What is Jupiter’s Great Red Spot?',
   answer: [
     'A storm, wider than the whole Earth. People have watched it since at least 1831. It turns once in about four and a half days, with winds of over 400 km an hour round its rim.',
-    'It lasts so long because there is no ground for it to blow itself out on. Below the clouds the gas just gets thicker. And it rolls like a ball between two streams of wind that go opposite ways, which keep it spinning.',
+    'It lasts so long because there is no ground for it to blow itself out on. Below the clouds the gas just gets thicker. And it rolls like a ball between two streams of wind that go opposite ways, which keep it spinning. A storm that turns this way, round high pressure, is an anticyclone.',
     'It is shrinking. A century ago nearly three Earths would have fitted side by side in it. Now there is room for little more than one.',
   ],
   perView: true,

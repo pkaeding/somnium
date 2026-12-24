@@ -68,7 +68,7 @@ const outcome = (): string => {
 export const sling: SceneDef = {
   id: 'slingshot', q: null, title: 'Stealing speed', question: 'How do you fly faster without any fuel?',
   answer: [
-    'Fall past a moving planet. It pulls you along, and you leave with some of its speed. Aim differently and it slows you down instead, or throws you up out of the plane of the planets.',
+    'Fall past a moving planet. It pulls you along, and you leave with some of its speed. This is a gravity assist, or slingshot. Aim differently and it slows you down instead, or throws you up out of the plane of the planets.',
     'Seen from Jupiter there is no trick: a craft falls in, swings round, and leaves exactly as fast as it came, just in another direction. But Jupiter itself is doing 13 km a second. Turn your path so that you leave the way Jupiter is going, and its speed is added to yours.',
     'It is like bouncing a ball off the front of a moving train. The ball gains, and the train slows by an amount nobody will ever notice.',
     'Here you start as Voyager 2 did in 1979, arriving at its real speed and from its real direction. Its rocket alone would only have carried it a little beyond Jupiter. All you choose is how close to pass and on which side.',

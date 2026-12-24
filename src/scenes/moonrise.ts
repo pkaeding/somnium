@@ -54,7 +54,7 @@ const watch = (app: App, ms: number, instant: boolean) => {
 export const moonrise: SceneDef = {
   id: 'big-moon', q: null, title: 'The big rising Moon', question: 'Why does the Moon look so big when it rises?',
   answer: [
-    'It isn’t bigger. It is a trick of the mind. Measured, the rising Moon is the same size as the Moon overhead, or even very slightly smaller, because you are up to an Earth’s radius farther away from it.',
+    'It isn’t bigger. It is a trick of the mind, called the Moon illusion. Measured, the rising Moon is the same size as the Moon overhead, or even very slightly smaller, because you are up to an Earth’s radius farther away from it.',
     'Test it outside: look through the hole of a hole punch, or a sheet of punched paper, held at arm’s length. The Moon fits inside at any hour. The ring here is that hole.',
     'Nobody has fully settled why we are fooled. Trees and houses are part of it, as is our sense that the sky near the horizon is farther away than the sky overhead. The orange colour is real: low down, moonlight crosses far more air, which scatters the blue away. The air also flattens the Moon a little at the very horizon, which is not drawn here.',
     'Those photographs of a gigantic Moon behind a house are honest too. The photographer stood far back and zoomed in. Distance shrinks the house but not the Moon.',

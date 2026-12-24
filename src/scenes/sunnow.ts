@@ -50,7 +50,7 @@ const set = (app: App, ms: number): void => { when = Math.max(FIRST, Math.min(LA
 export const sunNow: SceneDef = {
   id: 'sun-now', q: null, title: 'What is the Sun doing?', question: 'What is the Sun doing right now?',
   answer: [
-    'Coming down from a peak. Every eleven years or so the Sun works itself up, then settles again. It last peaked in October 2024, and should be quiet around 2030.',
+    'Coming down from a peak. Every eleven years or so the Sun works itself up, then settles again. This is the solar cycle. It last peaked in October 2024, and should be quiet around 2030.',
     'You can tell by its spots. Each is a place where knotted magnetism pokes through and holds back the heat from below. A spot is over a thousand degrees cooler than the rest, so it looks dark, though alone in the night sky it would be blinding.',
     'Switch to ultraviolet and it turns inside out. The dark spots become the brightest places, under arches of gas at a million degrees.',
     'Never look at the Sun without proper eclipse glasses, and never through a telescope without a filter made for it.',

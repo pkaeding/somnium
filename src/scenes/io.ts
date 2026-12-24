@@ -30,8 +30,8 @@ export const io: SceneDef = {
   id: 'why-io-erupts', q: null, title: 'The moon that erupts', question: 'Why is Io covered in volcanoes?',
   answer: [
     'Because Jupiter keeps squeezing it. Io is a little bigger than our Moon, and should have gone cold long ago. Instead it has over 400 active volcanoes.',
-    'Io’s path is not quite round. When it comes nearer to Jupiter it is stretched more, and when it moves off it relaxes. All that bending heats the rock inside, as a piece of wire gets hot when you bend it back and forth.',
-    'Left alone, Io would settle into a round path and cool. But for each lap of Ganymede, Europa makes two and Io makes four. So Europa’s tugs always come at the same place, and keep the path from ever becoming round.',
+    'Io’s path is not quite round. When it comes nearer to Jupiter it is stretched more, and when it moves off it relaxes. All that bending heats the rock inside, which is called tidal heating, as a piece of wire gets hot when you bend it back and forth.',
+    'Left alone, Io would settle into a round path and cool. But for each lap of Ganymede, Europa makes two and Io makes four. So Europa’s tugs always come at the same place, and keep the path from ever becoming round. Such a rhythm is an orbital resonance.',
   ],
   perView: true,
   setup(app) {

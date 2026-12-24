@@ -85,6 +85,11 @@ h1 small { display: block; margin-top: 5px; font: italic 400 13px/1.2 var(--seri
 .ctl-toggle label { color: var(--ink); }
 .ctl-choice { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .ctl-read dd { margin: 0; font-variant-numeric: tabular-nums; }
+#more { border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 4px; overflow-wrap: break-word; }
+#more h3 { font: 400 18px/1.2 var(--serif); margin: 0 0 8px; }
+#words, #links { margin: 0 0 18px; font-size: 14px; color: #d6d0c4; }
+#words dt { color: var(--amber); } #words dd { margin: 0 0 9px; }
+#links { list-style: none; padding: 0; color: var(--dim); } #links li { padding: 3px 0; } #links a { color: var(--blue); }
 #next { width: 100%; margin-top: 6px; padding: 9px; border-color: var(--amber); }
 .card-hidden #card { width: auto; }
 .card-hidden #card-body { display: none; }
@@ -174,6 +179,7 @@ h1 small { display: block; margin-top: 5px; font: italic 400 13px/1.2 var(--seri
   .row { gap: 8px; }
   #card-close, #info-close { min-width: 44px; }
   #hits li { padding: 10px 9px; }
+  #links li { padding: 9px 0; }
   /* Below 16 px, phones zoom the page when a box is tapped. */
   #search, select, input[type='datetime-local'], input[type='date'] { font-size: 16px; }
 }

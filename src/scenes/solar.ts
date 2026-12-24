@@ -48,7 +48,7 @@ export const solarSystem: SceneDef = {
 export const orbitalPlanes: SceneDef = {
   id: 'orbital-planes', q: 2, title: 'One flat plane?', question: "Are the planets' orbits on one plane?",
   answer: [
-    'Very nearly. Seen edge-on, the eight planets keep within a few degrees of one another, because they all formed from the same flat spinning disc of gas and dust. The yellow sheet is the plane of Earth\'s orbit, the ecliptic.',
+    'Very nearly. Seen edge-on, the eight planets keep within a few degrees of one another, because they all formed from the same flat spinning disc of gas and dust. The yellow sheet is the plane of Earth\'s orbit, the ecliptic.', 'The flat sheet that an orbit lies in is its orbital plane, and each planet\'s is tilted a little differently. Average them all, giving the most say to the bodies with the most motion, and you get the invariable plane. The planets\' own planes slowly wobble about it, while it stays put. Jupiter\'s is very close to it. Earth\'s is about 1.6 degrees off.',
     'Pluto is the rebel at 17 degrees. The flatness is why, in our sky, the Sun, Moon and planets all follow the same narrow track through the zodiac.',
   ],
   setup(app) {
@@ -132,7 +132,7 @@ const groundSpot = (app: App) => {
 export const solarEclipse: SceneDef = {
   id: 'solar-eclipse', q: 3, title: 'Solar eclipse', question: 'How does a solar eclipse work?',
   answer: [
-    'The Moon passes between us and the Sun, and its shadow lands on Earth. The dark orange cone is the full shadow. It has tapered almost to a point by the time it gets here, so only a spot, usually 100 to 250 km wide, sees a total eclipse. The wide blue cone is where part of the Sun is hidden.',
+    'The Moon passes between us and the Sun, and its shadow lands on Earth. The dark orange cone is the full shadow, the umbra. It has tapered almost to a point by the time it gets here, so only a spot, usually 100 to 250 km wide, sees a total eclipse. The wide blue cone, the penumbra, is where part of the Sun is hidden.',
     'It works because of a coincidence: the Sun is 400 times wider than the Moon, and about 400 times farther away.',
     'Why not every month? The Moon\'s orbit is tilted 5 degrees, so at most new moons the shadow sails over or under Earth. Try “A new moon that misses”.',
   ],
@@ -155,7 +155,7 @@ const lunar = eclipseScene('lunar');
 export const lunarEclipse: SceneDef = {
   id: 'lunar-eclipse', q: 4, title: 'Lunar eclipse', question: 'How does a lunar eclipse work?',
   answer: [
-    'The same three bodies in the other order. The Moon passes through Earth\'s shadow. That shadow is more than two and a half times as wide as the Moon, so the eclipse lasts for hours and everyone on the night side of Earth sees it at once.',
+    'The same three bodies in the other order. The Moon passes through Earth\'s shadow. The full shadow, the umbra, is more than two and a half times as wide as the Moon, so the eclipse lasts for hours and everyone on the night side of Earth sees it at once.',
     'The Moon turns red rather than black because Earth\'s air bends some sunlight into the shadow. Stand on the Moon during one and you would see a ring of every sunrise and sunset on Earth.',
     'It can only happen at full moon, and the same 5 degree tilt means most full moons miss the shadow.',
   ],
@@ -185,8 +185,8 @@ export const moonFace: SceneDef = {
   id: 'moon-face', q: 5, title: "The Moon's one face", question: 'Why do we only see one side of the Moon?',
   answer: [
     'Not because it doesn\'t spin. It spins exactly once per orbit, so it turns just enough to keep the same face toward us. The marker is stuck to the near side: watch it always point at Earth, while turning through every compass direction.',
-    'Now choose “No spin”. The marker holds still against the stars and, in the inset view from Earth, the far side comes round. Tides raised by Earth braked the Moon into this lock long ago.',
-    'Leave it on “Real” and watch the inset closely. The Moon rocks a little, which lets us see 59% of its surface over time. And the far side is not dark: it gets as much sunlight as the near side.',
+    'Now choose “No spin”. The marker holds still against the stars and, in the inset view from Earth, the far side comes round. Tides raised by Earth braked the Moon into this lock long ago. It is called tidal locking.',
+    'Leave it on “Real” and watch the inset closely. The Moon rocks a little, a motion called libration, which lets us see 59% of its surface over time. And the far side is not dark: it gets as much sunlight as the near side.',
   ],
   setup(app) {
     face.mode = 'real';

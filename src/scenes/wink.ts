@@ -32,7 +32,7 @@ function graph(canvas: HTMLCanvasElement): void {
 export const wink: SceneDef = {
   id: 'the-star-that-winks', q: null, title: 'The star that winks', question: 'Why does one star go dim every three days?',
   answer: [
-    'Because it is two stars, circling so close that to the eye they are one. Every 2 days, 20 hours and 49 minutes the dim one passes in front of the bright one and hides most of it. That is an eclipse, seen from 94 light-years away.',
+    'Because it is two stars, circling so close that to the eye they are one. Every 2 days, 20 hours and 49 minutes the dim one passes in front of the bright one and hides most of it. That is an eclipse, seen from 94 light-years away, and such a pair is an eclipsing binary.',
     'Its name is Algol, from the Arabic for “the ghoul’s head”. For ten hours it fades to a third of its light and comes back. You can watch it happen with your own eyes.',
     'Stars like this are how we weigh stars. The timing gives the weights, and the shape of the dip gives the sizes.',
   ],

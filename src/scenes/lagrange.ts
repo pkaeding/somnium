@@ -37,8 +37,8 @@ const far = () => { const p = FIVE[spot - 1]!; return Math.hypot(rock.at[0] - p[
 export const lagrange: SceneDef = {
   id: 'where-to-park-a-telescope', q: null, title: 'Where to park a telescope', question: 'Where do you park a space telescope?',
   answer: [
-    'Not just anywhere: nothing stays still in space. But there are five special places that go round the Sun in step with the Earth. Two of them are 1.5 million km away, four times as far as the Moon.',
-    'The James Webb telescope is at the one on Earth’s night side. From there the Sun, Earth and Moon are always in the same direction. So one sunshade keeps out the heat of all three, and Webb stays colder than minus 220 °C.',
+    'Not just anywhere: nothing stays still in space. But there are five special places, the Lagrange points, that go round the Sun in step with the Earth. Two of them are 1.5 million km away, four times as far as the Moon.',
+    'The James Webb telescope is at the one on Earth’s night side, L2. From there the Sun, Earth and Moon are always in the same direction. So one sunshade keeps out the heat of all three, and Webb stays colder than minus 220 °C.',
     'It is not quite a parking space. It is more like balancing a pencil on its tip. Webb loops round the spot, and every few weeks gives itself a gentle push.',
   ],
   perView: true,

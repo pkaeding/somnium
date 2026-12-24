@@ -27,7 +27,7 @@ const count = () => { const key = `${weight}/${off}/${squash}`; if (memo.key !==
 export const lens: SceneDef = {
   id: 'light-bent-into-rings', q: null, title: 'Light bent into rings', question: 'Can gravity bend light?',
   answer: [
-    'Yes. Weight bends space, and light follows the bend. A whole galaxy is heavy enough to act like a giant lens: we see things behind it stretched into arcs, doubled, or drawn out into a ring.',
+    'Yes. Weight bends space, and light follows the bend. A whole galaxy is heavy enough to act like a giant lens, a gravitational lens: we see things behind it stretched into arcs, doubled, or drawn out into a ring.',
     'If something far away is exactly behind the lens, light can come round every side equally. Then one small galaxy looks like a complete circle. It is called an Einstein ring.',
     'Slide the far galaxy out of line and watch the ring break into two pictures of the same thing.',
     'This is useful. The size of the ring tells us how heavy the lens is, dark matter included. And the lens makes things behind it brighter, so it works as a telescope the size of a galaxy.',

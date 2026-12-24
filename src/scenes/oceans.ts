@@ -61,7 +61,7 @@ export const oceans: SceneDef = {
   id: 'ocean-moons', q: null, title: 'Oceans under the ice', question: 'What is under the ice of Europa and Enceladus?',
   answer: [
     'Salt water, and a lot of it. Europa circles Jupiter, Enceladus circles Saturn, and both are frozen hard on the outside. Yet each has a sea all the way round beneath the ice. Europa’s holds perhaps twice as much water as all of ours.',
-    'The Sun is too far away to melt them. Their planets do it. Each moon’s path is slightly oval, so the pull keeps changing, and the moon is squeezed and let go on every lap. The kneading makes heat.',
+    'The Sun is too far away to melt them. Their planets do it. Each moon’s path is slightly oval, so the pull keeps changing, and the moon is squeezed and let go on every lap. The kneading makes heat. This is tidal heating.',
     'Enceladus leaks. Near its south pole, four long cracks spray the sea into space. The spacecraft Cassini flew straight through, and tasted it.',
     'It found water, salt, carbon, a source of energy, and signs of hot springs on the sea floor. That is much of what life needs. Nobody knows whether anything lives there.',
     'The next visitors are on their way. Europa Clipper left in 2024, and is due to reach Jupiter in 2030.',

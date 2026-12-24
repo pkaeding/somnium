@@ -41,7 +41,7 @@ export const voyager: SceneDef = {
   answer: [
     'Voyager 1 left Earth in 1977 and is the farthest thing people have ever made. A radio message, at the speed of light, takes about a day to reach it. Yet in all that time it has covered less than a thousandth of the way to the nearest star.',
     'No rocket was strong enough to throw it that hard. The Voyagers stole speed from planets: fly close behind a moving planet and it drags you along, and flings you off faster than you came. In the late 1970s the four giant planets happened to be spread out so that one craft could visit them all, a chance that comes about once in 175 years. Voyager 2 is still the only visitor Uranus and Neptune have ever had.',
-    'Both Voyagers have left the bubble of wind that blows from the Sun. They carry a record of sounds from Earth, in case anyone finds them. In about 40,000 years Voyager 1 will drift within two light-years of another star.',
+    'Both Voyagers have left the heliosphere, the bubble of wind that blows from the Sun. They carry the Golden Record, with sounds from Earth, in case anyone finds them. In about 40,000 years Voyager 1 will drift within two light-years of another star.',
     'The paths are NASA’s own. After 2029 they are simply carried on in a straight line.',
   ],
   setup(app) {

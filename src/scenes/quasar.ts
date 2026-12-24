@@ -29,7 +29,7 @@ const way = raDecToWorld(BRIGHTEST.ra, BRIGHTEST.dec);
 export const quasar: SceneDef = {
   id: 'what-is-a-quasar', q: null, title: 'What is a quasar?', question: 'What is the brightest thing there is?',
   answer: [
-    'A black hole having dinner. The hole itself is dark. But gas falling toward it goes round and round, faster and faster, rubs together, and glows hotter than any star. For as long as the food lasts, that glow can outshine its whole galaxy hundreds of times over.',
+    'A black hole having dinner. The hole itself is dark. But gas falling toward it goes round and round in an accretion disc, faster and faster, rubs together, and glows hotter than any star. For as long as the food lasts, that glow can outshine its whole galaxy hundreds of times over.',
     'All that light comes from a place not much bigger than our solar system. From far away it looks like an ordinary star, and that is what people took quasars for.',
     'Then in 1963 Maarten Schmidt worked out that one of these “stars” was over two billion light-years away. Nothing that far should have been visible in a small telescope.',
   ],

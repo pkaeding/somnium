@@ -52,7 +52,7 @@ export const solarStorms: SceneDef = {
   id: 'solar-storms', q: null, title: 'Storms from the Sun', question: 'Could a solar storm switch off the lights?',
   answer: [
     'It has happened. In March 1989 a solar storm blacked out the Canadian province of Quebec within two minutes, and it took hours to bring the power back.',
-    'Now and then the Sun hurls out a billion tonnes or more of its own gas, threaded with magnetism. If the cloud comes our way it shakes Earth’s magnetic field, and that drives electric currents through the ground and into long power lines.',
+    'Now and then the Sun hurls out a billion tonnes or more of its own gas, threaded with magnetism. This is a coronal mass ejection. If the cloud comes our way it shakes Earth’s magnetic field in a geomagnetic storm, and that drives electric currents through the ground and into long power lines.',
     'It cannot hurt you on the ground. The air and the magnetic field see to that. The danger is to the things we have come to lean on: power grids, satellites, radio and satellite navigation.',
     'Satellites watch the Sun all day, so we usually get a day or more of warning that a cloud is coming. How bad it will be depends on which way its magnetism points, and that is only known in the last hour or less, as it sweeps past a watching spacecraft.',
   ],

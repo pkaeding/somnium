@@ -37,7 +37,7 @@ const span = (y: number) => (y > 1e9 ? `${Math.round(y / 1e9)} billion years` : 
 export const burning: SceneDef = {
   id: 'why-the-sun-shines', q: null, title: 'Why the Sun shines', question: 'What keeps the Sun burning?',
   answer: [
-    'It isn’t burning. Fire would have used it up in about 5,000 years. Deep inside, the Sun is joining hydrogen into helium, and a little of the weight goes missing. That missing weight is sunshine.',
+    'It isn’t burning. Fire would have used it up in about 5,000 years. Deep inside, the Sun is joining hydrogen into helium. This is nuclear fusion, and a little of the weight goes missing. That missing weight is sunshine.',
     'Joining is hard, because hydrogen’s centres push each other away. Even at 15 million degrees they nearly always bounce. An average one waits billions of years for its turn.',
     'That is lucky for us. It is why the Sun is slow and steady, and has shone long enough for life to grow up.',
   ],

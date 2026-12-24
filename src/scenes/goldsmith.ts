@@ -29,7 +29,7 @@ export const goldsmith: SceneDef = {
   answer: [
     'From some of the most violent moments there are. The gold in a wedding ring was made before the Earth was, when dead stars crashed together or tore themselves open.',
     'In August 2017 we saw it happen. Two neutron stars, each heavier than the Sun and only as wide as a city, circled ever faster and ran together, 134 million light-years away. First the ripples in space arrived, then a flash.',
-    'The cloud that flew out glowed for days, and its light showed that it was full of fresh heavy metals. There may have been several Earths’ weight of gold in it.',
+    'The cloud that flew out glowed for days. Such a glow is called a kilonova, and its light showed that it was full of fresh heavy metals. There may have been several Earths’ weight of gold in it.',
   ],
   perView: true,
   setup(app) {

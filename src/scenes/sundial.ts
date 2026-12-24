@@ -60,9 +60,9 @@ export const sundial: SceneDef = {
   id: 'sundial', q: null, title: 'Shadows and sundials', question: 'Why do a sundial and a clock disagree?',
   answer: [
     'A sundial shows where the Sun really is. A clock shows a tidy average, shared by a whole time zone, and moved an hour in summer. They can differ by minutes or by hours.',
-    'The edge that casts the shadow is parallel to the line Earth spins on. So its shadow turns evenly round it, and lies on the same line at the same hour in every season.',
-    'Even with zones and summer time taken away, the Sun runs up to 16 minutes fast and 14 slow. Earth’s path is a little oval, so it moves faster in January than in July. And its tilt makes the Sun’s eastward drift uneven.',
-    'Look at the Sun at the same clock time every day for a year, and it draws a figure of eight on the sky.',
+    'The edge that casts the shadow, on the part called the gnomon, is parallel to the line Earth spins on. So its shadow turns evenly round it, and lies on the same line at the same hour in every season.',
+    'Even with zones and summer time taken away, the Sun runs up to 16 minutes fast and 14 slow. The difference is called the equation of time. Earth’s path is a little oval, so it moves faster in January than in July. And its tilt makes the Sun’s eastward drift uneven.',
+    'Look at the Sun at the same clock time every day for a year, and it draws a figure of eight on the sky, called an analemma.',
     'You can make a sundial for your own city from a sheet of paper. This page will draw the pattern.',
   ],
   perView: true,

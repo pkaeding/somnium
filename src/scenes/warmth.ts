@@ -36,7 +36,7 @@ export const venusHeat: SceneDef = {
   id: 'why-venus-is-so-hot', q: null, title: 'Why Venus is so hot', question: 'Why is Venus hotter than Mercury?',
   answer: [
     'Mercury is closer to the Sun, but it has no blanket. Venus wears the thickest one of any rocky world: air 90 times as heavy as ours, nearly all of it carbon dioxide.',
-    'Sunlight comes in as light. The ground warms, and tries to send the warmth back out as heat, which our eyes can’t see. Carbon dioxide lets light through but catches heat. So the heat has to work its way out slowly, and the ground gets hotter and hotter.',
+    'Sunlight comes in as light. The ground warms, and tries to send the warmth back out as heat, which our eyes can’t see. Carbon dioxide lets light through but catches heat. So the heat has to work its way out slowly, and the ground gets hotter and hotter. This is the greenhouse effect.',
     'It is 464 °C down there, day and night, at the poles too. That would melt lead. Yet by its sunshine alone, with those bright clouds, Venus should be colder than the Earth.',
   ],
   perView: true,

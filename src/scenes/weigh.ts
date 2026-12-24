@@ -38,7 +38,7 @@ export const weighing: SceneDef = {
   id: 'weigh-a-planet', q: null, title: 'How to weigh a planet', question: 'How do you weigh a planet?',
   answer: [
     'You watch something go round it. The heavier the middle, the harder it pulls, and the faster a moon must go to stay up.',
-    'So you need only two things: how far out the moon is, and how long it takes to go round. Nothing else matters, not even how heavy the moon is.',
+    'So you need only two things: how far out the moon is, and how long it takes to go round. Nothing else matters, not even how heavy the moon is. This is Kepler’s third law at work.',
     'Try it. Slide your guess until the ring keeps step with the moon. Then use the same trick on the Sun, and on something nobody can see.',
   ],
   perView: true,

@@ -24,7 +24,7 @@ function chart(app: App): void {
 export const darkNight: SceneDef = {
   id: 'dark-night', q: null, title: 'Why the night is dark', question: 'Why is the night sky dark?',
   answer: [
-    'Because the universe has not been here forever. If it were endless, unchanging, and always full of stars, then wherever you looked you would in the end be looking at a star. The whole sky, day and night, would blaze like the face of the Sun.',
+    'Because the universe has not been here forever. This puzzle is called Olbers’s paradox. If the universe were endless, unchanging, and always full of stars, then wherever you looked you would in the end be looking at a star. The whole sky, day and night, would blaze like the face of the Sun.',
     'Try it. Each shell of stars farther out looks fainter star by star, but it holds more of them, and the two cancel exactly. Every shell adds as much light as the last, and there is no end of shells.',
     'The way out is that light takes time. The universe is 13.8 billion years old, so light from farther than that has not arrived. There are far too few stars within reach to fill the sky. The darkness between the stars is the evidence that there was a beginning.',
     'People puzzled over this for centuries. One of the first to guess the answer in print was not an astronomer but the writer Edgar Allan Poe, in 1848.',

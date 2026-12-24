@@ -29,8 +29,8 @@ export const squeeze: SceneDef = {
   id: 'squeeze-the-sun', q: null, title: 'Squeeze the Sun', question: 'Could the Sun turn into a black hole?',
   answer: [
     'No. It isn’t heavy enough. But anything would become a black hole if you could squeeze it small enough. For the Sun that is a ball six kilometres across. For the whole Earth, a cherry.',
-    'The smaller it gets with the same weight in it, the harder it pulls at its surface, and the faster you must go to leave. When even light is too slow, that’s it: nothing comes out again.',
-    'Nature does squeeze stars, and stops at two stages on the way. The Sun will stop at the first of them, a white dwarf the size of the Earth.',
+    'The smaller it gets with the same weight in it, the harder it pulls at its surface, and the faster you must go to leave. When even light is too slow, that’s it: nothing comes out again. The size where that happens is the Schwarzschild radius.',
+    'Nature does squeeze stars, and stops at two stages on the way. The Sun will stop at the first of them, a white dwarf the size of the Earth. The second is a neutron star, no wider than a city.',
   ],
   setup(app) {
     thing = THINGS[0]; k = 0; squeezing = false; time = 0;

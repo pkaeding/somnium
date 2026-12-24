@@ -39,8 +39,8 @@ export const steer: SceneDef = {
   id: 'how-spacecraft-steer', q: null, title: 'Finding your way in space', question: 'How does a spacecraft know where it is?',
   answer: [
     'There are no signposts out there, and satellite navigation works only near the Earth. A spacecraft has to answer two questions: which way am I facing, and where am I?',
-    'For the first it looks at the stars. A small camera takes a picture, measures the gaps between the bright dots, and looks them up in a list. A few stars are enough, because no other group has quite the same gaps.',
-    'For the second it needs help from home. A big dish on Earth sends a signal, the craft sends it straight back, and we time the echo. Light always goes at the same speed, so the time gives the distance.',
+    'For the first it looks at the stars. A small camera, the star tracker, takes a picture, measures the gaps between the bright dots, and looks them up in a list. A few stars are enough, because no other group has quite the same gaps.',
+    'For the second it needs help from home. A big dish on Earth, one of NASA’s Deep Space Network, sends a signal, the craft sends it straight back, and we time the echo. Light always goes at the same speed, so the time gives the distance.',
   ],
   perView: true,
   setup(app) {

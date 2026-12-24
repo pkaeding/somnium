@@ -36,7 +36,7 @@ export const meet: SceneDef = {
   id: 'when-planets-meet', q: null, title: 'When planets meet', question: 'What was the Star of Bethlehem?',
   answer: [
     'Nobody knows. It may have been a comet, an exploding star, or a story and not a star at all. But one old idea is that it was two planets, meeting in the sky.',
-    'Jupiter and Saturn pass one another about every twenty years. In 7 BC they did it three times in one year. Johannes Kepler worked that out in 1614, and thought it had something to do with the star. He is also the author of the Somnium, the dream that this site is named after.',
+    'Jupiter and Saturn pass one another about every twenty years. It is called a great conjunction. In 7 BC they did it three times in one year. Johannes Kepler worked that out in 1614, and thought it had something to do with the star. He is also the author of the Somnium, the dream that this site is named after.',
     'Such meetings are only a matter of lining up. The two are never really close.',
   ],
   perView: true,

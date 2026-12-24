@@ -61,7 +61,7 @@ const SAY: Record<string, string> = {
 export const grapefruit: SceneDef = {
   id: 'light-year', q: null, title: 'How big is a light-year?', question: 'If the Sun were a grapefruit, how far is the next star?',
   answer: [
-    'Shrink the Sun to a grapefruit. Earth is a poppy seed 13 metres away. All the planets fit inside a walk of 400 metres. The next star is another small fruit, about 3,500 kilometres off, with almost nothing in between.',
+    'Shrink the Sun to a grapefruit. Earth is a poppy seed 13 metres away. All the planets fit inside a walk of 400 metres. The next star, Proxima Centauri, is another small fruit, about 3,500 kilometres off, with almost nothing in between.',
     'A light-year is how far light travels in a year. Here it is about 816 kilometres, so light itself creeps along at under 3 centimetres a second. You could outwalk it without trying.',
     'Walk out from the Sun first, stopping at each planet. Then see the model on the map, with the grapefruit in your own city, and send some light on its way.',
     'Space is not full of stars with gaps between them. It is gaps, with a star here and there.',

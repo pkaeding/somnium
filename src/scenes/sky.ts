@@ -62,7 +62,7 @@ export const nightSky: SceneDef = {
   id: 'night-sky', q: 7, title: 'Through the night', question: 'Why do we see different constellations at different times of night?',
   answer: [
     'Because Earth is turning. The whole sky seems to wheel around one still point: the spot above Earth\'s axis, marked almost exactly by Polaris in the north. Stars rise in the east, climb, and set in the west, 15 degrees every hour.',
-    'Stars close to the pole never set. Those further out come and go. Over a year the two effects combine: each star rises four minutes earlier every night, which adds up to a full turn in a year.',
+    'Stars close to the pole never set. They are called circumpolar. Those further out come and go. Over a year the two effects combine: each star rises four minutes earlier every night, which adds up to a full turn in a year.',
   ],
   setup(app) {
     app.options({ ...skyOptions, equatorLine: true });
@@ -190,7 +190,7 @@ export const skyPluto: SceneDef = {
   answer: [
     'Still the same constellations: even here, 40 times farther out than Earth, you have crossed about a seven-thousandth of the way to the nearest star.',
     'The Sun is a dazzling point rather than a disc, though still a few hundred times brighter than our full Moon. Its light took over four hours to arrive. All the planets you know are now faint specks hugging the Sun.',
-    'Charon hangs seven times wider than our Moon and never rises or sets, because Pluto and Charon keep the same faces locked together. From the other side of Pluto you would never see it.',
+    'Charon hangs seven times wider than our Moon and never rises or sets, because Pluto and Charon are tidally locked: they keep the same faces together. From the other side of Pluto you would never see it.',
   ],
   setup(app) {
     app.options({ ...skyOptions });

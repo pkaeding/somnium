@@ -55,7 +55,7 @@ function expose(app: App): void {
 export const twinkle: SceneDef = {
   id: 'why-stars-twinkle', q: null, title: 'Why stars twinkle', question: 'Why do stars twinkle?',
   answer: [
-    'They don’t. The air does it. Warm and cool pockets of air bend light a little, this way and that, and the wind sweeps them across your line of sight many times a second.',
+    'They don’t. The air does it. Warm and cool pockets of air bend light a little, this way and that, and the wind sweeps them across your line of sight many times a second. The proper word for twinkling is scintillation.',
     'Low in the sky you look through far more air, so stars there flash and even change colour. Straight up they are calmer.',
     'Planets hardly twinkle. A star is so far away that it is a single point. A planet is a tiny disc, and the flickers from its many points cancel out. That is a good way to tell them apart.',
   ],

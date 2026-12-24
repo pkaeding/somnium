@@ -37,7 +37,7 @@ export const edge: SceneDef = {
   id: 'edge-of-space', q: null, title: 'Where space begins', question: 'Where does space begin?',
   answer: [
     'There is no edge. The air just gets thinner, about ten times thinner for every 16 km you climb at first, and there is still a trace of it at the Space Station.',
-    'So people picked a line. Most use 100 km, and the United States uses 80. If you could drive straight up, you would be there in an hour.',
+    'So people picked a line. Most use the Kármán line, at 100 km, and the United States uses 80. If you could drive straight up, you would be there in an hour.',
     'Climb and watch the sky. It goes from blue to deep violet to black while you are still well inside the air, and the horizon begins to bend.',
     'Getting up there is the easy part. To stay, you must also go sideways, at nearly 8 km a second. Try it in “Why it stays up”.',
   ],

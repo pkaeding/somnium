@@ -23,7 +23,7 @@ const fresh = (app: App) => { const c = COUNT[app.engine.quality]; time = 0; sta
 export const arms: SceneDef = {
   id: 'why-galaxies-have-arms', q: null, title: 'Why galaxies have arms', question: 'What are the arms of a spiral galaxy?',
   answer: [
-    'Traffic jams. The stars in an arm are not the same ones for long. They drive in, slow down and crowd together for a while, and drive out on the other side. The jam stays.',
+    'Traffic jams. The stars in an arm are not the same ones for long. They drive in, slow down and crowd together for a while, and drive out on the other side. The jam stays. Astronomers call it a density wave.',
     'They can’t be fixed strings of stars. Outer stars take far longer to go round than inner ones, so any string would soon be wound up like thread on a reel. Try it.',
     'Gas gets squeezed in the jam too, and squeezed gas makes new stars. The biggest and bluest of them burn out before they can leave. That is why the arms shine blue.',
   ],

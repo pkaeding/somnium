@@ -25,7 +25,7 @@ const when = () => { const d = age - NOW; return Math.abs(d) < 0.03 ? 'Today' : 
 export const wet: SceneDef = {
   id: 'where-water-stays-wet', q: null, title: 'Where water stays wet', question: 'How far from a star could we live?',
   answer: [
-    'Every living thing we know of needs liquid water. Too near a star and seas boil away. Too far and they freeze. In between is a belt where a planet with the right air could keep its seas. Some call it the Goldilocks zone: not too hot, not too cold.',
+    'Every living thing we know of needs liquid water. Too near a star and seas boil away. Too far and they freeze. In between is a belt where a planet with the right air could keep its seas. It is called the habitable zone, or the Goldilocks zone: not too hot, not too cold.',
     'A brighter star has its belt farther out. A dim red one keeps it so close that a year there lasts only days.',
     'And the belt moves. The Sun is slowly growing brighter. In about a billion years the belt will have passed us by, and the Earth’s seas will go.',
   ],

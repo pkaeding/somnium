@@ -55,7 +55,7 @@ function chart(app: App): void {
 export const roundness: SceneDef = {
   id: 'round-worlds', q: null, title: 'Why are worlds round?', question: 'Why are planets round, and asteroids lumpy?',
   answer: [
-    'Gravity pulls everything toward the middle. In a small rock it is far too weak to bend stone, so the rock keeps whatever shape it was knocked into. In a big world, the weight of a lump is more than the rock beneath can bear. It sinks, and what is left is a ball.',
+    'Gravity pulls everything toward the middle. In a small rock it is far too weak to bend stone, so the rock keeps whatever shape it was knocked into. In a big world, the weight of a lump is more than the rock beneath can bear. It sinks, and what is left is a ball. A world in this state is in hydrostatic equilibrium.',
     'The change comes at about 300 km from middle to edge for rock, and 200 for ice, which gives way sooner. That is part of what makes a dwarf planet.',
     'It is also why Earth’s mountains stop at about 9 km. Much higher, and their own weight would push them down. On Mars, where things weigh less, there is one more than twice as high.',
     'No planet is a perfect ball, though. They spin, and that throws the middle outward. Saturn is a tenth wider than it is tall.',

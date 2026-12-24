@@ -29,7 +29,7 @@ export const ending: SceneDef = {
   id: 'the-end', q: null, title: 'How it all ends', question: 'How will it all end?',
   answer: [
     'Most likely not with a bang. The lights go out one by one. Stars use up their fuel, the gas for new ones runs out, and after ten to a hundred trillion years the sky is dark.',
-    'Then come the slow things. Dead stars cool. Galaxies come apart. In the end only black holes remain, and even they shrink away, until the last one is gone in about a googol years. A googol is a 1 with a hundred zeros.',
+    'Then come the slow things. Dead stars cool. Galaxies come apart. In the end only black holes remain, and even they shrink away by Hawking radiation, until the last one is gone in about a googol years. A googol is a 1 with a hundred zeros. This slow ending is called the heat death of the universe.',
     'That number is hard to feel. If the whole age of starlight, first star to last, were squeezed into a single second, the last black holes would still be going for far longer than the universe has existed.',
     'So we live very near the beginning. The universe is 14 billion years old, and has trillions of years of starlight ahead of it.',
     'It could go differently. Nobody knows what dark energy is, or whether it will stay as it is. Some recent surveys hint that it may be changing. The first chapters are fairly safe. The later they are, the more they are a best guess.',

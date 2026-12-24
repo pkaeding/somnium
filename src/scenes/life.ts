@@ -89,7 +89,7 @@ export const life: SceneDef = {
   id: 'life', q: null, title: 'The life of a star', question: 'How do stars live and die?',
   answer: [
     'A star is a tug-of-war. Its own weight tries to crush it, and the heat from the nuclear fire in the middle holds it up. While there is fuel, nothing much happens. When the fuel runs out, everything does.',
-    'How it goes depends almost entirely on how heavy the star was at birth, and the heavier it is, the shorter its life. Small stars glow dimly for hundreds of billions of years. Stars like the Sun last about ten billion, swell up, and fade away as embers. The heaviest last a few million, then collapse, and many of them explode.',
+    'How it goes depends almost entirely on how heavy the star was at birth, and the heavier it is, the shorter its life. Small stars glow dimly for hundreds of billions of years. Stars like the Sun last about ten billion, swell up into red giants, and fade away as embers called white dwarfs. The heaviest last a few million, then collapse, and many of them explode as supernovae.',
     'In “With our planets” you can watch the Sun’s own future. In this model it swells past Earth’s orbit in short pulses near the end. Other models differ, and nobody is certain what will happen to Earth, but it will be far too hot to live on long before.',
     'The sizes, colours and ages come from computer models of stars. The explosion, the shapes of the gas clouds and their colours are simplified. The slider gives every stage equal room; in reality nearly all of a star’s life is spent burning hydrogen.',
   ],

@@ -29,10 +29,10 @@ const go = (app: App, instant: boolean): void => {
 export const starlight: SceneDef = {
   id: 'starlight', q: null, title: 'What stars are made of', question: 'How do we know what stars are made of?',
   answer: [
-    'Their light tells us. Spread starlight into a rainbow and there are dark gaps in it. Each kind of atom in the star’s outer layers soaks up its own exact set of colours, as personal as a fingerprint. Match the gaps to a gas glowing in a laboratory and you know that gas is there.',
+    'Their light tells us. Spread starlight into a rainbow, its spectrum, and there are dark gaps in it, called absorption lines. Each kind of atom in the star’s outer layers soaks up its own exact set of colours, as personal as a fingerprint. Match the gaps to a gas glowing in a laboratory and you know that gas is there.',
     'In 1835 the philosopher Auguste Comte gave the chemistry of the stars as an example of something we could never know. Within 25 years Gustav Kirchhoff and Robert Bunsen had begun reading it from sunlight.',
     'Dark lines do not simply mean more of something. In 1925 Cecilia Payne worked out that heat decides which atoms can absorb, and that stars are nearly all hydrogen and helium. She was told it could not be right. It was.',
-    'The same lines show movement. If a star or galaxy is moving away, the whole pattern slides toward red, and by how much gives its speed. That is how we know the universe is expanding.',
+    'The same lines show movement. If a star or galaxy is moving away, the whole pattern slides toward red, which is called redshift, and by how much gives its speed. That is how we know the universe is expanding.',
     'One matching line proves little, because lines of different atoms can overlap. All the strong ones have to be there.',
   ],
   setup(app) {

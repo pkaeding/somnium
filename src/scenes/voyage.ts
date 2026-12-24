@@ -34,7 +34,7 @@ function bars(canvas: HTMLCanvasElement): void {
 export const voyage: SceneDef = {
   id: 'could-we-reach-the-stars', q: null, title: 'Could we reach the stars?', question: 'How far could you travel in one lifetime?',
   answer: [
-    'In principle, across the universe. The faster you go, the slower time runs for you, as Einstein worked out. A ship that kept on speeding up could reach the Andromeda galaxy while you were still alive to see it.',
+    'In principle, across the universe. The faster you go, the slower time runs for you. Einstein worked this out in 1905, and it is called time dilation. A ship that kept on speeding up could reach the Andromeda galaxy while you were still alive to see it.',
     'But only for you. On Earth two and a half million years would have gone by. There would be nobody to come home to.',
     'And no such ship can be built with anything we know. The fastest thing we have sent out of the solar system would need some 75,000 years to reach even the nearest star.',
   ],

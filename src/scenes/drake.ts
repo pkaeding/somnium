@@ -31,7 +31,7 @@ const log = (id: string, label: string, min: number, max: number, get: () => num
 export const neighbours: SceneDef = {
   id: 'how-many-neighbours', q: null, title: 'How many neighbours?', question: 'How many other civilisations might be out there?',
   answer: [
-    'Nobody knows. But in 1961 the astronomer Frank Drake wrote down what you would have to know. How many stars have a mild world? How often does life begin? How often does it learn to build radios? And how long does it last?',
+    'Nobody knows. But in 1961 the astronomer Frank Drake wrote down what you would have to know. How many stars have a mild world? How often does life begin? How often does it learn to build radios? And how long does it last? It is now called the Drake equation.',
     'Set your own guesses, and see your galaxy. We have measured the first of them, roughly. For the rest we have one example: us.',
     'Try lasting. If they are gone in a few thousand years, then however often they arise, there are few at any one time, and they live and die without meeting.',
     'People who are equally well informed get answers from “millions” to “only us”. That is the point of the sum. It does not give the answer. It shows which things we don’t know.',

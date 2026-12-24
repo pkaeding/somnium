@@ -32,7 +32,7 @@ export const saturnRings: SceneDef = {
   answer: [
     'Snowballs. Countless lumps of almost pure water ice, from dust up to the size of a house, each going round Saturn on its own path like a tiny moon.',
     'The rings are 270,000 km across, but in most places only about ten metres thick. A sheet of paper as wide as a city would be thicker for its size.',
-    'They lie so close to Saturn that its pull on the near side of anything is much stronger than on the far side. A loose moon that strays inside gets pulled to pieces, and the pieces can never gather again. Try it.',
+    'They lie so close to Saturn that its pull on the near side of anything is much stronger than on the far side. A loose moon that strays inside gets pulled to pieces, and the pieces can never gather again. The distance where this starts is the Roche limit. Try it.',
   ],
   perView: true,
   setup(app) {

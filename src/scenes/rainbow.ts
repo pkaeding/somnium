@@ -25,7 +25,7 @@ const aim = (app: App, instant: boolean): void => {
 export const rainbow: SceneDef = {
   id: 'rainbow', q: null, title: 'What makes a rainbow?', question: 'What makes a rainbow?',
   answer: [
-    'Sunlight going into raindrops, bouncing once off the back, and coming out again. Each colour bends by a slightly different amount, so each comes out at its own angle.',
+    'Sunlight going into raindrops, bouncing once off the back, and coming out again. The bending is called refraction. Each colour bends by a slightly different amount, so each comes out at its own angle.',
     'A rainbow is not a thing in a place. It is a set of directions: every drop that lies 42° from the point straight opposite the Sun sends you red light. So the bow moves when you move, and the person beside you sees another one, from other drops.',
     'That is also why you see one only when the Sun is behind you and low. With the Sun higher than 42°, the whole bow is below the ground.',
   ],

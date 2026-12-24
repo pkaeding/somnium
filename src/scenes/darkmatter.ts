@@ -56,7 +56,7 @@ export const darkMatter: SceneDef = {
   id: 'dark-matter', q: null, title: 'What is dark matter?', question: 'What is dark matter?',
   answer: [
     'We don’t know. But something is out there that weighs five times as much as everything made of atoms, and gives off no light at all.',
-    'Galaxies give it away. Their outer stars go round so fast that the pull of all the stars and gas we can see could not hold them. Yet they stay.',
+    'Galaxies give it away. Their outer stars go round so fast that the pull of all the stars and gas we can see could not hold them. Yet they stay. Vera Rubin’s careful measurements, in the 1970s, convinced most astronomers.',
     'Here is a galaxy like ours, with its stars moving at the speeds we measure. It starts with only what we can see. Watch what happens, then add dark matter until it holds together.',
   ],
   perView: true,

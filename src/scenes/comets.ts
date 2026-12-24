@@ -49,7 +49,7 @@ export const comets: SceneDef = {
   id: 'comets', q: null, title: 'Comets', question: 'Which way does a comet’s tail point?',
   answer: [
     'Away from the Sun, not back along its path. On the way in, the tail streams behind. On the way out, the comet travels tail first.',
-    'A comet is a dirty lump of ice a few kilometres across. For most of its long orbit it is frozen and dark. Near the Sun its ice turns to gas, which carries off dust, and it grows two tails. The blue one is gas, swept straight out by the solar wind. The yellow one is dust, pushed gently by sunlight itself. Each grain drifts out onto a slower orbit of its own and falls behind, so the dust tail bends.',
+    'A comet is a dirty lump of ice a few kilometres across. For most of its long orbit it is frozen and dark. Near the Sun its ice turns to gas, which carries off dust, and it grows two tails. The blue one, the ion tail, is gas, swept straight out by the solar wind. The yellow one is dust, pushed gently by sunlight itself. Each grain drifts out onto a slower orbit of its own and falls behind, so the dust tail bends.',
     'The orbits are real, from NASA’s Jet Propulsion Laboratory. The dust is worked out grain by grain with real gravity and sunlight. How bright and how long the tails are varies from day to day in ways nobody can predict, so here they are only typical.',
   ],
   setup(app) {

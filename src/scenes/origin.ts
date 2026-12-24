@@ -38,7 +38,7 @@ const setFar = (app: App, km: number): void => { far = km; app.options({ moonSca
 export const origin: SceneDef = {
   id: 'moon-origin', q: null, title: 'How the Moon was made', question: 'Where did the Moon come from?',
   answer: [
-    'Most likely, a crash. Some 4.5 billion years ago, soon after Earth formed, a world about the size of Mars ran into it. The wreckage flung into orbit gathered into the Moon. The lost world is called Theia.',
+    'Most likely, a crash. Some 4.5 billion years ago, soon after Earth formed, a world about the size of Mars ran into it. The wreckage flung into orbit gathered into the Moon. The lost world is called Theia, and the idea is the giant-impact hypothesis.',
     'The clues fit. The Moon has hardly any iron, as you would expect if it was made from outer layers after the iron had sunk. Its oldest rocks were once an ocean of melted rock. And Earth and Moon together have a lot of spin, which a glancing blow would give.',
     'One clue is awkward. Moon rock matches Earth rock almost exactly, yet in crashes like this one most of the disc comes from Theia. Perhaps Theia was made of the same stuff, or the crash was more violent and mixed the two. This is still argued over.',
     'The Moon first formed very close, and has been drifting away ever since as the tides hand it Earth’s spin. It still moves off by 3.8 cm a year, and our days are still getting longer.',

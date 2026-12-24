@@ -39,7 +39,7 @@ const cm = (m: number) => `${Math.round(Math.abs(m) * 100)} cm`;
 export const tides: SceneDef = {
   id: 'tides', q: null, title: 'The tides', question: 'Why does the sea rise and fall twice a day?',
   answer: [
-    'The Moon pulls hardest on the side of Earth nearest to it and least on the far side. That difference stretches the sea into two bulges, one facing the Moon and one facing away. Earth turns beneath them, so most coasts pass through two high tides a day.',
+    'The Moon pulls hardest on the side of Earth nearest to it and least on the far side. That difference, the tidal force, stretches the sea into two bulges, one facing the Moon and one facing away. Earth turns beneath them, so most coasts pass through two high tides a day.',
     'The Sun does the same, a little under half as strongly. At new and full moon the two line up and make big spring tides. At the quarters they work against each other and make small neap tides. Because the Moon moves on as Earth turns, high tide comes about 50 minutes later each day.',
     'This is a planet covered in deep water with no land in the way. The real sea is shallow and boxed in by coasts, so it sloshes instead: the Bay of Fundy in Canada can rise 16 metres while the Mediterranean hardly moves, and high tide can come hours away from when the Moon is overhead. Use a local tide table, not this, to plan a day at the beach.',
   ],

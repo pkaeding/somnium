@@ -41,7 +41,7 @@ function chart(app: App): void {
 export const cepheid: SceneDef = {
   id: 'stars-that-beat', q: null, title: 'Stars that beat time', question: 'How do we know how far away the galaxies are?',
   answer: [
-    'Some big stars swell and shrink, brighten and fade, as regularly as a heartbeat. In 1908 Henrietta Swan Leavitt noticed something about them: the brighter the star truly is, the slower it beats.',
+    'Some big stars, the Cepheids, swell and shrink, brighten and fade, as regularly as a heartbeat. In 1908 Henrietta Swan Leavitt noticed something about them: the brighter the star truly is, the slower it beats.',
     'So time its beat, and you know how bright it really is. Then see how faint it looks, and you know how far away it must be. It is like judging the distance of a car at night from its headlights.',
     'Edwin Hubble found such a star in the Andromeda “cloud” in 1923. The sum put it far outside the Milky Way. It was not a cloud, but another galaxy. Do the sum yourself.',
   ],

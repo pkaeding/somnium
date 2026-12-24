@@ -46,7 +46,7 @@ export const moonPhases: SceneDef = {
   id: 'moon-phases', q: null, title: 'Moon phases', question: 'Why does the Moon change shape?',
   answer: [
     'It doesn\'t: half of it is always sunlit. As it circles us each month, we see that bright half from different sides. At new moon the lit half faces away from us, at full moon it faces us, and at the quarters we see it side-on.',
-    'The pale line across the Moon divides the half that faces Earth from the half that faces away. Your phase is however much of the near half is bright.',
+    'The pale line across the Moon divides the half that faces Earth from the half that faces away. Your phase is however much of the near half is bright. While it grows, the Moon is waxing, and while it shrinks, waning. Less than half is a crescent, and more than half is gibbous.',
     'It is not Earth\'s shadow. That always points directly away from the Sun, so it can only touch the Moon when the Moon is full, and it usually misses even then. Choose “Where Earth\'s shadow is” to see how far away from it a half moon sits.',
   ],
   setup(app) {
@@ -142,7 +142,7 @@ const seasonsOf = (ms: number) => { const y = new Date(ms).getUTCFullYear(); if 
 export const seasons: SceneDef = {
   id: 'seasons', q: null, title: 'The seasons', question: 'Why do we have seasons?',
   answer: [
-    'Because Earth leans. Its axis is tilted 23.4 degrees and points the same way all year, toward Polaris. So in June the northern half leans toward the Sun, and in December it leans away. The southern half gets the opposite season.',
+    'Because Earth leans. Its axis is tilted 23.4 degrees and points the same way all year, toward Polaris. So in June the northern half leans toward the Sun, and in December it leans away. The southern half gets the opposite season. The longest and shortest days are the solstices, and the two even ones between are the equinoxes.',
     'Leaning toward the Sun does two things: days get longer, and the midday Sun climbs higher, so its light is less spread out over the ground. In the close-up, compare the amber daytime part of your city\'s daily circle with the blue night part.',
     'It is not about distance. Earth is closest to the Sun in early January, in the middle of the northern winter. Set the tilt to zero and the seasons vanish.',
   ],
@@ -258,9 +258,9 @@ const between = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x))
 export const retrograde: SceneDef = {
   id: 'retrograde', q: null, title: 'Planets going backwards', question: 'Why do planets sometimes go backwards?',
   answer: [
-    'They don\'t; we overtake them. Mars drifts east against the stars for most of the time. But Earth is on a shorter, faster inside track, and as we pass Mars it seems to slide back west for two or three months. It is what a slower car seems to do against distant hills as you go by it.',
+    'They don\'t; we overtake them. Mars drifts east against the stars for most of the time. But Earth is on a shorter, faster inside track, and as we pass Mars it seems to slide back west for two or three months. This is called retrograde motion. It is what a slower car seems to do against distant hills as you go by it.',
     '“From space” shows the line of sight from Earth to Mars every two weeks. Watch which way the far end swings: forwards, then back while we overtake, then forwards again.',
-    'The overtaking happens when Mars is opposite the Sun and closest to us, which is why it is also at its brightest then. The two orbits are not quite in the same plane, so the path is a loop or a zigzag and not a plain back-and-forth.',
+    'The overtaking happens at opposition, when Mars is opposite the Sun and closest to us, which is why it is also at its brightest then. The two orbits are not quite in the same plane, so the path is a loop or a zigzag and not a plain back-and-forth.',
   ],
   setup(app) {
     setOpposition(nextOpposition(app.today));
@@ -344,7 +344,7 @@ const POLE_PATH = Array.from({ length: 201 }, (_, i) => polePointing(-10700 + i 
 export const poleStarScene: SceneDef = {
   id: 'pole-star', q: null, title: 'The changing pole star', question: 'Will Polaris always be the pole star?',
   answer: [
-    'No. Earth\'s axis wobbles like a slowing top, once round in about 26,000 years, so the point the sky turns about creeps round a large circle. Polaris just happens to be close to it now, and will be closest around the year 2100.',
+    'No. Earth\'s axis wobbles like a slowing top, once round in about 26,000 years, so the point the sky turns about creeps round a large circle. This is called precession. Polaris just happens to be close to it now, and will be closest around the year 2100.',
     'When the Egyptian pyramids were built the pole star was Thuban, in Draco. In about 11,500 years it will be brilliant Vega\'s turn, though it never comes closer than about 6 degrees, a dozen Moon widths. For much of the time in between there is no good pole star at all.',
     'The tilt stays about the same, so the seasons go on as before. It is the Sun and Moon pulling on Earth\'s bulging waist that turns the axis.',
   ],
@@ -422,7 +422,7 @@ const formatYears = (v: number) => (v === 0 ? 'today' : `${Math.abs(v).toLocaleS
 export const starDrift: SceneDef = {
   id: 'star-drift', q: null, title: 'Drifting stars', question: 'Do the stars ever move?',
   answer: [
-    'Yes, all of them, at many kilometres a second. They are so far away that you would not notice in a lifetime, but over tens of thousands of years the constellations come apart.',
+    'Yes, all of them, at many kilometres a second. They are so far away that you would not notice in a lifetime, but over tens of thousands of years the constellations come apart. A star\'s slide across the sky is its proper motion.',
     'In the Big Dipper, five of the seven stars travel together: they were born in the same cluster. The two at the ends, Alkaid and Dubhe, are going another way, so the Dipper will slowly bend out of shape. Orion hardly changes, because most of its bright stars are many times farther away.',
     'The movement comes from measured speeds and directions, carried on in straight lines. That is a good approximation over a mere 100,000 years, though speeds toward or away from us are less certain for some stars. Dim stars without a measured motion, and nebulae and clusters, are left out while the slider is off zero.',
   ],

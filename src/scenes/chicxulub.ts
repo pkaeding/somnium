@@ -37,10 +37,10 @@ const happening = (t: number): string =>
 export const chicxulub: SceneDef = {
   id: 'chicxulub', q: null, title: 'The day the dinosaurs died', question: 'What did the asteroid do to Earth?',
   answer: [
-    'It ended a world in an afternoon. About 66 million years ago an asteroid some 10 to 15 km wide hit the shallow sea where Mexico’s Yucatán coast is now. It dug a crater about 180 km across in minutes.',
+    'It ended a world in an afternoon. About 66 million years ago the Chicxulub asteroid, some 10 to 15 km wide, hit the shallow sea where Mexico’s Yucatán coast is now. It dug a crater about 180 km across in minutes.',
     'The blast alone did not kill the dinosaurs. The dark did. The rock there was rich in sulphur, and the haze that rose from it, with dust and soot, shut out the Sun round the whole planet. Computer models give almost two years too dark for plants to grow, and cooling of up to about 15 degrees.',
     'Birds are the dinosaurs that made it. With the big animals gone, small furry ones spread into the empty places. Without this rock, we would very likely not be here.',
-    'The clue that gave it away is a thin layer of clay found all over the world, rich in iridium, a metal rare on Earth and common in asteroids. The crater itself lies buried under the coast, and was matched to it only in 1991.',
+    'The clue that gave it away is a thin layer of clay found all over the world, rich in iridium, a metal rare on Earth and common in asteroids. The crater itself lies buried under the coast, and was matched to it only in 1991. It is called Chicxulub, after the village near its middle.',
   ],
   setup(app) {
     app.options({ orbits: false, bodyNames: false, starNames: false, only: ['earth', 'sun'] });

@@ -40,7 +40,7 @@ const say = () => { const c = { rock: 0, ice: 0, gas: 0, speck: 0 }; for (const 
 export const planetBirth: SceneDef = {
   id: 'where-planets-came-from', q: null, title: 'Where planets came from', question: 'Where did the planets come from?',
   answer: [
-    'From leftovers. When the Sun formed, 4.6 billion years ago, a flat disc of gas and dust was left turning round it. The dust stuck together into grains, then rocks, then worlds.',
+    'From leftovers. When the Sun formed, 4.6 billion years ago, a flat disc of gas and dust was left turning round it, called a protoplanetary disc. The dust stuck together into grains, then rocks, then worlds.',
     'Then came the great pile-up. Dozens of small worlds crossed paths and crashed, until only a few were left, far enough apart to leave each other alone. One of the last crashes probably made our Moon.',
     'Far from the Sun it was cold enough for ice, so worlds grew bigger there. The biggest pulled in gas as well, and became giants. They had to hurry: within a few million years the gas was gone.',
     'Roll the dice, and grow another set of planets. No two come out alike.',

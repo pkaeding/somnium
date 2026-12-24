@@ -54,7 +54,7 @@ export const deflect: SceneDef = {
   answer: [
     'Yes, if we see it coming. You don’t blow it up. You give it a nudge, years ahead, so small that an ant could outrun it, and let time do the rest.',
     'A nudge changes how long it takes to go round the Sun. Each lap it runs a little earlier or later, and the gap adds up. By the day it should have hit, it crosses our path when we are not there.',
-    'It has been tried. In 2022 a craft called DART hit a harmless rock on purpose, and it moved more than expected. Europe’s Hera reached the same rock in November 2026, to see what the blow did.',
+    'It has been tried. In 2022 a craft called DART hit a harmless rock, Dimorphos, on purpose, and it moved more than expected. Europe’s Hera reached the same rock in November 2026, to see what the blow did.',
     'So the hard part is not the push. It is finding the rock in time. Slide the warning down to a year and see how little can be done.',
   ],
   perView: true,

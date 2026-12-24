@@ -25,8 +25,8 @@ export const mercury: SceneDef = {
   id: 'mercurys-backwards-sun', q: null, title: 'Mercury’s backwards Sun', question: 'Where does the Sun rise twice?',
   answer: [
     'On Mercury. Stand in the right place and the Sun comes up, stops, sinks back down, and then rises again, all in one morning. The morning lasts for weeks.',
-    'Mercury spins slowly: exactly three turns for every two laps round the Sun. So one day there, from noon to noon, lasts 176 Earth days. That is two of its years.',
-    'Its path is an oval. When it swings closest to the Sun it speeds up so much that for about eight days it goes round faster than it turns, and the Sun runs backwards.',
+    'Mercury spins slowly: exactly three turns for every two laps round the Sun. That rhythm is a spin-orbit resonance. So one day there, from noon to noon, lasts 176 Earth days. That is two of its years.',
+    'Its path is an oval. When it swings closest to the Sun, at perihelion, it speeds up so much that for about eight days it goes round faster than it turns, and the Sun runs backwards.',
   ],
   perView: true,
   setup(app) {

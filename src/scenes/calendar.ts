@@ -39,7 +39,7 @@ export const calendar: SceneDef = {
   id: 'why-leap-years', q: null, title: 'Why we have leap years', question: 'Why do we have leap years?',
   answer: [
     'Because the Earth doesn’t care about our calendar. It takes 365 days and almost 6 hours to go round the Sun. If every year had 365 days, we would start each new year 6 hours too soon, and the seasons would slide through the months.',
-    'So every four years we wait one more day. But 6 hours is a little too much: it is really 5 hours, 48 minutes and 45 seconds. By 1582 the calendar was ten days out. Pope Gregory XIII had ten days struck out, and dropped three leap years in every 400.',
+    'So every four years we wait one more day. But 6 hours is a little too much: it is really 5 hours, 48 minutes and 45 seconds. By 1582 the calendar was ten days out. Pope Gregory XIII had ten days struck out, and dropped three leap years in every 400. We still use his Gregorian calendar.',
     'That is why 2000 was a leap year, but 1900 wasn’t and 2100 won’t be.',
   ],
   perView: true,

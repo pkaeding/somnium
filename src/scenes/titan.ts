@@ -33,7 +33,7 @@ const span = (): Vec3[] => { const [, h] = flyer(), w = 0.28 * Math.sqrt(wings),
 export const titan: SceneDef = {
   id: 'landing-on-titan', q: null, title: 'Falling on Titan', question: 'Where could you fall from the sky and walk away?',
   answer: [
-    'On Titan, Saturn’s biggest moon. Its pull is weaker than our Moon’s, but its air is over four times as thick as ours. Fall from any height you like and you would land no faster than if you had jumped off a garden wall.',
+    'On Titan, Saturn’s biggest moon. Its pull is weaker than our Moon’s, but its air is over four times as thick as ours. Fall from any height you like and you would land no faster than if you had jumped off a garden wall. The speed at which the air stops you going any faster is called terminal velocity, and on Titan it is low.',
     'You could even strap on wings and fly.',
     'It is the only other place we know with rain, rivers and seas. But it is about 180 degrees below zero there. The rain is liquid methane, the stuff in a gas cooker, and the pebbles are made of ice.',
   ],

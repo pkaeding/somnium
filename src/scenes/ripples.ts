@@ -48,8 +48,8 @@ function set(app: App, p: Pair): void { pair = p; along = 0; if (app.viewId !== 
 export const ripples: SceneDef = {
   id: 'ripples', q: null, title: 'Ripples in space', question: 'What happens when two black holes collide?',
   answer: [
-    'Space itself shakes. As two black holes circle each other they send out ripples that stretch and squeeze everything they pass through. The ripples carry energy away, so the holes sink closer, circle faster, and at last become one.',
-    'Einstein worked out in 1916 that this should happen, and thought it might never be seen. On 14 September 2015 two detectors in the United States both twitched in the same way within a hundredth of a second. The ripples had been travelling for over a billion years.',
+    'Space itself shakes. As two black holes circle each other they send out ripples, called gravitational waves, that stretch and squeeze everything they pass through. The ripples carry energy away, so the holes sink closer, circle faster, and at last become one.',
+    'Einstein worked out in 1916 that this should happen, and thought it might never be seen. On 14 September 2015 two detectors in the United States, together called LIGO, both twitched in the same way within a hundredth of a second. The ripples had been travelling for over a billion years.',
     'For a moment, that collision gave off more power than all the stars in the visible universe put together. About three Suns’ worth of matter became ripples. No light came from it that anyone could be sure of.',
     'By the time they reached us, the ripples changed the length of a detector’s 4 km arm by about a four-hundredth of the width of a proton. Hundreds have been caught since.',
   ],

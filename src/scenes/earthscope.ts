@@ -59,7 +59,7 @@ export const earthscope: SceneDef = {
   id: 'earth-telescope', q: null, title: 'An Earth-sized telescope', question: 'How do you photograph a black hole?',
   answer: [
     'With a telescope as big as the Earth. The black hole in the galaxy M87 is huge, but 55 million light-years away. Its ring of glowing gas looks as small as an orange on the Moon.',
-    'The wider a telescope, the finer the detail it sees. For radio waves a millimetre long, seeing that ring takes one about as wide as our planet. Nobody can build that. But you can link dishes on different continents, and let the Earth’s turning move them about.',
+    'The wider a telescope, the finer the detail it sees. For radio waves a millimetre long, seeing that ring takes one about as wide as our planet. Nobody can build that. But you can link dishes on different continents, and let the Earth’s turning move them about. This is called interferometry.',
     'Each pair of dishes hears one piece of the picture. As the Earth turns, the pairs swing round and collect more. Most of the picture is still missing, so computers look for one that fits every piece.',
     'In April 2017 the Event Horizon Telescope did this. There was too much data for the internet, so the disks went by plane. Those from the South Pole had to wait months for the winter to end. The first picture of a black hole was shown to the world in 2019.',
   ],

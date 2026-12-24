@@ -75,7 +75,7 @@ export const dayLength: SceneDef = {
     'No. The Moon is slowly braking Earth. When the last dinosaurs lived a day was half an hour shorter, and two and a half billion years ago it lasted about 17 hours.',
     'The Moon raises tides in the sea. Earth turns faster than the Moon goes round, so it drags the bulge of water a little ahead. The Moon pulls back on that bulge, which slows Earth, and the bulge pulls the Moon forward, which lifts it outward by about 4 cm a year.',
     'We can count the old days. Some corals and shells add a fine layer each day and a thicker band each year, so their fossils show how many days a year had.',
-    'Even a day is not quite one turn. Earth spins once in 23 hours 56 minutes, but by then it has moved on round the Sun and has to turn four minutes more to bring noon back.',
+    'Even a day is not quite one turn. Earth spins once in 23 hours 56 minutes, which is a sidereal day, but by then it has moved on round the Sun and has to turn four minutes more to bring noon back.',
   ],
   setup(app) {
     who = TURNERS[0]!; along = 0; ago = 1400; playing = true; turned = 0; old = '';

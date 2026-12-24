@@ -33,7 +33,7 @@ const where = (app: App, name: string): Vec3 => norm(starPos(app.engine.catalog,
 export const starColours: SceneDef = {
   id: 'why-stars-have-colours', q: null, title: 'Why stars have colours', question: 'Why are some stars red and others blue?',
   answer: [
-    'Because of how hot they are. Anything hot glows. Warm it and it shines dull red; heat it more and it goes orange, then white, then blue-white. An old light bulb does the same thing on a dimmer.',
+    'Because of how hot they are. Anything hot glows. Warm it and it shines dull red; heat it more and it goes orange, then white, then blue-white. An old light bulb does the same thing on a dimmer. Physicists call it black-body radiation.',
     'So a red star is a cool one, and a blue star is a hot one: the opposite of the taps in your bathroom. You can read a star’s temperature from its colour, however far away it is.',
     'A hot star shines much harder too. Twice as hot means sixteen times as much light from every patch of its surface.',
   ],

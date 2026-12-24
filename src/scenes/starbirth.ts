@@ -30,8 +30,8 @@ const END = 2.2;
 export const starBirth: SceneDef = {
   id: 'how-stars-are-born', q: null, title: 'How stars are born', question: 'How is a star born?',
   answer: [
-    'In the dark, and in the cold. Between the stars drift huge clouds of gas, only about ten degrees above the coldest anything can be. Now and then part of one becomes heavy enough to fall in on itself.',
-    'As it falls it breaks into clumps, and each clump goes on shrinking. The middle gets squeezed, and hot. When it passes about ten million degrees, hydrogen starts to turn into helium, and a star is alight.',
+    'In the dark, and in the cold. Between the stars drift huge clouds of gas, called molecular clouds, only about ten degrees above the coldest anything can be. Now and then part of one becomes heavy enough to fall in on itself.',
+    'As it falls it breaks into clumps, and each clump goes on shrinking. The middle gets squeezed, and hot. It is now a protostar. When it passes about ten million degrees, hydrogen starts to turn into helium. This is nuclear fusion, and a star is alight.',
     'So stars are born in crowds. Most drift apart later. The Sun must once have had thousands of sisters, and nobody knows where they are now.',
     'Whether a cloud falls in depends on a tug of war: its weight pulls inward, while heat and stirring push outward. Try both.',
   ],

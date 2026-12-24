@@ -76,9 +76,9 @@ const bright = (pc: number): string => {
 export const stardust: SceneDef = {
   id: 'stardust', q: null, title: 'Exploded stars', question: 'Has an exploding star ever touched Earth?',
   answer: [
-    'Yes, more than once. There is iron on the floor of the Pacific that was made in stars and thrown out when they exploded. It is a special kind, iron-60, that fades away in a few million years, so none is left from when Earth formed. What we find must have arrived since.',
+    'Yes, more than once. There is iron on the floor of the Pacific that was made in stars and thrown out when they exploded as supernovae. It is a special kind, iron-60, that fades away in a few million years, so none is left from when Earth formed. What we find must have arrived since.',
     'It lies in layers about 2 to 3 million and 6 to 7 million years old. The stars were probably 150 to 500 light-years away: close enough to dust us, too far to do us clear harm.',
-    'We live inside the hole that such stars made. Over the last 14 million years about 15 of them blew a bubble in the thin gas between the stars, a thousand light-years across. The Sun did not start there. It drifted in about 5 million years ago.',
+    'We live inside the hole that such stars made. Over the last 14 million years about 15 of them blew a bubble in the thin gas between the stars, a thousand light-years across. It is called the Local Bubble. The Sun did not start there. It drifted in about 5 million years ago.',
     'The push of the bubble also makes stars. Nearly all the places near us where stars are being born lie on its edge.',
   ],
   setup(app) {
