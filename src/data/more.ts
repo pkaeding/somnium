@@ -329,6 +329,22 @@ export const RAW: Readonly<Record<string, Raw>> = {
     words: ['Look-back time: how long ago the light that you see now set out.', 'Light-second and light-minute: how far light goes in that time. The Moon is 1.3 light-seconds away.', 'Light cone: everything whose light can have reached you by now.', 'Ole Rømer: the astronomer who first showed, in 1676, that light takes time.'],
     links: ['Speed of light', 'Light-year', 'Ole Rømer', 'Light cone'],
   },
+  'kinds-of-galaxies': {
+    words: ['Hubble sequence, or tuning fork: the chart of galaxy shapes, drawn up by Edwin Hubble in 1926.', 'Elliptical galaxy: a round or oval swarm of mostly old stars.', 'Lenticular galaxy: one shaped like a lens, a disc without arms.', 'Barred spiral: a spiral with a bar of stars across its middle.', 'Irregular galaxy: one with no clear shape.', 'Galaxy merger: two galaxies becoming one.'],
+    links: ['Galaxy morphological classification', 'Elliptical galaxy', 'Barred spiral galaxy', 'Irregular galaxy', 'Galaxy Zoo: help to sort them = https://www.zooniverse.org/projects/zookeeper/galaxy-zoo/'],
+  },
+  'how-big-is-the-universe': {
+    words: ['Observable universe: the part whose light has had time to reach us.', 'Particle horizon: its edge, about 46.5 billion light-years away.', 'Laniakea: our home supercluster of galaxies, mapped in 2014.', 'Supercluster: a huge, loose gathering of groups and clusters of galaxies.', 'Cosmic web: the pattern of threads and gaps that galaxies make on the largest scales.', 'Order of magnitude: a tenfold step.'],
+    links: ['Observable universe', 'Laniakea Supercluster', 'Shape of the universe', 'Powers of Ten (film series)', 'Oort cloud'],
+  },
+  'first-three-minutes': {
+    words: ['Big Bang nucleosynthesis: the making of the first atomic nuclei, minutes after the start.', 'Nucleus: the heart of an atom, made of protons and neutrons.', 'Neutron: a particle like the proton but with no charge. On its own it lasts about 15 minutes.', 'Deuterium: heavy hydrogen, one proton and one neutron. It is the first step to helium.', 'Metals: what astronomers call every element beyond helium, even oxygen.'],
+    links: ['Big Bang nucleosynthesis', 'Chronology of the universe', 'Deuterium', 'The First Three Minutes'],
+  },
+  'what-the-universe-is-made-of': {
+    words: ['Dark energy: whatever is making the universe grow faster and faster.', 'Dark matter: something that pulls but gives no light.', 'Baryonic matter: the scientists’ name for ordinary stuff, made of atoms.', 'Cosmological constant (Λ, lambda): Einstein’s name for a push built into space itself. It is the simplest kind of dark energy.', 'Lambda-CDM: the standard recipe. CDM stands for cold dark matter.', 'Type Ia supernova: an exploding star of known brightness, used to measure distance.'],
+    links: ['Dark energy', 'Lambda-CDM model', 'Accelerating expansion of the universe', 'Dark Energy Spectroscopic Instrument'],
+  },
   expansion: {
     words: ['Hubble–Lemaître law: the farther a galaxy is, the faster it recedes. It is named after Edwin Hubble and Georges Lemaître.', 'Hubble constant: how fast, about 70 km a second for every 3.26 million light-years. Two good ways of measuring it disagree, which is called the Hubble tension.', 'Redshift: the stretching of light on its way through growing space.', 'Big Bang: the hot, dense start, 13.8 billion years ago.', 'Dark energy: whatever is making the growth speed up.', 'Zone of Avoidance: the part of the sky hidden behind the Milky Way, which leaves the gap in this map.', 'Cosmic web: the net of threads and walls that galaxies form.'],
     links: ['Expansion of the universe', 'Hubble’s law = https://en.wikipedia.org/wiki/Hubble%27s_law', 'Zone of Avoidance', 'The galaxy survey used here = https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/199/26'],

@@ -17,4 +17,5 @@ export const NICKNAMES: Readonly<Record<string, string>> = {
   'pattern-in-the-stars': 'hr hertzsprung russell diagram main sequence', 'guest-star-of-1054': 'crab nebula supernova sn 1054 taurus m1', 'all-of-time-in-a-year': 'cosmic calendar carl sagan timeline evolution history',
   'how-big-can-stars-get': 'largest star supergiant betelgeuse uy scuti stephenson size', 'strongest-magnet': 'magnetar magnetism neutron star starquake', 'brightest-explosion': 'gamma ray burst grb hypernova boat jet', 'rain-from-space': 'cosmic rays muon air shower radiation particle',
   'mars-seas': 'mars ocean water lakes rivers oceanus borealis hellas',
+  'kinds-of-galaxies': 'hubble tuning fork elliptical spiral barred lenticular irregular shapes', 'what-the-universe-is-made-of': 'dark energy dark matter percent composition lambda', 'first-three-minutes': 'big bang nucleosynthesis helium hydrogen beginning', 'how-big-is-the-universe': 'observable universe size powers of ten scale laniakea',
 };

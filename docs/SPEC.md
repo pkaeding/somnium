@@ -129,6 +129,10 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Has a star ever shone in broad daylight? | `guest-star-of-1054` | The supernova of July 1054 with the real Moon beside it, and the Crab Nebula growing since |
 | What if all of history were one year? | `all-of-time-in-a-year` | The Cosmic Calendar as a ring: the year, December, the last day, the last minute |
 | Did Mars once have seas? | `mars-seas` | NASA's real height map of Mars, filled to any level, frozen over or left to dry out |
+| Why do galaxies come in different shapes? | `kinds-of-galaxies` | Seven kinds that turn into one another, and Hubble's tuning fork |
+| How big is the universe? | `how-big-is-the-universe` | Step back from the Earth to the edge of sight, in rings of the right size |
+| What happened in the first few minutes? | `first-three-minutes` | Protons and neutrons in a box, cooling into hydrogen and the first helium |
+| What is the universe made of? | `what-the-universe-is-made-of` | 3,000 dots shared out between atoms, dark matter, light and dark energy, at any age |
 | How big can a star get? | `how-big-can-stars-get` | A row of real stars to scale, from the Earth to one that would swallow Jupiter |
 | What is the strongest magnet of all? | `strongest-magnet` | A magnetar, what its field would do to you at each distance, and a starquake |
 | What is the brightest explosion of all? | `brightest-explosion` | A gamma-ray burst from the side and down the beam, and why we miss most of them |
