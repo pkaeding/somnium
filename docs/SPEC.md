@@ -128,6 +128,10 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Is there a hidden pattern in the stars? | `pattern-in-the-stars` | Real stars sort themselves into the Hertzsprung–Russell diagram; the nearest ones against the ones we see |
 | Has a star ever shone in broad daylight? | `guest-star-of-1054` | The supernova of July 1054 with the real Moon beside it, and the Crab Nebula growing since |
 | What if all of history were one year? | `all-of-time-in-a-year` | The Cosmic Calendar as a ring: the year, December, the last day, the last minute |
+| How big can a star get? | `how-big-can-stars-get` | A row of real stars to scale, from the Earth to one that would swallow Jupiter |
+| What is the strongest magnet of all? | `strongest-magnet` | A magnetar, what its field would do to you at each distance, and a starquake |
+| What is the brightest explosion of all? | `brightest-explosion` | A gamma-ray burst from the side and down the beam, and why we miss most of them |
+| What is raining on us from space? | `rain-from-space` | Showers of particles set off by cosmic rays, and the muons that reach the ground |
 | Where does gold come from? | `where-gold-comes-from` | The neutron star crash of 2017, and all the gold we have as a cube |
 | What are the lighthouses of the sky? | `pulsars` | A spinning star whose beams may or may not cross Earth; hear five of them at true speed; the fourteen-pulsar map on the Voyager record |
 | How will it all end? | `the-end` | One slider from today to a 1 with 106 zeros: the last stars, dead embers, black holes shrinking away, the dark |

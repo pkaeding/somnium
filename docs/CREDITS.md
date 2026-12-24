@@ -67,6 +67,10 @@ Deep-sky objects (`src/data/deepsky.ts`) are typed in from published values, che
 - The middle of the Galaxy: paths of the stars from the table in [Sagittarius A* cluster](https://en.wikipedia.org/wiki/Sagittarius_A*_cluster); also [Sagittarius A*](https://en.wikipedia.org/wiki/Sagittarius_A*) and [S2](https://en.wikipedia.org/wiki/S2_(star)), December 2026.
 - Why the Sun shines: [Solar core](https://en.wikipedia.org/wiki/Solar_core) and [Proton–proton chain](https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain).
 - How many galaxies: [Hubble Ultra-Deep Field](https://en.wikipedia.org/wiki/Hubble_Ultra-Deep_Field), [Hubble Deep Field](https://en.wikipedia.org/wiki/Hubble_Deep_Field) and [Galaxy](https://en.wikipedia.org/wiki/Galaxy).
+- The biggest stars: [UY Scuti](https://en.wikipedia.org/wiki/UY_Scuti), [Stephenson 2 DFK 1](https://en.wikipedia.org/wiki/Stephenson_2_DFK_1) and [List of largest stars](https://en.wikipedia.org/wiki/List_of_largest_stars).
+- The strongest magnets: [Magnetar](https://en.wikipedia.org/wiki/Magnetar) and [SGR 1806−20](https://en.wikipedia.org/wiki/SGR_1806%E2%88%9220).
+- The brightest explosions: [Gamma-ray burst](https://en.wikipedia.org/wiki/Gamma-ray_burst) and [GRB 221009A](https://en.wikipedia.org/wiki/GRB_221009A).
+- Rain from space: [Cosmic ray](https://en.wikipedia.org/wiki/Cosmic_ray) and [Oh-My-God particle](https://en.wikipedia.org/wiki/Oh-My-God_particle).
 - The pattern in the stars: [Hertzsprung–Russell diagram](https://en.wikipedia.org/wiki/Hertzsprung%E2%80%93Russell_diagram); the stars are those of the HYG catalogue, listed above.
 - The guest star of 1054: [SN 1054](https://en.wikipedia.org/wiki/SN_1054) and [Crab Nebula](https://en.wikipedia.org/wiki/Crab_Nebula).
 - All of time in one year: [Cosmic Calendar](https://en.wikipedia.org/wiki/Cosmic_Calendar).

@@ -1,3 +1,7 @@
+import { bang } from './bang';
+import { giants } from './giants';
+import { magnet } from './magnet';
+import { rain } from './rain';
 import { guest } from './guest';
 import { oneyear } from './oneyear';
 import { sorted } from './sorted';
@@ -103,7 +107,7 @@ export const SECTIONS: readonly { name: string; scenes: readonly SceneDef[] }[] 
   { name: 'Sun, Moon and Earth', scenes: [sunNow, solarEclipse, lunarEclipse, moonPhases, moonFace, moonrise, dream, origin, tides, dayLength, sundial, seasons] },
   { name: 'The night sky', scenes: [nightSky, birthday, seasonsSky, visibleStars, milkyWayBand, perseids, aurora, satellites, cultures, poleStarScene, twinkle, whatIf] },
   { name: 'Stars', scenes: [neighbourhood, starDrift, starColours, sorted, burning, starBirth, life, guest, wink, skyExoplanet, hunt, neighbours] },
-  { name: 'Black holes and extremes', scenes: [squeeze, fallIn, heart, pulsars, ripples, goldsmith, lens, quasar] },
+  { name: 'Black holes and extremes', scenes: [giants, squeeze, fallIn, heart, pulsars, magnet, ripples, goldsmith, bang, rain, lens, quasar] },
   { name: 'Galaxies and beyond', scenes: [grandTour, oneyear, deepfield, arms, darkMatter, localGroup, collision, lightTime, expansion, darkNight, oldest, ending] },
   { name: 'How we know', scenes: [ladder, measureEarth, parallax, weighing, hidden, ghosts, cepheid, starlight, skylight, galileo, telescope, earthscope] },
   { name: 'Journeys', scenes: [moving, rocket, floating, steer, lagrange, edge, apollo, marsLife, sling, voyager, voyage, visitors] },

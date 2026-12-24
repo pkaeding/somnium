@@ -244,6 +244,22 @@ export const RAW: Readonly<Record<string, Raw>> = {
     links: ['Drake equation', 'Fermi paradox', 'SETI Institute = https://www.seti.org/', 'Sandberg, Drexler and Ord: Dissolving the Fermi Paradox = https://arxiv.org/abs/1806.02404'],
   },
   // ---- Black holes and extremes ----
+  'how-big-can-stars-get': {
+    words: ['Red supergiant: a heavy star near its end, swollen and cool outside.', 'Solar radius: half the Sun’s width, 695,700 km. Astronomers measure stars in it.', 'Eddington limit: the brightness at which a star’s own light would push its outer layers away.', 'R136a1: the heaviest star known, in a neighbour galaxy, the Large Magellanic Cloud.', 'Stefan–Boltzmann law: the rule that gives a star’s size from its heat and brightness.'],
+    links: ['List of largest stars', 'Red supergiant', 'Betelgeuse', 'Stephenson 2 DFK 1', 'UY Scuti'],
+  },
+  'strongest-magnet': {
+    words: ['Magnetar: a neutron star with a monstrous magnetic field.', 'Tesla (T): the unit of magnetic strength. A fridge magnet has about 0.005, and a magnetar up to a hundred billion.', 'Starquake: a crack in the star’s stiff crust.', 'SGR 1806−20: the magnetar whose flash reached us in December 2004.', 'Soft gamma repeater: the name given to such stars before anyone knew what they were.', 'Dipole: a magnet with two ends, north and south.'],
+    links: ['Magnetar', 'SGR 1806−20 = https://en.wikipedia.org/wiki/SGR_1806%E2%88%9220', 'Quake (natural phenomenon)', 'Orders of magnitude (magnetic field)'],
+  },
+  'brightest-explosion': {
+    words: ['Gamma-ray burst (GRB): the flash itself.', 'Gamma rays: the light with the most energy of all, beyond X-rays.', 'Relativistic jet: a thin stream moving at almost the speed of light.', 'Collapsar: a heavy, spinning star that falls into a black hole and sends out jets.', 'Afterglow: the slower fading light, in X-rays, visible light and radio, once the burst is over.', 'GRB 221009A, or the BOAT: the brightest one ever recorded, named by its date.'],
+    links: ['Gamma-ray burst', 'GRB 221009A', 'Collapsar', 'Vela (satellite)'],
+  },
+  'rain-from-space': {
+    words: ['Cosmic ray: a bit of an atom that comes from space at almost the speed of light. Most are protons.', 'Air shower: all the bits that one cosmic ray sets off.', 'Muon: a particle like the electron, about 207 times as heavy, that lives only a moment.', 'Time dilation: the slowing of a moving clock, as seen by someone standing still.', 'Oh-My-God particle: the strongest cosmic ray ever caught, in 1991.', 'Pierre Auger Observatory: the largest cosmic ray catcher, spread over 3,000 square km of Argentina.'],
+    links: ['Cosmic ray', 'Air shower (physics)', 'Muon', 'Oh-My-God particle', 'Pierre Auger Observatory', 'Victor Hess'],
+  },
   'squeeze-the-sun': {
     words: ['Schwarzschild radius: the size at which something becomes a black hole. Karl Schwarzschild worked it out in 1916.', 'Escape velocity: the speed you need to get away for good.', 'White dwarf: a star’s mass in a ball the size of the Earth.', 'Chandrasekhar limit: the most that a white dwarf can weigh, 1.4 Suns. Subrahmanyan Chandrasekhar found it when he was 19.', 'Neutron star: a star crushed until it is as dense as the nucleus of an atom.', 'Gravitational time dilation: the slowing of time where gravity is strong.'],
     links: ['Schwarzschild radius', 'White dwarf', 'Neutron star', 'Chandrasekhar limit'],
@@ -283,7 +299,7 @@ export const RAW: Readonly<Record<string, Raw>> = {
   },
   'all-of-time-in-a-year': {
     words: ['Cosmic Calendar: the whole history of the universe squeezed into one year.', 'Carl Sagan: the American astronomer who made it famous, in The Dragons of Eden and on television in Cosmos.', 'Great Oxidation Event: when tiny living things first filled the air with oxygen.', 'Cambrian explosion: when most of the main kinds of animals appear in the rocks, within a short time.', 'Deep time: the huge ages of the Earth and the universe, too long to feel.'],
-    links: ['Cosmic Calendar', 'Timeline of the evolutionary history of life', 'Cambrian explosion', 'Great Oxidation Event'],
+    links: ['Cosmic Calendar', 'Timeline of life', 'Cambrian explosion', 'Great Oxidation Event'],
   },
   'how-many-galaxies': {
     words: ['Hubble Ultra-Deep Field: the picture taken in 2003 and 2004 of a spot in the constellation Fornax.', 'Hubble Deep Field: the first try, in 1995, in the Great Bear.', 'Observable universe: the part whose light has had time to reach us. There is surely more beyond it.', 'Exposure: how long light is gathered for one picture.', 'Redshift: the stretching of old light by the growth of space. The reddest specks are among the farthest.'],
