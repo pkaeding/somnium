@@ -122,6 +122,10 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Where does the Sun rise twice? | `mercurys-backwards-sun` | Mercury's three turns in two laps, from above and from the ground |
 | What was the Star of Bethlehem? | `when-planets-meet` | Jupiter and Saturn meet in 7 BC, 1623, 2020 and 2040, in the sky and in space |
 | Could the Sun turn into a black hole? | `squeeze-the-sun` | Squeeze the Sun or the Earth past the two last stops |
+| What is in the middle of our galaxy? | `middle-of-the-galaxy` | Ten stars on their measured paths round Sagittarius A*, each weighing it |
+| What keeps the Sun burning? | `why-the-sun-shines` | Protons that bounce and rarely join, and the three joins step by step |
+| How many galaxies are there? | `how-many-galaxies` | The empty spot that Hubble stared at, and what came out of it |
+| Where does gold come from? | `where-gold-comes-from` | The neutron star crash of 2017, and all the gold we have as a cube |
 | What are the lighthouses of the sky? | `pulsars` | A spinning star whose beams may or may not cross Earth; hear five of them at true speed; the fourteen-pulsar map on the Voyager record |
 | How will it all end? | `the-end` | One slider from today to a 1 with 106 zeros: the last stars, dead embers, black holes shrinking away, the dark |
 | How did people cross oceans by the stars? | `star-sailing` | Sail from Tahiti to Hawaiʻi: the pole star, the Southern Cross, the star overhead, and the 32 houses of the star compass |

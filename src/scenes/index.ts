@@ -1,3 +1,7 @@
+import { burning } from './burning';
+import { deepfield } from './deepfield';
+import { goldsmith } from './goldsmith';
+import { heart } from './heart';
 import { mercury } from './mercury';
 import { meet } from './meet';
 import { squeeze } from './squeeze';
@@ -95,9 +99,9 @@ export const SECTIONS: readonly { name: string; scenes: readonly SceneDef[] }[] 
   { name: 'Other worlds', scenes: [mercury, saturnRings, jupiterStorms, venusHeat, wet, titan, oceans, io, roundness, skyMars, skyPluto] },
   { name: 'Sun, Moon and Earth', scenes: [sunNow, solarEclipse, lunarEclipse, moonPhases, moonFace, moonrise, dream, origin, tides, dayLength, sundial, seasons] },
   { name: 'The night sky', scenes: [nightSky, birthday, seasonsSky, visibleStars, milkyWayBand, perseids, aurora, satellites, cultures, poleStarScene, twinkle, whatIf] },
-  { name: 'Stars', scenes: [neighbourhood, starDrift, starColours, starBirth, life, wink, skyExoplanet, hunt, neighbours] },
-  { name: 'Black holes and extremes', scenes: [squeeze, fallIn, pulsars, ripples, lens, quasar] },
-  { name: 'Galaxies and beyond', scenes: [grandTour, arms, darkMatter, localGroup, collision, lightTime, expansion, darkNight, oldest, ending] },
+  { name: 'Stars', scenes: [neighbourhood, starDrift, starColours, burning, starBirth, life, wink, skyExoplanet, hunt, neighbours] },
+  { name: 'Black holes and extremes', scenes: [squeeze, fallIn, heart, pulsars, ripples, goldsmith, lens, quasar] },
+  { name: 'Galaxies and beyond', scenes: [grandTour, deepfield, arms, darkMatter, localGroup, collision, lightTime, expansion, darkNight, oldest, ending] },
   { name: 'How we know', scenes: [ladder, measureEarth, parallax, weighing, hidden, ghosts, cepheid, starlight, skylight, galileo, telescope, earthscope] },
   { name: 'Journeys', scenes: [moving, rocket, floating, steer, lagrange, edge, apollo, marsLife, sling, voyager, voyage, visitors] },
   { name: 'Space and life on Earth', scenes: [sailing, rainbow, dinoSky, chicxulub, asteroids, deflect, iceAges, coldSnap, solarStorms, stardust, madeOf, radio] },
