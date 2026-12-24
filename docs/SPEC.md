@@ -103,6 +103,10 @@ Extra scenes, listed under their own heading (`q: null`), held to the same crite
 | Why are some stars red and others blue? | `why-stars-have-colours` | Heat a star and watch its light shift, then see it in Orion |
 | Can gravity bend light? | `light-bent-into-rings` | Slide a galaxy behind a heavy one: a ring, two pictures, or four; then the same from the side |
 | Has anything come here from another star? | `visitors-from-other-stars` | The three known visitors, on their measured paths and real dates |
+| What are Saturn's rings? | `saturns-rings` | Fly over them, break up a moon inside the limit, and watch them open and close from Earth |
+| Why is Venus hotter than Mercury? | `why-venus-is-so-hot` | Take the air off four planets, or move them, and see what is left |
+| Why do we have leap years? | `why-leap-years` | Seasons slide round a dial under three rules; six hours short each lap |
+| How does a spacecraft know where it is? | `how-spacecraft-steer` | Name three stars by their gaps alone; time an echo from the Moon, Mars or Voyager 1 |
 | What are the lighthouses of the sky? | `pulsars` | A spinning star whose beams may or may not cross Earth; hear five of them at true speed; the fourteen-pulsar map on the Voyager record |
 | How will it all end? | `the-end` | One slider from today to a 1 with 106 zeros: the last stars, dead embers, black holes shrinking away, the dark |
 | How did people cross oceans by the stars? | `star-sailing` | Sail from Tahiti to Hawaiʻi: the pole star, the Southern Cross, the star overhead, and the 32 houses of the star compass |
